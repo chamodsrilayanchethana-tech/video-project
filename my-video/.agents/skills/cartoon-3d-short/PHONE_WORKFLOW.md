@@ -1,30 +1,28 @@
 # Phone-first workflow
 
-This repository is designed so the creator can direct and edit the project from a phone.
+The phone is the control surface. GitHub Actions performs the remote render; do not require a local desktop GPU or local Chrome.
 
-## Editing
+## For each new script
 
-1. Open the repository in the phone browser or Claude's connected GitHub workspace.
-2. Ask Claude to read `my-video/.agents/skills/cartoon-3d-short/SKILL.md` before making video changes.
-3. Keep code changes inside `my-video/src/videos/<video-id>/`; update `my-video/src/Root.tsx` only to register the new composition.
-4. Keep script, voice timing, shot list, and QA notes in `production/<video-id>/`.
-5. Commit small, reviewable changes. Never replace the whole starter project to add one video.
+1. Upload/provide the complete approved script and the narration audio if available.
+2. Ask Claude to read `my-video/.agents/skills/cartoon-3d-short/SKILL.md` and `REFERENCE_STYLE_ENGINE.md`.
+3. Claude must create a script-derived world brief and narration-aligned shot list before coding. The reference video is a visual-quality reference only; never use its Japanese setting unless the script is about that setting.
+4. Keep each video's source in `my-video/src/videos/<video-id>/` and notes/assets/audio/QC in `production/<video-id>/`.
+5. Verify all models, textures, audio and fonts exist. Missing required assets are blockers until replaced or repaired.
+6. Commit changes and allow the GitHub Actions render workflow to run.
+7. Open the successful Actions run and download the `remotion-video` artifact.
 
 ## Cloud rendering
 
-The workflow `.github/workflows/render-remotion.yml` runs Remotion on a GitHub-hosted runner. It does not use the phone's CPU, GPU, or Chrome installation.
+The workflow runs on GitHub-hosted Ubuntu with Node 22, installs FFmpeg and project dependencies, runs TypeScript validation, lists Remotion compositions, renders the selected composition, verifies the MP4 with ffprobe and uploads the artifact.
 
-1. Push the composition code to the selected branch.
-2. Open the repository's **Actions** tab.
-3. Select **Render Remotion video** and choose **Run workflow**.
-4. Enter the exact composition ID registered in `my-video/src/Root.tsx` (the starter currently includes `HelloWorld`).
-5. Wait for the run to finish successfully.
-6. Open the completed run and download the `remotion-video` artifact.
+## Current validated milestone
 
-## Limits
+The procedural 3D bridge test composition passed run #7 on 2026-12-15. That run confirms the code compiles, Remotion can render the composition, ffprobe accepts the MP4 and the artifact uploaded. It is a test composition, not yet the complete multi-topic production pipeline.
 
-- GitHub Actions must be enabled for the repository.
-- A workflow run can fail if the composition has missing files, missing public assets, unsupported browser dependencies, or TypeScript/runtime errors.
-- The current uploaded cartoon-short ZIP does not include the Kenney GLB files referenced by the bridge demo. Those assets must be added or replaced before that specific demo can render.
-- The first cloud-render test should use the existing `HelloWorld` composition. This tests the remote render path, not the finished cartoon-short pipeline.
-- GitHub Actions usage, artifact retention, and execution limits depend on the repository/account settings.
+## Important
+
+- Never claim an MP4 was rendered unless the Actions run and artifact are present.
+- GitHub artifact retention is limited; download final exports promptly.
+- Actions quotas and availability depend on account/repository settings.
+- If a render fails, inspect its exact failing step and log before changing code.
