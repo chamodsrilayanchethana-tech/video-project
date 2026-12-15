@@ -43,6 +43,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Production engine syntax and smoke tests
+        run: |
+          cd ..
+          node --check production/engine/script-to-blueprint.mjs
+          node --check production/engine/validate-blueprint.mjs
+          node production/engine/self-test.mjs
+
       - name: Resolve composition ID
         id: composition
         env:
