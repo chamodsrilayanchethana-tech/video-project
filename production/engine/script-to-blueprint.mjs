@@ -13,7 +13,7 @@ const output=oi>=0?args[oi+1]:"production/output/video-blueprint.json";
 if(!input||!fs.existsSync(input)){console.error("Usage: node production/engine/script-to-blueprint.mjs <script.md|txt> [--out output.json]");process.exit(2);}
 const source=fs.readFileSync(input,"utf8").replace(/\r\n/g,"\n").trim();
 if(source.length<80){console.error("Script is too short; provide the complete narration (at least 80 characters).");process.exit(2);}
-const plain=source.replace(/^#{1,6}\s+/gm,"").replace(/^\s*(?:[-*]|\d+[.)])\s+/gm,"").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1");
+const plain=source.replace(/^#{1,6}\s+.+$/gm,"").replace(/^\s*(?:[-*]|\d+[.)])\s+/gm,"").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1");
 const paras=plain.split(/\n{2,}/).map(p=>p.trim()).filter(Boolean);
 const lines=paras.length>1?paras:plain.split(/(?<=[.!?])\s+/).map(p=>p.trim()).filter(Boolean);
 const themes=[
