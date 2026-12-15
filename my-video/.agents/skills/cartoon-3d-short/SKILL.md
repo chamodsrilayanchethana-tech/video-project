@@ -1,76 +1,101 @@
 ---
 name: cartoon-3d-short
-description: Produce original 55-70 second vertical Make Explain shorts with flat 2D characters in custom 3D toon environments, using the existing Remotion + Three.js project. Use when the user asks for the cartoon 3D short style or this production pipeline.
+description: Create original cinematic, story-adaptive 3D Make Explain videos from a supplied script. The world, era, characters, props, palette, atmosphere, camera language and sound must be selected from the actual script, while maintaining the supplied reference video's polished stylized-3D visual grammar.
 ---
 
-# Cartoon 3D short — Make Explain adapter
+# Make Explain — script-adaptive cinematic 3D production
 
-This skill adapts the supplied `claude-animated-shorts` workflow to the existing `my-video/` Remotion project. It is an integration guide, not a claim that the original bridge demo's complete assets are already installed.
+This is the production contract for the connected Remotion + Three.js repository. The supplied reference video is a **visual-quality reference**, not a fixed Japanese setting. Never reuse its location, characters, story, dialogue, shot sequence, or distinctive assets unless the user's own script independently requires those elements.
 
-## Project rules
+## Non-negotiable visual target
 
-- Work inside `my-video/`; do not replace the existing Remotion starter or its skills.
-- Keep production notes and source media under `production/`.
-- Create each new video in `my-video/src/videos/<video-id>/`, with a dedicated Remotion composition registered in `my-video/src/Root.tsx`.
-- Use original scripts, characters, narration, scene layouts, and sound. Reference material is for broad visual analysis only; never copy another creator's script, characters, shots, or video.
-- Default output: vertical 1080x1920, 30 fps, approximately 55-70 seconds. Upscale only after a clean 1080x1920 render.
-- Default visual direction: flat 2D cartoon characters with clean dark outlines inside colourful, custom 3D toon environments; warm key light, cool blue/purple shadows, selective depth of field, smooth purposeful camera movement.
-- No captions, labels, or title cards inside the video unless the user explicitly asks for them.
-- Narration should be clear and steady. Keep sound effects and original music below speech; never let them obscure narration.
-- Do not invent word timestamps. If only phrase-level timing exists, mark it approximate and do not claim word-level sync.
+- Create a stylized, cinematic **3D world** with real depth, perspective, lighting, shadows, materials, foreground/midground/background separation and deliberate camera movement.
+- Characters should be genuine 3D models or carefully built 3D geometry with volume, readable silhouettes, expressive faces, articulated limbs and grounded contact shadows. Do not pass off flat SVGs, 2D cut-outs, or simple text/shape slides as the requested 3D character animation.
+- Match the reference's broad visual grammar: richly dressed environments, stylized forms, warm/cool colour contrast, readable staging, expressive character acting, smooth tracking/push-ins/orbits and purposeful close-ups. Adapt the art direction to the script.
+- **No watermark, creator mark, platform logo, fake production logo, or decorative branding anywhere in the rendered frames.** Do not add one at the beginning, end, corners, lower thirds, or metadata overlays. Captions are also off by default; add only when explicitly requested.
+- Never use one fixed environment for every topic. The script determines the world. Keep the visual quality consistent, not the setting.
+- Prefer original procedural Three.js assets or verified, appropriately licensed assets. Record each external asset's source and license in the video's asset manifest.
+- Do not use unverified/missing assets or silently hide failed model loads.
 
-## Pipeline
+## Script-to-world adaptation (required before coding)
 
-1. **Brief and facts**
-   - Confirm topic, audience, target duration, language, and visual mode.
-   - Research factual claims and keep source URLs in `production/<video-id>/SCRIPT.md`.
-   - Prefer a visually explainable cause-and-effect story.
+Read the complete approved script first. Do not design scenes from the title alone.
 
-2. **Script**
-   - Aim for 55-70 seconds unless the user specifies otherwise.
-   - Use a direct hook, concrete setting, escalating visual beats, a clear explanation, and an ending payoff.
-   - Keep narration natural; do not describe every visible action redundantly.
+1. Extract the actual subject, time period, geography, culture, scientific domain, key people/characters, important objects, emotional tone, factual beats and intended audience.
+2. Build a **world brief** with:
+   - world/era/location and why the script supports it;
+   - architecture, terrain, vegetation, weather and atmosphere;
+   - character roster, age-appropriate neutral appearance, clothing, proportions and continuity IDs;
+   - props and their story purpose;
+   - material palette, key/fill/rim lighting and time of day;
+   - camera grammar and depth-of-field policy;
+   - scenes that need visual metaphor rather than a literal impossible event.
+3. Route the script to an art direction that fits its content. Examples are guidance, not hard-coded templates:
+   - history / ancient cultures: researched period-appropriate settlements, interiors, clothing, tools and landscapes;
+   - science / biology: cinematic laboratory, macro-scale or carefully labelled conceptual 3D worlds;
+   - space / astronomy: physically coherent celestial scale, spacecraft and atmospheric lighting;
+   - psychology / human behaviour: believable everyday locations and symbolic inner-world transitions;
+   - technology: accurate device/industrial environments and exploded-view demonstrations;
+   - nature / animals: habitat, terrain, weather and species-appropriate movement;
+   - mystery: suspenseful lighting and composition without inventing factual evidence.
+4. For every narration beat, define the visual information the viewer must understand. Each shot must add a new fact, consequence, reaction or change in scale.
+5. If a script does not specify a location or era, do not invent a historically specific one. Choose a neutral illustrative setting or mark the design assumption in the brief.
+6. Distinguish verified facts from visual metaphors. Never portray a metaphor as documentary evidence.
 
-3. **Voice and timing**
-   - Save the approved narration audio as `production/<video-id>/audio/voice.wav`.
-   - Create `words.json` with word-level start/end times when a reliable aligner is available.
-   - Hand-check timing around important visual reactions.
-   - If alignment is unavailable, use a clearly labelled phrase-level timing map and keep the animation timing honest.
+## Shot and animation rules
 
-4. **Story plan**
-   - Write `production/<video-id>/storyboard/shot-list.md` first.
-   - Then implement `story.ts` in the video's source folder. Use frame numbers at 30 fps, explicit shot boundaries, camera keys, lighting changes, and transition points.
-   - Every visual reaction should land on or just before the relevant narration word where exact timings exist.
+- Create a shot list before writing scene code. Each shot includes narration range, duration/frame range, environment, cast, action, props, camera lens/framing/move, lighting, transition and sound cues.
+- Use 30 fps and vertical 1080x1920 by default; target duration follows the script and user brief, not an arbitrary fixed runtime.
+- Every shot has an intentional composition: foreground, subject plane, background, readable silhouette and clear eye-line.
+- Use camera movement with purpose: tracking for travel, push-in for discovery, orbit for revealing spatial relationships, locked framing for key explanations. Avoid random motion.
+- Characters must act, not merely stand: walk cycles, weight shifts, hand gestures, head turns, facial expressions, prop interaction and reactions as required by narration.
+- Preserve model identity, clothing, scale, props, world geography, screen direction and lighting continuity across connected shots.
+- Build transitions from the story (match cut, motivated pan, foreground wipe, scale transition, time/weather transition); avoid unrelated template transitions.
+- Avoid excessive depth of field, bloom, particles, lens flares, camera shake or visual clutter. Readability wins.
+- Do not show a later story event before the narration reaches it.
 
-5. **World and characters**
-   - Build only the scenery required by the story. Prefer reusable procedural Three.js geometry and lightweight textures.
-   - Keep character design, proportions, face library, and palette consistent across shots.
-   - Use camera-facing character cards only where they improve readability; ensure scene lighting and ground shadows match the world.
-   - Do not assume the bridge demo's Kenney GLB files exist. Check `public/bridge/kenney/` before referencing them. If missing, either create original procedural props or ask the user to provide an asset pack.
+## Audio and narration
 
-6. **Post and sound**
-   - Add outlines, depth of field, bloom, and colour grade only where they improve readability.
-   - Keep post-processing settings scalable with output resolution.
-   - Build an original sound cue list; mix voice first, then music and effects beneath it.
-   - Lock picture timing before final sound mix.
+- Use user-approved narration audio. Never claim to have generated or aligned voice audio unless the actual file and process exist.
+- Store voice audio and timing data under `production/<video-id>/audio/`.
+- Use word-level timestamps only when produced by a reliable aligner and reviewed. Otherwise label phrase-level timing as approximate.
+- Keep music and SFX below speech. Use original or properly licensed sounds and document their provenance.
+- Time reactions, gestures, cuts and sound cues to the supplied narration timings.
 
-7. **Preview and quality checks**
-   - Render a few representative stills before the full video.
-   - Check character continuity, camera motion, text/caption policy, clipping, black/white/frozen frames, audio sync, and final duration.
-   - Fix issues and render again. Do not claim a full watch-through unless one was actually completed.
+## Project layout
 
-8. **Final export**
-   - Render a 1080x1920, 30 fps H.264 preview first.
-   - Use the phone-first GitHub Actions workflow in `.github/workflows/render-remotion.yml` for cloud rendering and download the artifact from the Actions run.
-   - Upscale to 1440x2560 only after the 1080x1920 version passes QA.
-   - Save final reports under `production/<video-id>/qc/`.
+- `production/<video-id>/SCRIPT.md`: approved script, facts and sources.
+- `production/<video-id>/WORLD_BRIEF.md`: script-derived environment and character art direction.
+- `production/<video-id>/storyboard/shot-list.md`: shot-by-shot plan.
+- `production/<video-id>/audio/`: approved voice, timing and sound cue data.
+- `production/<video-id>/assets/manifest.md`: asset path, source, license and verification.
+- `production/<video-id>/qc/`: still-frame, render and final review reports.
+- `my-video/src/videos/<video-id>/`: scene, world, characters, camera, animation and composition modules.
+- Register each finished composition in `my-video/src/Root.tsx`. Keep the starter project and existing Remotion skills intact.
 
-## Existing project compatibility
+## Asset integrity
 
-The current package already includes Remotion 4, Three.js, `@remotion/three`, and `@react-three/fiber`. Reuse those pinned dependencies. Do not run a broad dependency upgrade as part of creating a short.
+- Check every referenced asset path before render.
+- A missing required model, texture, font or audio file is a blocking error unless a documented procedural replacement is implemented.
+- Do not silently catch model-load errors and continue with an empty scene.
+- Prefer original procedural geometry when a suitable asset is unavailable. Keep an asset manifest and include license/source for every downloaded asset.
+- Do not copy the reference video's distinctive characters, backgrounds, props, exact framing sequence or other protected expression.
 
-The uploaded skill's bridge source expects additional `public/bridge/kenney/*.glb` files. Those files are not included in the uploaded ZIP, so the bridge demo is not render-ready merely by copying its TypeScript files. Build or obtain the required assets before using code paths that call `staticFile("bridge/kenney/...")`.
+## Quality gates (all required)
 
-## Phone-only operating rule
+1. **Brief gate:** script, factual source notes and world brief exist.
+2. **Storyboard gate:** every narration beat maps to a shot; no future event appears early.
+3. **Asset gate:** all required files exist, load, and have recorded provenance/licensing.
+4. **Code gate:** TypeScript passes; no missing imports or unresolved asset paths.
+5. **Render gate:** MP4 exists; verify dimensions, fps, duration, audio streams and non-zero file size with ffprobe.
+6. **Visual gate:** inspect opening, middle, ending and representative action frames for genuine 3D depth, character continuity, clipping, frozen/black frames, readability and unwanted overlays.
+7. **Audio gate:** listen/check voice presence, clipping, sync, music/SFX balance and ending.
+8. **Final gate:** report exactly what was tested. Do not claim a full watch-through unless it was actually completed.
 
-The user edits and directs the project from a phone. Avoid requiring a local desktop Chrome install or local GPU. Use Claude to edit source files in the connected GitHub workspace, and use GitHub Actions as the remote render runner. If Actions are unavailable or the run fails, report the exact failure and do not imply that a render completed.
+## Phone-first cloud workflow
+
+Use the connected GitHub workspace for source edits and GitHub Actions for remote rendering. The user's phone is the control surface, not the render machine. Render a low-cost preview first, review it, then render final quality. Give exact run and artifact links only after they exist. If Actions fails, inspect the job log, fix the cause and rerun; never report an unrendered MP4 as complete.
+
+## Existing dependencies
+
+The current project already pins Remotion 4, Three.js, `@remotion/three` and `@react-three/fiber`. Reuse the existing versions unless a concrete compatibility failure requires a targeted change. The original uploaded bridge skill references Kenney GLB files that were not included in that ZIP; do not assume those files exist.
