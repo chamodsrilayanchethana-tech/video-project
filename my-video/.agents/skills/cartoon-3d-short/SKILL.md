@@ -99,3 +99,22 @@ Use the connected GitHub workspace for source edits and GitHub Actions for remot
 ## Existing dependencies
 
 The current project already pins Remotion 4, Three.js, `@remotion/three` and `@react-three/fiber`. Reuse the existing versions unless a concrete compatibility failure requires a targeted change. The original uploaded bridge skill references Kenney GLB files that were not included in that ZIP; do not assume those files exist.
+
+
+## Mandatory executable production workflow
+
+Before designing any shots, place the complete approved script at production/input/script.md and run from the repository root:
+
+    node production/engine/script-to-blueprint.mjs production/input/script.md
+
+Treat the compiler's theme as a hint only. Read the entire original script and rewrite every shot into a concrete, narration-specific design. Never leave TODO fields, generic environment descriptions, or future-story imagery in the final blueprint.
+
+Create production/output/asset-manifest.json with one entry for every model, texture, audio file, font, procedural geometry module and external asset used. Each entry must include id, path, type and license_or_origin. For original procedural work, identify it as original project code and give its source path. Verify every local path.
+
+Before rendering, run:
+
+    node production/engine/validate-blueprint.mjs production/output/video-blueprint.json
+
+The validator must pass with no missing asset, incomplete shot, generic TODO, or missing manifest. Do not bypass it to force a render.
+
+For every final video, provide a per-shot visual review report and audio review report in production/<video-id>/qc/. Include representative opening, middle, ending and action frames. A successful TypeScript build or MP4 render alone is not visual approval.
