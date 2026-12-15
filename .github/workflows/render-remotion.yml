@@ -1,0 +1,58 @@
+name: Render Remotion video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition_id:
+        description: "Exact Remotion composition ID from my-video/src/Root.tsx"
+        required: true
+        default: "HelloWorld"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: my-video
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: my-video/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate composition ID
+        env:
+          COMPOSITION_ID: ${{ inputs.composition_id }}
+        run: |
+          if ! printf '%s' "$COMPOSITION_ID" | grep -Eq '^[A-Za-z0-9_-]+$'; then
+            echo "Invalid composition ID. Use letters, numbers, underscores, or hyphens only."
+            exit 1
+          fi
+
+      - name: Render video
+        env:
+          COMPOSITION_ID: ${{ inputs.composition_id }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts "$COMPOSITION_ID" out/video.mp4 --codec h264 --crf 18
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: remotion-video
+          path: my-video/out/video.mp4
+          if-no-files-found: error
+          retention-days: 7
