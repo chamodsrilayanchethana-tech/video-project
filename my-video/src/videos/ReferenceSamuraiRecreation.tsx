@@ -17,7 +17,7 @@ const steel = mat("#c7d0d3",0.22,0.85), black = mat("#1c2024"), skin = mat("#f0c
 const bambooGreen = mat("#7e9d45",0.65), bambooRim = mat("#b4c46a"), bambooDark = mat("#526e37"), bambooStripe = mat("#c7d17c"), bambooCut = mat("#8da84e");
 
 function Box({p,s,m, r}:{p:[number,number,number];s:[number,number,number];m:THREE.Material;r?:[number,number,number]}) {
-  return <mesh position={p} rotation={r} castShadow receiveShadow material={m}><boxGeometry args={s}/></mesh>;
+  return <mesh position={p} rotation={r}  material={m}><boxGeometry args={s}/></mesh>;
 }
 function Sphere({p,s,m}:{p:[number,number,number];s:[number,number,number];m:THREE.Material}) {
   return <mesh position={p} scale={s} castShadow receiveShadow material={m}><sphereGeometry args={[1,18,14]}/></mesh>;
@@ -191,12 +191,12 @@ export const ReferenceSamuraiRecreation:React.FC=()=>{
   const caption=captions.find(c=>t>=c[0]&&t<c[1])?.[2]??"";
   const fade=interpolate(frame,[0,12,1420,1433],[0,1,1,0],clamp);
   return <AbsoluteFill style={{background:"#202832"}}>
-    <Canvas shadows dpr={1} gl={{antialias:true,alpha:false}} camera={{position:[0,7,17],fov:34}}>
+    <Canvas dpr={0.65} gl={{antialias:false,alpha:false,powerPreference:"low-power"}} camera={{position:[0,7,17],fov:34}}>
       <color attach="background" args={["#b8c5c5"]}/>
       <fog attach="fog" args={["#b8c5c5",17,34]}/>
       <ambientLight intensity={1.15}/>
       <hemisphereLight args={["#e8f1ff","#76604a",1.15]}/>
-      <directionalLight position={[-8,12,7]} intensity={2.5} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024}/>
+      <directionalLight position={[-8,12,7]} intensity={2.5}/>
       <pointLight position={[0,5,1]} intensity={0.7} color="#ffc879"/>
       <Courtyard/>
       <Action frame={frame}/>
