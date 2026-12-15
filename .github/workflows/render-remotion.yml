@@ -55,7 +55,7 @@ jobs:
         env:
           INPUT_COMPOSITION_ID: ${{ inputs.composition_id }}
         run: |
-          COMPOSITION_ID="${INPUT_COMPOSITION_ID:-MakeExplainTest}"
+          COMPOSITION_ID="${INPUT_COMPOSITION_ID:-ReferenceSamuraiRecreation}"
           if ! printf '%s' "$COMPOSITION_ID" | grep -Eq '^[A-Za-z0-9_-]+$'; then
             echo "Invalid composition ID. Use letters, numbers, underscores, or hyphens only."
             exit 1
