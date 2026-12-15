@@ -168,9 +168,9 @@ function Action({frame}:{frame:number}) {
     </group>
     <group position={[0,0,0]}>
       <Bamboo x={3.3} z=-0.5 scale={1.1}/>
-      {cut>0.01&&<group position={[3.3,1.25,-0.5]} rotation={[0,0,-cut*0.9]}>
+      {cut > 0.01 ? <group position={[3.3,1.25,-0.5]} rotation={[0,0,-cut*0.9]}>
         <Cylinder p={[0,0.46,0]} r={0.16} h={0.92} m={mat("#8da84e")}/>
-      </group>}
+      </group> : null}
     </group>
     <group position={[-0.5,1.2,2.5]} rotation={[0,0,-0.7*swing-0.55*second]}>
       <Box p={[0.72,0.38,0]} s={[0.08,1.9,0.08]} m={steel}/>
