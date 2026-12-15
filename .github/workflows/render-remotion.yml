@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'my-video/**'
+      - 'production/**'
       - '.github/workflows/render-remotion.yml'
   workflow_dispatch:
     inputs:
