@@ -159,15 +159,16 @@ function Action({frame}:{frame:number}) {
   const swing=smooth(13,14.1,t)*(1-smooth(15.2,16.1,t));
   const second=smooth(24,25.2,t)*(1-smooth(26.3,27.1,t));
   const cut=smooth(39.2,40.4,t);
+  const cutVisible = cut > 0.01;
   return <group>
     <group position={[0,0,0]} rotation={[0,0,0.12*Math.sin(t*1.8)]}>
       <Person x={-0.5} z={2.5} scale={1.2} main/>
     </group>
     <group position={[0,0,0]}>
       <Bamboo x={3.3} z=-0.5 scale={1.1}/>
-      {cut > 0.01 ? <group position={[3.3,1.25,-0.5]} rotation={[0,0,-cut*0.9]}>
+      {cutVisible ? ( <group position={[3.3,1.25,-0.5]} rotation={[0,0,-cut*0.9]}>
         <Cylinder p={[0,0.46,0]} r={0.16} h={0.92} m={bambooCut}/>
-      </group> : null}
+      </group> ) : null}
     </group>
     <group position={[-0.5,1.2,2.5]} rotation={[0,0,-0.7*swing-0.55*second]}>
       <Box p={[0.72,0.38,0]} s={[0.08,1.9,0.08]} m={steel}/>
