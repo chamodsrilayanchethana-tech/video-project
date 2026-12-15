@@ -167,6 +167,7 @@ function CameraRig({frame}:{frame:number}) {
     const pos=new THREE.Vector3(...(c.p as [number,number,number])).lerp(new THREE.Vector3(...(n.p as [number,number,number])),blend);
     const target=new THREE.Vector3(...(c.look as [number,number,number])).lerp(new THREE.Vector3(...(n.look as [number,number,number])),blend);
     pos.x+=Math.sin(t*0.7)*0.12;
+    pos.z+=Math.sin(t*0.35)*0.08;
     camera.position.copy(pos); camera.lookAt(target);
   });
   return null;
@@ -177,7 +178,7 @@ function Action({frame}:{frame:number}) {
   const second=smooth(24,25.2,t)*(1-smooth(26.3,27.1,t));
   const cut=smooth(39.2,40.4,t);
   return <group>
-    <group position={[0,0,0]} rotation={[0,0,0.12*Math.sin(t*1.8)]}>
+    <group position={[0,0.035*Math.sin(t*4),0]} rotation={[0,0,0.12*Math.sin(t*1.8)+0.10*swing+0.08*second]}>
       <Person x={-0.5} z={2.5} scale={1.2} main/>
     </group>
     <group position={[0,0,0]}>
@@ -208,13 +209,13 @@ export const ReferenceSamuraiRecreation:React.FC=()=>{
   const caption=captions.find(c=>t>=c[0]&&t<c[1])?.[2]??"";
   const fade=interpolate(frame,[0,12,1420,1433],[0,1,1,0],clamp);
   return <AbsoluteFill style={{background:"#202832"}}>
-    <Canvas dpr={0.65} gl={{antialias:false,alpha:false,powerPreference:"low-power"}} camera={{position:[0,7,17],fov:34}}>
+    <Canvas dpr={1} shadows gl={{antialias:true,alpha:false,powerPreference:"high-performance"}} camera={{position:[0,7,17],fov:34}}>
       <color attach="background" args={["#b8c5c5"]}/>
       <fog attach="fog" args={["#b8c5c5",17,34]}/>
-      <ambientLight intensity={1.15}/>
-      <hemisphereLight args={["#e8f1ff","#76604a",1.15]}/>
-      <directionalLight position={[-8,12,7]} intensity={2.5}/>
-      <pointLight position={[0,5,1]} intensity={0.7} color="#ffc879"/>
+      <ambientLight intensity={0.72}/>
+      <hemisphereLight args={["#e8f1ff","#76604a",0.9]}/>
+      <directionalLight castShadow position={[-8,12,7]} intensity={2.1} shadow-mapSize-width={1024} shadow-mapSize-height={1024}/>
+      <pointLight position={[0,5,1]} intensity={0.85} color="#ffc879"/>
       <Courtyard/>
       <Action frame={frame}/>
       <CameraRig frame={frame}/>
