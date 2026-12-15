@@ -12,7 +12,7 @@ const smooth = (a:number,b:number,t:number) => {
 const mat = (color:string, roughness=0.82, metalness=0) => new THREE.MeshStandardMaterial({color,roughness,metalness});
 const wood = mat("#68402c"), woodLight = mat("#a66c3f"), roof = mat("#343d48"), roofEdge = mat("#202a34");
 const cream = mat("#e8d8b9"), plaster = mat("#d7c5a2"), red = mat("#9d342b"), gold = mat("#c99b4d",0.4,0.45);
-const stone = mat("#9b9587"), stoneDark = mat("#696b68"), leafRed = mat("#c65b32"), leafGold = mat("#d79a35"), leafGreen = mat("#526b43");
+const stone = mat("#9b9587"), stoneDark = mat("#696b68"), leafRed = mat("#c65b32"), leafGold = mat("#d79a35");
 const steel = mat("#c7d0d3",0.22,0.85), black = mat("#1c2024"), skin = mat("#f0c7a1"), indigo = mat("#283b58"), charcoal = mat("#383b40");
 const bambooGreen = mat("#7e9d45",0.65), bambooRim = mat("#b4c46a"), bambooDark = mat("#526e37"), bambooStripe = mat("#c7d17c"), bambooCut = mat("#8da84e");
 
