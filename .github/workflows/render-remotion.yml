@@ -1,6 +1,10 @@
 name: Render Remotion video
 
 on:
+  pull_request:
+    paths:
+      - 'my-video/**'
+      - '.github/workflows/render-remotion.yml'
   workflow_dispatch:
     inputs:
       composition_id:
@@ -35,12 +39,15 @@ jobs:
 
       - name: Validate composition ID
         env:
-          COMPOSITION_ID: ${{ inputs.composition_id }}
+          COMPOSITION_ID: ${{ inputs.composition_id || 'MakeExplainTest' }}
         run: |
           if ! printf '%s' "$COMPOSITION_ID" | grep -Eq '^[A-Za-z0-9_-]+$'; then
             echo "Invalid composition ID. Use letters, numbers, underscores, or hyphens only."
             exit 1
           fi
+
+      - name: TypeScript check
+        run: npx tsc --noEmit
 
       - name: Render video
         env:
