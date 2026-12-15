@@ -82,10 +82,17 @@ jobs:
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of default=noprint_wrappers=1 out/video.mp4
           ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 out/video.mp4
 
+      - name: Generate technical QA report and review frames
+        run: |
+          cd ..
+          bash production/engine/qa-video.sh my-video/out/video.mp4 my-video/out/qa
+
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
         with:
           name: remotion-video
-          path: my-video/out/video.mp4
+          path: |
+            my-video/out/video.mp4
+            my-video/out/qa/
           if-no-files-found: error
           retention-days: 7
