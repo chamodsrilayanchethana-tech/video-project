@@ -164,7 +164,7 @@ function Action({frame}:{frame:number}) {
       <Person x={-0.5} z={2.5} scale={1.2} main/>
     </group>
     <group position={[0,0,0]}>
-      <Bamboo x={3.3} z=-0.5 scale={1.1}/>
+      <Bamboo x={3.3} z={-0.5} scale={1.1}/>
       <group position={[3.3,1.25,-0.5]} rotation={[0,0,-cut*0.9]} scale={[cut,cut,cut]}>
         <Cylinder p={[0,0.46,0]} r={0.16} h={0.92} m={bambooCut}/>
       </group>
