@@ -1,12 +1,17 @@
 name: Render Remotion video
 
 on:
+  pull_request:
+    paths:
+      - 'my-video/**'
+      - 'production/**'
+      - '.github/workflows/render-remotion.yml'
   workflow_dispatch:
     inputs:
       composition_id:
         description: "Exact Remotion composition ID from my-video/src/Root.tsx"
         required: true
-        default: "HelloWorld"
+        default: "MakeExplainTest"
         type: string
 
 permissions:
@@ -30,29 +35,64 @@ jobs:
           cache: npm
           cache-dependency-path: my-video/package-lock.json
 
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
       - name: Install dependencies
         run: npm ci
 
-      - name: Validate composition ID
-        env:
-          COMPOSITION_ID: ${{ inputs.composition_id }}
+      - name: Production engine syntax and smoke tests
         run: |
+          cd ..
+          node --check production/engine/script-to-blueprint.mjs
+          node --check production/engine/validate-blueprint.mjs
+          node production/engine/self-test.mjs
+
+      - name: Resolve composition ID
+        id: composition
+        env:
+          INPUT_COMPOSITION_ID: ${{ inputs.composition_id }}
+        run: |
+          COMPOSITION_ID="${INPUT_COMPOSITION_ID:-MakeExplainTest}"
           if ! printf '%s' "$COMPOSITION_ID" | grep -Eq '^[A-Za-z0-9_-]+$'; then
             echo "Invalid composition ID. Use letters, numbers, underscores, or hyphens only."
             exit 1
           fi
+          echo "id=$COMPOSITION_ID" >> "$GITHUB_OUTPUT"
+          echo "Rendering composition: $COMPOSITION_ID"
+
+      - name: TypeScript check
+        run: npx tsc --noEmit
+
+      - name: List available compositions
+        run: npx remotion compositions src/index.ts
 
       - name: Render video
         env:
-          COMPOSITION_ID: ${{ inputs.composition_id }}
+          COMPOSITION_ID: ${{ steps.composition.outputs.id }}
         run: |
           mkdir -p out
           npx remotion render src/index.ts "$COMPOSITION_ID" out/video.mp4 --codec h264 --crf 18
+
+      - name: Verify rendered MP4
+        run: |
+          test -s out/video.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of default=noprint_wrappers=1 out/video.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 out/video.mp4
+
+      - name: Generate technical QA report and review frames
+        run: |
+          cd ..
+          bash production/engine/qa-video.sh my-video/out/video.mp4 my-video/out/qa
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
         with:
           name: remotion-video
-          path: my-video/out/video.mp4
+          path: |
+            my-video/out/video.mp4
+            my-video/out/qa/
           if-no-files-found: error
           retention-days: 7
