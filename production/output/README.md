@@ -1,0 +1,1 @@
+The script compiler writes video-blueprint.json here. Claude must complete all shot fields and add asset-manifest.json before the package is render-ready. Generated outputs are not committed by default.
