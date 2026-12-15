@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 const root=process.cwd(), tmp=fs.mkdtempSync(path.join(os.tmpdir(),"make-explain-"));
 try{
  const script=path.join(tmp,"script.md");
- fs.writeFileSync(script,"# Why Do We Dream?\n\nScientists study the brain during sleep.\n\nDreams involve memory, emotion and neural activity.");
+ fs.writeFileSync(script,"# Why Do We Dream?\n\nScientists study the brain, neurons, biology and neural activity during sleep.\n\nDreams involve memory, emotion and neural activity.");
  const run=spawnSync(process.execPath,[path.join(root,"production/engine/script-to-blueprint.mjs"),script,"--out",path.join(tmp,"blueprint.json")],{encoding:"utf8"});
  if(run.status!==0)throw new Error(run.stderr||"compiler exited non-zero");
  const b=JSON.parse(fs.readFileSync(path.join(tmp,"blueprint.json"),"utf8"));
