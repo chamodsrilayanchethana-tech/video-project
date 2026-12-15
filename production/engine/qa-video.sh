@@ -27,7 +27,7 @@ ffmpeg -hide_banner -i "$INPUT" -vf "blackdetect=d=1.0:pix_th=0.10" -an -f null 
  echo "Make Explain technical QA"
  echo "File: $INPUT"
  echo "Duration: $DURATION seconds"
- echo "Video: $VIDEO_CODEC $WIDTH"x"$HEIGHT" $FPS fps"
+ echo "Video: $VIDEO_CODEC ${WIDTH}x${HEIGHT} $FPS fps"
  echo "Audio streams: $AUDIO_COUNT"
  echo "Review frames: frame-010.jpg, frame-050.jpg, frame-090.jpg"
  echo "Black-frame scan: $BLACK_LOG (review detected intervals; intentional fades may be valid)"
