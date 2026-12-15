@@ -16,7 +16,7 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{titleText:"Welcome to Remotion",titleColor:"#000000"}} />
       </Folder>
       <Composition id="MakeExplainTest" component={MakeExplainTest} durationInFrames={240} fps={30} width={1080} height={1920} />
-      <Composition id="ReferenceSamuraiRecreation" component={ReferenceSamuraiRecreation} durationInFrames={1433} fps={30} width={720} height={1280} />
+      <Composition id="ReferenceSamuraiRecreation" component={ReferenceSamuraiRecreation} durationInFrames={1433} fps={30} width={1080} height={1920} />
       <Composition id="HelloWorld" component={HelloWorld} durationInFrames={150} fps={30} width={1920} height={1080}
         defaultProps={{titleText:"Welcome to Remotion",titleColor:"#000000"}} />
     </>
