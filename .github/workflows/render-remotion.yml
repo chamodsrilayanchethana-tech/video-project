@@ -20,7 +20,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: my-video
@@ -74,7 +74,7 @@ jobs:
           COMPOSITION_ID: ${{ steps.composition.outputs.id }}
         run: |
           mkdir -p out
-          npx remotion render src/index.ts "$COMPOSITION_ID" out/video.mp4 --codec h264 --crf 18
+          npx remotion render src/index.ts "$COMPOSITION_ID" out/video.mp4 --codec h264 --crf 20 --concurrency=2
 
       - name: Verify rendered MP4
         run: |
