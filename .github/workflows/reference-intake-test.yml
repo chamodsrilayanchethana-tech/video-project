@@ -1,0 +1,48 @@
+name: Reference intake tool tests
+
+on:
+  pull_request:
+    paths:
+      - 'production/engine/analyze-reference-video.sh'
+      - '.github/workflows/reference-intake-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-reference-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Validate shell syntax
+        run: bash -n production/engine/analyze-reference-video.sh
+
+      - name: Generate synthetic test video
+        run: |
+          mkdir -p /tmp/reference-intake-test
+          ffmpeg -hide_banner -loglevel error \
+            -f lavfi -i "color=c=navy:s=640x360:r=24:d=2" \
+            -f lavfi -i "color=c=gold:s=640x360:r=24:d=2" \
+            -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=4" \
+            -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0[v]" \
+            -map "[v]" -map 2:a -shortest -c:v libx264 -pix_fmt yuv420p -c:a aac \
+            /tmp/reference-intake-test/reference.mp4
+
+      - name: Run forensic intake and verify outputs
+        run: |
+          bash production/engine/analyze-reference-video.sh \
+            /tmp/reference-intake-test/reference.mp4 \
+            /tmp/reference-intake-test/output
+          test -s /tmp/reference-intake-test/output/ffprobe.json
+          test -s /tmp/reference-intake-test/output/analysis-checklist.md
+          test -s /tmp/reference-intake-test/output/contact-sheet-1fps.jpg
+          test "$(find /tmp/reference-intake-test/output/frames-1fps -name '*.jpg' | wc -l)" -ge 3
