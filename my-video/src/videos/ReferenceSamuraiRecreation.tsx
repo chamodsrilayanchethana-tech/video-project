@@ -149,8 +149,6 @@ function CameraRig({frame}:{frame:number}) {
     ];
     let idx=cuts.findIndex(c=>t>=c.s&&t<c.e); if(idx<0)idx=cuts.length-1;
     const c=cuts[idx],n=cuts[Math.min(idx+1,cuts.length-1)];
-    const k=smooth(c.s,c.e,t);
-    const local=(t-c.s)/(c.e-c.s);
     const blend=idx===cuts.length-1?0:smooth(c.e-0.45,c.e+0.3,t);
     const pos=new THREE.Vector3(...(c.p as [number,number,number])).lerp(new THREE.Vector3(...(n.p as [number,number,number])),blend);
     const target=new THREE.Vector3(...(c.look as [number,number,number])).lerp(new THREE.Vector3(...(n.look as [number,number,number])),blend);
