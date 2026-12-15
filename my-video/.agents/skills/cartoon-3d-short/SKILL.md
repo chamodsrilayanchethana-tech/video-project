@@ -118,3 +118,45 @@ Before rendering, run:
 The validator must pass with no missing asset, incomplete shot, generic TODO, or missing manifest. Do not bypass it to force a render.
 
 For every final video, provide a per-shot visual review report and audio review report in production/<video-id>/qc/. Include representative opening, middle, ending and action frames. A successful TypeScript build or MP4 render alone is not visual approval.
+
+
+## Reference-video visual benchmark (measurable art direction)
+
+The supplied 47.77-second reference is a polished, stylized 3D animated short in a vertical 9:16 frame. Its visual language is **not photorealism and not low-poly minimalism**. It combines deliberately simplified, expressive cartoon characters with richly dressed, dimensional environments and cinematic presentation.
+
+### Character target
+- Use fully volumetric 3D characters with a coherent head, face, torso, pelvis, separate limbs, hands and feet. A simplified cartoon face is acceptable; flat cut-outs are not.
+- Preserve expressive face design: readable eyes and brows, mouth shapes, cheek/jaw silhouette and head turns. Expressions must change with the action and narration.
+- Clothing must read as constructed garments: layered pieces, collars/cuffs/waist ties, folds, seams and material response. Avoid a single plain capsule or featureless shirt.
+- Use proper rigging or articulated joints. Actions need anticipation, follow-through, weight transfer, foot contact and believable prop interaction. No floating feet, sliding, stiff T-poses or loop-only movement where the story calls for acting.
+- Maintain consistent character proportions, face, wardrobe, accessories and scale in every shot.
+
+### Environment and materials target
+- Build complete sets, not a ground plane with a few primitives. Every shot needs intentional foreground, subject area and background layers.
+- Use script-appropriate architecture, set dressing, vegetation, furniture, tools, signs and story props. Populate the world with purposeful detail while keeping the subject readable.
+- Materials need visible identity and variation: wood grain, stone/tile joints, fabric, metal, painted plaster, glass and foliage should not all look like flat single-colour plastic.
+- Use high-quality hand-painted or physically based textures where appropriate, bevelled edges, varied roughness, subtle wear and contact detail. Avoid obvious primitive-only geometry as the final asset treatment.
+- Light the scene with a motivated key light, soft fill, rim separation where useful, contact shadows, ambient occlusion and a deliberate warm/cool palette. Reflections should match the material and environment.
+- Establish depth with parallax, atmospheric perspective and layered set dressing. Use depth of field only when it improves focus; never blur away required story information.
+
+### Cinematography and edit target
+- Compose for mobile vertical viewing. Keep faces, hands, props and essential action clear inside safe margins.
+- Use a mixture of establishing wides, medium character action, close facial reactions and prop inserts. Camera movement must reveal or follow the story, not drift randomly.
+- Use smooth tracking, motivated pans, push-ins and occasional orbits with stable horizon and consistent screen direction.
+- Keep motion fluid at 30 fps. Avoid abrupt pose jumps, frozen characters, repeated identical cycles, clipping through props and camera collisions.
+- Transitions must preserve spatial and narrative continuity. Each cut should advance the narration or show a meaningful reaction.
+
+### Subtitle treatment
+- Match the reference's bold, high-contrast, lower-centre word/phrase captions when narration is supplied, unless the user asks for no captions.
+- Captions must use the approved narration language and reliable phrase/word timing; use a readable bold sans-serif face, white fill, dark outline/shadow and mobile-safe placement.
+- Never invent captions, display future narration early, or cover faces and important props. No title cards, logos, watermarks or decorative overlays.
+
+### Quality rejection rules
+Reject a render as **not reference-matched** if any of these are true:
+- The main character is assembled from a few capsules/spheres and lacks designed clothing, face detail or articulated acting.
+- The environment is mostly empty, uses obvious repeated primitive trees/buildings, or lacks material/texture variation and set dressing.
+- Shadows, reflections, depth layers or camera composition are missing or visibly broken.
+- Characters slide, float, clip, freeze, lose identity or fail to interact with props.
+- Captions are absent when requested, mistimed, misspelled or cover the action.
+- Any watermark, platform logo, accidental UI, creator mark or unrequested text appears.
+A successful render command is only a technical pass. Reference matching requires visual review of the complete video, not only three still frames.
