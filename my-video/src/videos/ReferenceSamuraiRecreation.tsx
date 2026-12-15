@@ -14,6 +14,7 @@ const wood = mat("#68402c"), woodLight = mat("#a66c3f"), roof = mat("#343d48"), 
 const cream = mat("#e8d8b9"), plaster = mat("#d7c5a2"), red = mat("#9d342b"), gold = mat("#c99b4d",0.4,0.45);
 const stone = mat("#9b9587"), stoneDark = mat("#696b68"), leafRed = mat("#c65b32"), leafGold = mat("#d79a35"), leafGreen = mat("#526b43");
 const steel = mat("#c7d0d3",0.22,0.85), black = mat("#1c2024"), skin = mat("#f0c7a1"), indigo = mat("#283b58"), charcoal = mat("#383b40");
+const bambooGreen = mat("#7e9d45",0.65), bambooRim = mat("#b4c46a"), bambooDark = mat("#526e37"), bambooStripe = mat("#c7d17c"), bambooCut = mat("#8da84e");
 
 function Box({p,s,m, r}:{p:[number,number,number];s:[number,number,number];m:THREE.Material;r?:[number,number,number]}) {
   return <mesh position={p} rotation={r} castShadow receiveShadow material={m}><boxGeometry args={s}/></mesh>;
@@ -84,10 +85,10 @@ function Lantern({x,z}:{x:number;z:number}) {
 function Bamboo({x=3.4,z=-0.4,scale=1}:{x?:number;z?:number;scale?:number}) {
   return <group position={[x,0,z]} scale={scale}>
     {[0,0.9,1.8].map((v,i)=><group key={i} position={[0,v,0]}>
-      <Cylinder p={[0,0.46,0]} r={0.16} h={0.92} m={mat("#7e9d45",0.65)}/>
-      <Cylinder p={[0,0.91,0]} r={0.18} h={0.08} m={mat("#b4c46a")}/>
-      <Cylinder p={[0,0.05,0]} r={0.18} h={0.07} m={mat("#526e37")}/>
-      <Box p={[0.04,0.5,0.145]} s={[0.025,0.62,0.012]} m={mat("#c7d17c")}/>
+      <Cylinder p={[0,0.46,0]} r={0.16} h={0.92} m={bambooGreen}/>
+      <Cylinder p={[0,0.91,0]} r={0.18} h={0.08} m={bambooRim}/>
+      <Cylinder p={[0,0.05,0]} r={0.18} h={0.07} m={bambooDark}/>
+      <Box p={[0.04,0.5,0.145]} s={[0.025,0.62,0.012]} m={bambooStripe}/>
     </group>)}
   </group>;
 }
@@ -109,11 +110,7 @@ function Person({x,z,scale=1,main=false,variant=0,turn=0}:{x:number;z:number;sca
     <Box p={[0,1.67,0.3]} s={[0.14,0.035,0.03]} m={black}/>
     <Cylinder p={[-0.48,1.3,0]} r={0.11} h={0.7} m={skin} rot={[0,0,-0.35]}/>
     <Cylinder p={[0.48,1.3,0]} r={0.11} h={0.7} m={skin} rot={[0,0,0.35]}/>
-    {main&&<group position={[0,0.98,0.23]} rotation={[0,0,-0.35]}>
-      <Box p={[0.5,0.38,0]} s={[0.09,1.6,0.08]} m={steel}/>
-      <Box p={[0.5,-0.42,0]} s={[0.16,0.24,0.14]} m={wood}/>
-      <Box p={[0.5,-0.28,0]} s={[0.28,0.07,0.16]} m={gold}/>
-    </group>}
+
   </group>;
 }
 function Courtyard() {
@@ -169,7 +166,7 @@ function Action({frame}:{frame:number}) {
     <group position={[0,0,0]}>
       <Bamboo x={3.3} z=-0.5 scale={1.1}/>
       {cut > 0.01 ? <group position={[3.3,1.25,-0.5]} rotation={[0,0,-cut*0.9]}>
-        <Cylinder p={[0,0.46,0]} r={0.16} h={0.92} m={mat("#8da84e")}/>
+        <Cylinder p={[0,0.46,0]} r={0.16} h={0.92} m={bambooCut}/>
       </group> : null}
     </group>
     <group position={[-0.5,1.2,2.5]} rotation={[0,0,-0.7*swing-0.55*second]}>
