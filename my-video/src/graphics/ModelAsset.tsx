@@ -1,7 +1,7 @@
 import React, {useMemo} from "react";
 import {useLoader} from "@react-three/fiber";
 import {staticFile} from "remotion";
-import {Group} from "three";
+import {Mesh} from "three";
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
 
 export type ModelAssetProps = {
@@ -31,9 +31,10 @@ export const ModelAsset: React.FC<ModelAssetProps> = ({
   const object = useMemo(() => {
     const clone = gltf.scene.clone(true);
     clone.traverse((node) => {
-      if ("isMesh" in node && node.isMesh) {
-        node.castShadow = castShadow;
-        node.receiveShadow = receiveShadow;
+      const mesh = node as Mesh;
+      if (mesh.isMesh) {
+        mesh.castShadow = castShadow;
+        mesh.receiveShadow = receiveShadow;
       }
     });
     return clone;
@@ -41,7 +42,7 @@ export const ModelAsset: React.FC<ModelAssetProps> = ({
 
   return (
     <primitive
-      object={object as Group}
+      object={object}
       position={position}
       rotation={rotation}
       scale={scale}
