@@ -31,7 +31,7 @@ export const PremiumCharacter: React.FC<{
   const stride = motion === "idle" ? 0 : Math.sin(phase) * (motion === "run" ? 0.62 : 0.34);
   const bob = motion === "idle" ? Math.sin(phase) * 0.012 : Math.abs(Math.sin(phase * 2)) * 0.055;
   const browTilt = emotion === "concerned" ? 0.16 : emotion === "surprised" ? -0.08 : 0;
-  const eyeScale = emotion === "surprised" ? 1.22 : 1;
+  const eyeScale = emotion === "surprised" ? 1.1 : 1;
   const mouthScaleY = emotion === "happy" ? 0.55 : emotion === "surprised" ? 1.45 : 0.22;
 
   const limb = (side: -1 | 1, lower: number, material: string) => (
@@ -74,55 +74,55 @@ export const PremiumCharacter: React.FC<{
         <meshStandardMaterial color={skinColor} roughness={0.72} />
       </mesh>
       <group position={[0, 1.72, 0]}>
-        <mesh scale={[0.235, 0.29, 0.22]} castShadow>
+        <mesh scale={[0.19, 0.245, 0.185]} castShadow>
           <sphereGeometry args={[1, 32, 24]} />
           <meshPhysicalMaterial color={skinColor} roughness={0.68} clearcoat={0.04} />
         </mesh>
         {/* Jaw/chin plane */}
-        <mesh position={[0, -0.15, 0.035]} scale={[0.16, 0.095, 0.16]} castShadow>
+        <mesh position={[0, -0.135, 0.028]} scale={[0.13, 0.075, 0.13]} castShadow>
           <sphereGeometry args={[1, 24, 16]} />
           <meshStandardMaterial color={skinColor} roughness={0.72} />
         </mesh>
         {/* Ears */}
         {([-1, 1] as const).map((side) => (
-          <mesh key={side} position={[side * 0.23, -0.015, -0.005]} scale={[0.055, 0.082, 0.045]} castShadow>
+          <mesh key={side} position={[side * 0.19, -0.012, -0.005]} scale={[0.038, 0.06, 0.032]} castShadow>
             <sphereGeometry args={[1, 18, 14]} />
             <meshStandardMaterial color={skinColor} roughness={0.75} />
           </mesh>
         ))}
         {/* Hair cap and swept-back volume */}
-        <mesh position={[0, 0.18, -0.018]} scale={[0.24, 0.15, 0.225]} castShadow>
+        <mesh position={[0, 0.155, -0.018]} scale={[0.195, 0.105, 0.19]} castShadow>
           <sphereGeometry args={[1, 28, 18]} />
           <meshStandardMaterial color={hairColor} roughness={0.82} />
         </mesh>
-        <mesh position={[-0.11, 0.12, 0.145]} rotation={[0.08, 0, -0.22]} scale={[0.14, 0.09, 0.09]} castShadow>
+        <mesh position={[-0.085, 0.105, 0.125]} rotation={[0.08, 0, -0.22]} scale={[0.105, 0.065, 0.065]} castShadow>
           <sphereGeometry args={[1, 20, 14]} />
           <meshStandardMaterial color={hairColor} roughness={0.8} />
         </mesh>
         {/* Eye sockets, eyeballs and brows */}
         {([-1, 1] as const).map((side) => (
-          <group key={side} position={[side * 0.087, 0.015, 0.188]}>
-            <mesh scale={[0.052, 0.047 * eyeScale, 0.025]}>
+          <group key={side} position={[side * 0.068, 0.012, 0.158]}>
+            <mesh scale={[0.036, 0.028 * eyeScale, 0.014]}>
               <sphereGeometry args={[1, 20, 14]} />
-              <meshStandardMaterial color="#f1e9df" roughness={0.36} />
+              <meshStandardMaterial color="#d8d2c8" roughness={0.42} />
             </mesh>
-            <mesh position={[0, 0, 0.021]} scale={[0.019, 0.027 * eyeScale, 0.012]}>
+            <mesh position={[0, 0, 0.013]} scale={[0.013, 0.019 * eyeScale, 0.008]}>
               <sphereGeometry args={[1, 16, 12]} />
               <meshStandardMaterial color="#3a2923" roughness={0.34} />
             </mesh>
-            <mesh position={[0, 0.073, 0.002]} rotation={[0, 0, side * browTilt]} castShadow>
-              <capsuleGeometry args={[0.012, 0.075, 3, 8]} />
+            <mesh position={[0, 0.052, 0.002]} rotation={[0, 0, side * browTilt]} castShadow>
+              <capsuleGeometry args={[0.008, 0.052, 3, 8]} />
               <meshStandardMaterial color={hairColor} roughness={0.82} />
             </mesh>
           </group>
         ))}
         {/* Nose bridge and tip */}
-        <mesh position={[0, -0.045, 0.215]} rotation={[0.18, 0, 0]} scale={[0.034, 0.075, 0.045]} castShadow>
+        <mesh position={[0, -0.035, 0.181]} rotation={[0.18, 0, 0]} scale={[0.025, 0.052, 0.03]} castShadow>
           <sphereGeometry args={[1, 18, 14]} />
           <meshStandardMaterial color={skinColor} roughness={0.7} />
         </mesh>
         {/* Mouth */}
-        <mesh position={[0, -0.125, 0.196]} scale={[0.045, 0.012 * mouthScaleY, 0.009]}>
+        <mesh position={[0, -0.105, 0.16]} scale={[0.031, 0.006 * mouthScaleY, 0.005]}>
           <sphereGeometry args={[1, 18, 12]} />
           <meshStandardMaterial color="#512d2b" roughness={0.8} />
         </mesh>
