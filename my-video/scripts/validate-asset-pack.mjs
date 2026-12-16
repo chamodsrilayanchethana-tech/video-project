@@ -33,8 +33,7 @@ for (const asset of credits.assets) {
       ].filter((uri) => typeof uri === "string" && !uri.startsWith("data:"));
       for (const uri of refs) {
         const dependency = path.resolve(path.dirname(absolute), uri);
-        if (!dependency.startsWith(path.resolve(path.dirname(absolute)) + path.sep) &&
-            dependency !== path.resolve(path.dirname(absolute), uri)) {
+        if (path.isAbsolute(uri) || uri.split(/[\\\\/]/).includes("..")) {
           throw new Error(`Unsafe GLTF dependency: ${uri}`);
         }
         await stat(dependency);
