@@ -51,6 +51,7 @@ const HeroStage: React.FC = () => {
         <cylinderGeometry args={[0.92, 1.02, 0.16, 64]} />
         <meshPhysicalMaterial color="#303b49" roughness={0.4} metalness={0.36} clearcoat={0.24} />
       </mesh>
+      <ShaderOverlay preset="cinematic" intensity={0.7} />
     </>
   );
 };
