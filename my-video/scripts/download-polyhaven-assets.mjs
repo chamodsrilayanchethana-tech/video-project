@@ -7,7 +7,7 @@ const manifestPath = path.join(root, ".agents/skills/realistic-3d-environments/a
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 const api = "https://api.polyhaven.com";
 const userAgent = "MakeExplainVideoPipeline/1.0 (asset-downloader)";
-const maxBytes = Number(process.env.MAX_ASSET_BYTES ?? 80 * 1024 * 1024);
+const maxBytes = Number(process.env.MAX_ASSET_BYTES ?? 160 * 1024 * 1024);
 const selected = process.argv.slice(2);
 const assets = manifest.assets.filter((asset) => selected.length === 0 || selected.includes(asset.id));
 
@@ -39,14 +39,12 @@ const chooseFiles = (asset, fileTree) => {
     return preferred ? [preferred] : [];
   }
   if (asset.assetType === "model") {
-    const matches = candidates.filter((file) => {
-      const extension = path.extname(new URL(file.url).pathname).toLowerCase();
-      const formatFolder = file.trail.some((part) => part.toLowerCase() === (asset.format ?? "gltf"));
-      const resolutionMatch = file.trail.includes(resolution) || !file.trail.some((part) => /^\\d+k$/i.test(part));
-      return formatFolder && resolutionMatch &&
-        [".gltf", ".glb", ".bin", ".jpg", ".jpeg", ".png", ".webp"].includes(extension);
+    const format = (asset.format ?? "gltf").toLowerCase();
+    return candidates.filter((file) => {
+      const filename = path.basename(new URL(file.url).pathname).toLowerCase();
+      const formatFolder = file.trail.some((part) => part.toLowerCase() === format);
+      return formatFolder && (filename.endsWith(`_${resolution}.gltf`) || filename.endsWith(`_${resolution}.glb`));
     });
-    return matches;
   }
   const aliases = {
     diffuse: ["diff", "diffuse"],
@@ -76,7 +74,7 @@ const chooseFiles = (asset, fileTree) => {
   return [...new Map(selected.map((file) => [file.url, file])).values()];
 };
 
-const download = async (asset, file) => {
+const download = async (asset, file, relativePath) => {
   if (!file.url.startsWith("https://dl.polyhaven.org/")) {
     throw new Error(`Refusing unexpected download host for ${asset.id}: ${file.url}`);
   }
@@ -89,16 +87,38 @@ const download = async (asset, file) => {
   if (bytes.length > maxBytes) throw new Error(`Downloaded file exceeds size budget: ${asset.id}`);
   const name = path.basename(new URL(file.url).pathname);
   const directory = path.resolve(root, asset.localDirectory);
-  let relativeDirectory = [];
-  if (asset.assetType === "model") {
-    const formatIndex = file.trail.findIndex((part) => part.toLowerCase() === (asset.format ?? "gltf"));
-    relativeDirectory = file.trail.slice(formatIndex + 1).filter((part) => part !== asset.resolution);
+  const safeRelative = relativePath ?? name;
+  if (path.isAbsolute(safeRelative) || safeRelative.split(/[\\/]/).includes("..")) {
+    throw new Error(`Unsafe model dependency path for ${asset.id}: ${safeRelative}`);
   }
-  const targetDirectory = path.join(directory, ...relativeDirectory);
-  await mkdir(targetDirectory, {recursive: true});
-  const target = path.join(targetDirectory, name);
+  const target = path.resolve(directory, safeRelative);
+  if (!target.startsWith(directory + path.sep)) throw new Error(`Model dependency escaped asset directory: ${safeRelative}`);
+  await mkdir(path.dirname(target), {recursive: true});
   await writeFile(target, bytes);
   return {path: path.relative(root, target).replaceAll(path.sep, "/"), bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex"), sourceUrl: file.url};
+};
+
+const downloadModel = async (asset, modelFile, candidates) => {
+  const response = await fetch(modelFile.url, {headers: {"User-Agent": userAgent}});
+  if (!response.ok) throw new Error(`Model manifest download failed (${response.status}): ${modelFile.url}`);
+  const modelBytes = Buffer.from(await response.arrayBuffer());
+  if (modelBytes.length > maxBytes) throw new Error(`Model file exceeds size budget: ${asset.id}`);
+  const modelDocument = JSON.parse(modelBytes.toString("utf8"));
+  const dependencies = [
+    ...(modelDocument.buffers ?? []).map((entry) => entry.uri),
+    ...(modelDocument.images ?? []).map((entry) => entry.uri),
+  ].filter((uri) => typeof uri === "string" && !uri.startsWith("data:"));
+  const modelName = path.basename(new URL(modelFile.url).pathname);
+  const results = [await download(asset, modelFile, modelName)];
+  for (const uri of dependencies) {
+    const dependencyName = path.basename(uri);
+    const match = candidates.find((candidate) =>
+      path.basename(new URL(candidate.url).pathname) === dependencyName,
+    );
+    if (!match) throw new Error(`Missing GLTF dependency "${uri}" for ${asset.id}`);
+    results.push(await download(asset, match, uri));
+  }
+  return results;
 };
 
 const creditsPath = path.join(root, "public/assets/ASSET_CREDITS.json");
@@ -115,7 +135,12 @@ for (const asset of assets) {
   const files = chooseFiles(asset, fileTree);
   if (files.length === 0) throw new Error(`No ${asset.resolution} files found for ${asset.id}`);
   const downloaded = [];
-  for (const file of files) downloaded.push(await download(asset, file));
+  if (asset.assetType === "model") {
+    const allCandidates = findFiles(fileTree);
+    for (const file of files) downloaded.push(...await downloadModel(asset, file, allCandidates));
+  } else {
+    for (const file of files) downloaded.push(await download(asset, file));
+  }
   credits.assets = credits.assets.filter((item) => item.id !== asset.id);
   credits.assets.push({
     id: asset.id,
