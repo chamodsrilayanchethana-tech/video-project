@@ -13,40 +13,40 @@ const HeroStage: React.FC = () => {
 
   return (
     <>
-      <color attach="background" args={["#111a27"]} />
-      <fog attach="fog" args={["#111a27", 12, 30]} />
-      <CinematicLighting mood="dramatic" intensity={1.05} />
+      <color attach="background" args={["#182636"]} />
+      <fog attach="fog" args={["#182636", 11, 30]} />
+      <CinematicLighting mood="warm" intensity={1.2} />
       <group position={[0, -0.11, 0]}>
-        <ShadowGround size={42} color="#202a35" y={0} />
+        <ShadowGround size={52} color="#66746b" y={0} />
       </group>
-      <group position={[0, -0.58, -7]}>
+      <group position={[0, -0.72, -9]}>
         <WorkshopTerrain size={30} segments={88} seed={7} color="#465b51" detailScale={1.4} />
       </group>
 
       {/* Character turn and breathing are deterministic from the Remotion frame. */}
-      <group position={[0, 0, 0]} rotation-y={turn} scale={pulse}>
+      <group position={[1.55, 0.15, 0]} rotation-y={turn} scale={pulse}>
         <PremiumCharacter
           frame={frame}
           motion="idle"
           emotion="concerned"
           skinColor="#b97854"
           hairColor="#211b1a"
-          outfitColor="#253b52"
-          accentColor="#b88b52"
+          outfitColor="#536f8b"
+          accentColor="#c28b54"
           scale={1.18}
         />
       </group>
 
       {/* A few physically shaded hero props make the material response visible. */}
-      <mesh position={[-1.25, 0.34, -0.25]} rotation={[0.18, 0.3, 0.2]} castShadow>
+      <mesh position={[-0.55, 0.42, -0.25]} rotation={[0.18, 0.3, 0.2]} castShadow>
         <torusGeometry args={[0.34, 0.085, 20, 56]} />
         <WorkshopPhysicalMaterial color="#b97842" roughness={0.28} metalness={0.68} clearcoat={0.42} detailScale={5} detailStrength={0.08} />
       </mesh>
-      <mesh position={[1.28, 0.2, -0.45]} rotation={[0.2, -0.3, 0]} castShadow>
+      <mesh position={[2.8, 0.3, -0.45]} rotation={[0.2, -0.3, 0]} castShadow>
         <dodecahedronGeometry args={[0.36, 1]} />
         <WorkshopPhysicalMaterial color="#607c91" roughness={0.34} metalness={0.32} clearcoat={0.25} detailScale={4} detailStrength={0.12} />
       </mesh>
-      <mesh position={[0, -0.02, -1.05]} castShadow receiveShadow>
+      <mesh position={[1.55, -0.02, -1.05]} castShadow receiveShadow>
         <cylinderGeometry args={[0.92, 1.02, 0.16, 64]} />
         <meshPhysicalMaterial color="#303b49" roughness={0.4} metalness={0.36} clearcoat={0.24} />
       </mesh>
@@ -67,7 +67,7 @@ export const GraphicsShowcase: React.FC = () => {
       <ThreeCanvas
         width={width}
         height={height}
-        camera={{fov: 38, position: [3.15, 2.05, 6.4]}}
+        camera={{fov: 42, position: [3.15, 3.0, 7.5], rotation: [-0.2, 0.4, 0]}}
         shadows
         style={{width: "100%", height: "100%"}}
       >
