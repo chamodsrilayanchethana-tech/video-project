@@ -1,0 +1,47 @@
+name: Sync upstream motion skills
+
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "skills.sync.json"
+      - "tools/sync-skills.mjs"
+      - ".github/workflows/sync-motion-skills.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-upstream-motion-skills
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Sync core skills from official pack repositories
+        run: node tools/sync-skills.mjs
+      - name: Validate synced skills
+        run: node tools/sync-skills.mjs --check
+      - name: Commit synced skills when changed
+        run: |
+          git add -A skills
+          if git diff --cached --quiet; then
+            echo "Core motion skills are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(motion): sync official motion skills"
+          git push
