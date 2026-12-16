@@ -86,7 +86,7 @@ function sync() {
       const destination = path.join(skillsDir, folder);
       const skillFile = path.join(destination, "SKILL.md");
       const source = readFileSync(skillFile, "utf8");
-      for (const [, kind, target] of source.matchAll(/(?<![\\w./-])(?:\\.\\/)?(scripts|references)\\/([\\w.-]+(?:\\/[\\w.-]+)*)/g)) {
+      for (const [, kind, target] of source.matchAll(/(?<![\w./-])(?:\.\/)?(scripts|references)\/([\w.-]+(?:\/[\w.-]+)*)/g)) {
         const targetPath = path.join(destination, kind, target);
         if (existsSync(targetPath)) continue;
         const suffix = path.join(kind, target);
