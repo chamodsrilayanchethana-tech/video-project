@@ -18,7 +18,7 @@ function frontmatterName(file) {
 }
 
 function* localSupportReferences(source) {
-  const pattern = /(?<![\\w./-])(?:\\.\\/)?(scripts|references)\\/([\\w.-]+(?:\\/[\\w.-]+)*)/g;
+  const pattern = /(?<![\w./-])(?:\.\/)?(scripts|references)\/([\w.-]+(?:\/[\w.-]+)*)/g;
   for (const match of source.matchAll(pattern)) {
     // Markdown prose often places a full stop directly after a filename.
     const target = match[2].replace(/[.,;:!?]+$/, "");
