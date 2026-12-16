@@ -5,6 +5,7 @@ import {CinematicLighting, ShadowGround} from "../graphics/CinematicLighting";
 import {PremiumCharacter} from "../graphics/PremiumCharacter";
 import {WorkshopPhysicalMaterial} from "../graphics/WorkshopPhysicalMaterial";
 import {WorkshopTerrain} from "../graphics/WorkshopTerrain";
+import {ShaderOverlay} from "../graphics/ShaderOverlay";
 
 const HeroStage: React.FC = () => {
   const frame = useCurrentFrame();
@@ -24,7 +25,7 @@ const HeroStage: React.FC = () => {
       </group>
 
       {/* Character turn and breathing are deterministic from the Remotion frame. */}
-      <group position={[0.15, -0.48, 0]} rotation-y={turn} scale={pulse * 1.55}>
+      <group position={[0.85, -0.48, 0]} rotation-y={turn} scale={pulse * 1.55}>
         <PremiumCharacter
           frame={frame}
           motion="idle"
@@ -38,15 +39,15 @@ const HeroStage: React.FC = () => {
       </group>
 
       {/* A few physically shaded hero props make the material response visible. */}
-      <mesh position={[-1.75, 0.48, -0.35]} rotation={[0.18, 0.3, 0.2]} castShadow>
+      <mesh position={[-1.55, 0.48, -0.35]} rotation={[0.18, 0.3, 0.2]} castShadow>
         <torusGeometry args={[0.34, 0.085, 20, 56]} />
         <WorkshopPhysicalMaterial color="#b97842" roughness={0.28} metalness={0.68} clearcoat={0.42} detailScale={5} detailStrength={0.08} />
       </mesh>
-      <mesh position={[1.85, 0.36, -0.55]} rotation={[0.2, -0.3, 0]} castShadow>
+      <mesh position={[2.0, 0.36, -0.55]} rotation={[0.2, -0.3, 0]} castShadow>
         <dodecahedronGeometry args={[0.36, 1]} />
         <WorkshopPhysicalMaterial color="#607c91" roughness={0.34} metalness={0.32} clearcoat={0.25} detailScale={4} detailStrength={0.12} />
       </mesh>
-      <mesh position={[0.15, -0.02, -1.05]} castShadow receiveShadow>
+      <mesh position={[0.85, -0.02, -1.05]} castShadow receiveShadow>
         <cylinderGeometry args={[0.92, 1.02, 0.16, 64]} />
         <meshPhysicalMaterial color="#303b49" roughness={0.4} metalness={0.36} clearcoat={0.24} />
       </mesh>
