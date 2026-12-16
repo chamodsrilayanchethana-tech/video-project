@@ -43,6 +43,8 @@ jobs:
 
       - name: Download licensed PBR assets for local rendering
         run: node scripts/download-polyhaven-assets.mjs
+      - name: Validate all downloaded asset files and GLTF dependencies
+        run: node scripts/validate-asset-pack.mjs
       - name: Verify PBR files exist in Remotion public directory
         run: |
           test -s public/assets/polyhaven/textures/asphalt_02/asphalt_02_diff_2k.jpg
