@@ -1,76 +1,99 @@
 ---
 name: cartoon-3d-short
-description: Produce original 55-70 second vertical Make Explain shorts with flat 2D characters in custom 3D toon environments, using the existing Remotion + Three.js project. Use when the user asks for the cartoon 3D short style or this production pipeline.
+description: Produce premium cinematic 3D animated Make Explain videos with fully volumetric 3D characters, physically based materials, professional lighting, real shadows, cinematic cameras and high-quality motion using Remotion + Three.js. Use for all new video graphics unless the user explicitly requests 2D.
 ---
 
-# Cartoon 3D short — Make Explain adapter
+# Make Explain — Premium 3D Graphics Production Engine
 
-This skill adapts the supplied `claude-animated-shorts` workflow to the existing `my-video/` Remotion project. It is an integration guide, not a claim that the original bridge demo's complete assets are already installed.
+This is the default graphics-production standard for the repository. It upgrades the earlier flat-character / simple-toon approach. The target is polished, dimensional, cinematic 3D storytelling—not children's-book drawings, flat 2D cut-outs, emoji-like faces, or primitive-looking scenes.
 
-## Project rules
+## Non-negotiable visual direction
 
-- Work inside `my-video/`; do not replace the existing Remotion starter or its skills.
-- Keep production notes and source media under `production/`.
-- Create each new video in `my-video/src/videos/<video-id>/`, with a dedicated Remotion composition registered in `my-video/src/Root.tsx`.
-- Use original scripts, characters, narration, scene layouts, and sound. Reference material is for broad visual analysis only; never copy another creator's script, characters, shots, or video.
-- Default output: vertical 1080x1920, 30 fps, approximately 55-70 seconds. Upscale only after a clean 1080x1920 render.
-- Default visual direction: flat 2D cartoon characters with clean dark outlines inside colourful, custom 3D toon environments; warm key light, cool blue/purple shadows, selective depth of field, smooth purposeful camera movement.
-- No captions, labels, or title cards inside the video unless the user explicitly asks for them.
-- Narration should be clear and steady. Keep sound effects and original music below speech; never let them obscure narration.
-- Do not invent word timestamps. If only phrase-level timing exists, mark it approximate and do not claim word-level sync.
+- **Default is fully 3D.** Characters must have volume, depth, facial structure, visible side planes, 3D clothing, modeled hands/feet where the shot needs them, and coherent geometry from every camera angle. A 2D billboard, flat SVG, paper-doll rig, or face pasted on a sphere is not an acceptable default.
+- Use a premium stylized-realism look: believable proportions, designed silhouettes, refined surface detail, expressive but restrained faces, carefully shaped environments, and physically coherent light.
+- 2D characters are allowed only when the user explicitly asks for 2D or the concept specifically requires a graphic/diagram treatment. Never silently fall back to 2D because modeling is difficult.
+- Avoid preschool aesthetics: oversized heads, tiny torsos, dot eyes, stick limbs, flat solid fills, thick uniform outlines, primary-colour overload, toy-like props, static front-facing poses, and empty single-colour backgrounds.
+- Do not make every video look identical. Design the character, world, palette, lens, lighting and art direction for the actual subject and reference.
+- No watermark, fake brand marks, placeholder labels, or unrequested captions. Typography is added deterministically in the compositor, never baked into generated model textures.
 
-## Pipeline
+## Quality target
 
-1. **Brief and facts**
-   - Confirm topic, audience, target duration, language, and visual mode.
-   - Research factual claims and keep source URLs in `production/<video-id>/SCRIPT.md`.
-   - Prefer a visually explainable cause-and-effect story.
+### Characters and 3D models
+- Build complete 3D characters or use licensed/owned GLB/GLTF assets. Inspect model topology, scale, origin, materials, texture maps, rig, facial controls and animation clips before use.
+- For procedural characters, use layered geometry with proper anatomical transitions: skull/jaw/neck, torso volume, shoulder/hip masses, articulated upper/lower limbs, hands and feet. Use joint pivots rather than rotating whole limbs from their centres.
+- Use a proportion guide appropriate to the chosen style. Premium stylized realism normally uses a believable adult/teen body ratio; do not use a giant head unless the brief calls for it.
+- Faces need shaped eye sockets/eyelids, brows, nose bridge and tip, cheek/jaw planes, ears, mouth volume and controlled expressions. Avoid dot-eye faces as the default.
+- Clothing needs seams, folds, thickness, layered materials and contact at joints. Props must have thickness, bevels and correct scale.
+- Keep identity locked across shots: same model, proportions, hair, costume, materials, accessories and rig. Record these in a character sheet.
+- Use proper skeletal animation or a controlled articulated rig. Add secondary motion (hair, cloth, accessories) only where it improves the performance.
 
-2. **Script**
-   - Aim for 55-70 seconds unless the user specifies otherwise.
-   - Use a direct hook, concrete setting, escalating visual beats, a clear explanation, and an ending payoff.
-   - Keep narration natural; do not describe every visible action redundantly.
+### Materials and shaders
+- Prefer MeshStandardMaterial / MeshPhysicalMaterial with calibrated roughness, metalness, clearcoat, transmission or sheen where physically appropriate.
+- Use high-quality texture maps where available: base colour, roughness, normal, ambient occlusion and displacement/height. Ensure UVs and texture resolution are suitable for the final frame size.
+- Add subtle material variation, micro-roughness and edge wear where the subject needs it. Avoid flat plastic-looking materials and over-glossing everything.
+- Use consistent colour management, tone mapping and exposure. Do not compensate for weak lighting by making every material emissive.
+- If a custom shader is needed, document its purpose, parameters, performance cost and fallback. Avoid unsupported shader tricks that break Remotion rendering.
 
-3. **Voice and timing**
-   - Save the approved narration audio as `production/<video-id>/audio/voice.wav`.
-   - Create `words.json` with word-level start/end times when a reliable aligner is available.
-   - Hand-check timing around important visual reactions.
-   - If alignment is unavailable, use a clearly labelled phrase-level timing map and keep the animation timing honest.
+### Lighting and shadows
+- Every scene must have an intentional lighting plan: key, fill, rim/back light, practical/environment lights and motivated bounce.
+- Use soft directional or area-like key lighting, controlled fill ratio, coloured rim separation and environment illumination. Match colour temperature to the scene mood.
+- Enable real shadow maps for key lights. Tune shadow map resolution, bias, normalBias, camera bounds and softness; inspect acne, peter-panning and jagged edges.
+- Add contact shadows beneath feet and props. Characters must feel grounded; no floating subjects.
+- Use ambient occlusion / contact darkening only when supported and performant. Do not fake all depth with black outlines.
+- Use volumetric fog, god rays, bloom or lens effects sparingly and only when motivated. Protect highlight detail and skin tones.
+- Every shot must pass a lighting check at phone size: subject separation, readable facial planes, no crushed blacks, no blown highlights.
 
-4. **Story plan**
-   - Write `production/<video-id>/storyboard/shot-list.md` first.
-   - Then implement `story.ts` in the video's source folder. Use frame numbers at 30 fps, explicit shot boundaries, camera keys, lighting changes, and transition points.
-   - Every visual reaction should land on or just before the relevant narration word where exact timings exist.
+### Environment and composition
+- Build layered, spatially coherent worlds with foreground, subject plane and background. Include believable scale, perspective, parallax, set dressing and motivated practical lights.
+- Use bevels, edge profiles, surface variation and environmental storytelling. Avoid primitive-only rooms with blank walls unless the story requires abstraction.
+- Use depth of field deliberately. Focus must follow the story subject; never blur the information the viewer needs.
+- Composition must support vertical 9:16 viewing: readable silhouette, clear focal hierarchy, safe text zones and no important detail hidden behind UI overlays.
+- Use camera coverage: wide establishing, medium action, close-up reaction, macro/detail and purposeful transitions. Do not hold the same static angle for an entire scene.
 
-5. **World and characters**
-   - Build only the scenery required by the story. Prefer reusable procedural Three.js geometry and lightweight textures.
-   - Keep character design, proportions, face library, and palette consistent across shots.
-   - Use camera-facing character cards only where they improve readability; ensure scene lighting and ground shadows match the world.
-   - Do not assume the bridge demo's Kenney GLB files exist. Check `public/bridge/kenney/` before referencing them. If missing, either create original procedural props or ask the user to provide an asset pack.
+### Camera and animation
+- Define camera lens/FOV, sensor/framing intent, focal target, start/end transform, movement, easing and focus distance per shot.
+- Use motivated dolly, truck, orbit, crane, push-in, rack focus and handheld micro-motion. Avoid random zooming or constant camera drift.
+- Animation needs anticipation, clear action, follow-through, weight, overlap, easing and intentional holds. Avoid linear robotic motion.
+- Use pose-to-pose animation and clean transitions. Ensure foot contact, no sliding, no joint popping, no mesh intersections and no sudden scale changes.
+- Cut on action, narration emphasis or visual reveal. Each shot must have a distinct visual job.
 
-6. **Post and sound**
-   - Add outlines, depth of field, bloom, and colour grade only where they improve readability.
-   - Keep post-processing settings scalable with output resolution.
-   - Build an original sound cue list; mix voice first, then music and effects beneath it.
-   - Lock picture timing before final sound mix.
+## Production workflow
 
-7. **Preview and quality checks**
-   - Render a few representative stills before the full video.
-   - Check character continuity, camera motion, text/caption policy, clipping, black/white/frozen frames, audio sync, and final duration.
-   - Fix issues and render again. Do not claim a full watch-through unless one was actually completed.
+1. **Inspect before editing.** Read this skill, package versions, current project files and relevant source assets. Never replace the Remotion starter or remove existing skills.
+2. **Brief and reference.** Identify topic, audience, aspect ratio, duration, approved script, actual VO and reference. If a reference file is missing, mark it missing; do not claim to have inspected it.
+3. **Visual treatment.** Create a subject-specific style frame, palette, material guide, lighting diagram, camera language, character sheets and environment design.
+4. **Model and asset build.** Prefer suitable licensed/owned GLB/GLTF models or create detailed procedural 3D assets. Validate model scale, pivots, UVs, materials, rig and animation before composing shots.
+5. **Storyboard.** Every shot specifies narration beat, visual purpose, model/prop list, camera start/end, lens/FOV, lighting, action, material cues, transition, typography and sound.
+6. **Build reusable modules.** Separate characters, rigs, environments, lights, cameras, FX and typography. Avoid one giant scene component.
+7. **Animation and compositing.** Use frame-deterministic Remotion timing. Keep captions and labels as crisp compositor layers, never model textures.
+8. **Render tests.** Render representative stills from beginning, middle, end, close-ups and difficult lighting. Inspect at full resolution and actual phone size.
+9. **Full render and QC.** Verify the full video, motion continuity, flicker, shadows, materials, audio sync, black frames, missing assets, clipping and watermark absence. A successful CLI exit is not a substitute for visual review.
+10. **Deliver.** Provide MP4, editable source, asset manifest, render settings and QC report. Never call a silent preview a narrated master.
 
-8. **Final export**
-   - Render a 1080x1920, 30 fps H.264 preview first.
-   - Use the phone-first GitHub Actions workflow in `.github/workflows/render-remotion.yml` for cloud rendering and download the artifact from the Actions run.
-   - Upscale to 1440x2560 only after the 1080x1920 version passes QA.
-   - Save final reports under `production/<video-id>/qc/`.
+## Technical constraints
 
-## Existing project compatibility
+- Work inside `my-video/`; create each video under `my-video/src/videos/<video-id>/`.
+- Keep production notes and approved media under `production/<video-id>/`.
+- Register compositions in `my-video/src/Root.tsx`.
+- Current stack uses Remotion 4, Three.js, `@remotion/three` and `@react-three/fiber`. Reuse pinned versions; do not perform broad dependency upgrades without a compatibility plan.
+- Use `ThreeCanvas` with shadow support when the scene requires real-time shadows. Configure renderer output colour space, tone mapping, exposure and shadow maps intentionally.
+- All animation must be deterministic from `useCurrentFrame()`; do not use wall-clock timers or random values without a seeded deterministic source.
+- Use GitHub Actions for phone-first cloud rendering. Do not require a local desktop GPU or Chrome.
+- Never reference missing GLB/texture/audio files. Check that every `staticFile()` path exists before render.
+- Keep performance practical: instancing for repeated objects, sensible polygon counts, texture atlases where useful, and avoid expensive post effects on every frame.
 
-The current package already includes Remotion 4, Three.js, `@remotion/three`, and `@react-three/fiber`. Reuse those pinned dependencies. Do not run a broad dependency upgrade as part of creating a short.
+## Acceptance gate — reject the render if any apply
 
-The uploaded skill's bridge source expects additional `public/bridge/kenney/*.glb` files. Those files are not included in the uploaded ZIP, so the bridge demo is not render-ready merely by copying its TypeScript files. Build or obtain the required assets before using code paths that call `staticFile("bridge/kenney/...")`.
+- Character is a flat 2D card, stick figure or paper cut-out without explicit approval.
+- Character or environment reads as preschool clip-art / children's colouring-book art.
+- Lighting is flat, shadows are absent/inconsistent, or subjects float.
+- Materials look like unshaded plastic or flat colour blocks.
+- Camera is static without a story reason, or motion is robotic.
+- Models change identity/proportions between shots.
+- Missing assets are hidden by placeholders.
+- Captions are baked into images or are unreadable on a phone.
+- No complete playback review is performed but the result is described as fully QC-approved.
 
 ## Phone-only operating rule
 
-The user edits and directs the project from a phone. Avoid requiring a local desktop Chrome install or local GPU. Use Claude to edit source files in the connected GitHub workspace, and use GitHub Actions as the remote render runner. If Actions are unavailable or the run fails, report the exact failure and do not imply that a render completed.
+The creator directs and edits from a phone. Use the connected GitHub workspace for source edits and GitHub Actions for remote rendering. Keep commits small and reviewable. Report exact failures. Do not imply a render completed unless an artifact exists.
