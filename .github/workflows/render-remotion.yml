@@ -11,7 +11,7 @@ on:
       composition_id:
         description: "Exact Remotion composition ID from my-video/src/Root.tsx"
         required: true
-        default: "ReferenceStyleRebuild"
+        default: "ReferenceStyleSample15"
         type: string
 
 permissions:
@@ -59,7 +59,7 @@ jobs:
         env:
           INPUT_COMPOSITION_ID: ${{ inputs.composition_id }}
         run: |
-          COMPOSITION_ID="${INPUT_COMPOSITION_ID:-ReferenceStyleRebuild}"
+          COMPOSITION_ID="${INPUT_COMPOSITION_ID:-ReferenceStyleSample15}"
           if ! printf '%s' "$COMPOSITION_ID" | grep -Eq '^[A-Za-z0-9_-]+$'; then
             echo "Invalid composition ID. Use letters, numbers, underscores, or hyphens only."
             exit 1
