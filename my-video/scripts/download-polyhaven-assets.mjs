@@ -27,6 +27,33 @@ const findFiles = (node, trail = []) => {
   return Object.entries(node).flatMap(([key, value]) => findFiles(value, [...trail, key]));
 };
 
+const readModelDocument = (bytes, sourceUrl) => {
+  const pathname = new URL(sourceUrl).pathname.toLowerCase();
+  if (pathname.endsWith(".gltf")) return JSON.parse(bytes.toString("utf8"));
+  if (!pathname.endsWith(".glb")) throw new Error(`Unsupported model format: ${sourceUrl}`);
+  if (bytes.length < 20 || bytes.readUInt32LE(0) !== 0x46546c67) {
+    throw new Error("Invalid GLB header.");
+  }
+  const version = bytes.readUInt32LE(4);
+  const declaredLength = bytes.readUInt32LE(8);
+  if (version !== 2 || declaredLength !== bytes.length) {
+    throw new Error("Unsupported or truncated GLB file.");
+  }
+  let offset = 12;
+  while (offset + 8 <= bytes.length) {
+    const chunkLength = bytes.readUInt32LE(offset);
+    const chunkType = bytes.readUInt32LE(offset + 4);
+    const start = offset + 8;
+    const end = start + chunkLength;
+    if (end > bytes.length) throw new Error("GLB chunk exceeds file bounds.");
+    if (chunkType === 0x4e4f534a) {
+      return JSON.parse(bytes.subarray(start, end).toString("utf8").replace(/[\\u0000\\s]+$/u, ""));
+    }
+    offset = end;
+  }
+  throw new Error("GLB JSON chunk was not found.");
+};
+
 const chooseFiles = (asset, fileTree) => {
   const candidates = findFiles(fileTree);
   const resolution = asset.resolution ?? "2k";
@@ -103,7 +130,7 @@ const downloadModel = async (asset, modelFile, candidates) => {
   if (!response.ok) throw new Error(`Model manifest download failed (${response.status}): ${modelFile.url}`);
   const modelBytes = Buffer.from(await response.arrayBuffer());
   if (modelBytes.length > maxBytes) throw new Error(`Model file exceeds size budget: ${asset.id}`);
-  const modelDocument = JSON.parse(modelBytes.toString("utf8"));
+  const modelDocument = readModelDocument(modelBytes, modelFile.url);
   const dependencies = [
     ...(modelDocument.buffers ?? []).map((entry) => entry.uri),
     ...(modelDocument.images ?? []).map((entry) => entry.uri),
@@ -150,6 +177,9 @@ for (const asset of assets) {
     sourceUrl: asset.sourceUrl,
     author: info.authors ?? null,
     license: asset.license,
+    assetType: asset.assetType,
+    format: asset.format ?? null,
+    tags: asset.tags ?? [],
     resolution: asset.resolution,
     downloaded,
   });
