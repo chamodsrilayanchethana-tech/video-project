@@ -1,0 +1,68 @@
+name: Render 30-second privacy sample
+
+on:
+  pull_request:
+    paths:
+      - "my-video/src/showcases/Privacy30Second.tsx"
+      - "my-video/src/Root.tsx"
+      - ".github/workflows/privacy-30s-sample.yml"
+  push:
+    branches: ["**"]
+    paths:
+      - "my-video/src/showcases/Privacy30Second.tsx"
+      - "my-video/src/Root.tsx"
+      - ".github/workflows/privacy-30s-sample.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render-privacy-sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: my-video
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: my-video/package-lock.json
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript and lint validation
+        run: npm run lint
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Render 30-second 3D sample
+        run: |
+          mkdir -p out/privacy-sample-stills
+          npx remotion render src/index.ts Privacy30Second out/privacy-privacy-sample-30s.mp4 --codec h264 --crf 18 --concurrency=1 --gl=swangle
+          for spec in "000:0" "150:150" "300:300" "450:450" "600:600" "750:750" "899:899"; do
+            frame="${spec%%:*}"
+            number="${spec##*:}"
+            npx remotion still src/index.ts Privacy30Second "out/privacy-sample-stills/frame-${frame}.png" --frame="${number}" --gl=swangle
+          done
+          test -s out/privacy-privacy-sample-30s.mp4
+          for frame in 000 150 300 450 600 750 899; do test -s "out/privacy-sample-stills/frame-${frame}.png"; done
+          duration=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/privacy-privacy-sample-30s.mp4)
+          node -e 'const d=Number(process.argv[1]); if (!Number.isFinite(d) || Math.abs(d-30)>0.08) { console.error("Expected 30.00s, got "+d+"s"); process.exit(1); } console.log("Verified MP4 duration: "+d.toFixed(3)+"s");' "$duration"
+      - name: Upload rendered MP4 and visual proof
+        uses: actions/upload-artifact@v6
+        with:
+          name: privacy-30-second-3d-sample
+          path: |
+            my-video/out/privacy-privacy-sample-30s.mp4
+            my-video/out/privacy-sample-stills/
+          if-no-files-found: error
+          retention-days: 14
