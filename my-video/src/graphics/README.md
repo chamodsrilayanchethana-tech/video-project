@@ -26,3 +26,8 @@ import {PremiumCharacter} from "../../graphics/PremiumCharacter";
 - `WorkshopPhysicalMaterial.tsx`: PBR surface with deterministic procedural detail and optional toon lighting.
 - `WorkshopTerrain.tsx`: procedural terrain geometry for environments.
 - Full usage and compatibility notes: `GRAPHICS_WORKSHOP.md`.
+
+
+## Three.js Clock deprecation note
+
+The current stable `@react-three/fiber` v9 line may instantiate `THREE.Clock` internally. Three.js deprecated `Clock` in r183 in favor of `Timer`; this warning is upstream of our scene components, not from a direct `new Clock()` call in this project. We keep the stable v9 renderer for the existing Remotion/WebGL workflow rather than adopting the v10 beta during production validation. Revisit this once v10 is stable and the Remotion/Three.js integration has been verified against its WebGPU/WebGL changes.
