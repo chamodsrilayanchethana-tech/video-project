@@ -1,6 +1,15 @@
 name: Render Remotion video
 
 on:
+  pull_request:
+    paths:
+      - "my-video/**"
+      - ".github/workflows/render-remotion.yml"
+  push:
+    branches: ["feat/cockroach-fear-production"]
+    paths:
+      - "my-video/**"
+      - ".github/workflows/render-remotion.yml"
   workflow_dispatch:
     inputs:
       composition_id:
