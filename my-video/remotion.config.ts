@@ -8,6 +8,6 @@ import { enableTailwind } from '@remotion/tailwind-v4';
 
 Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
-Config.setChromiumOpenGlRenderer("angle");
+Config.setChromiumOpenGlRenderer("swangle");
 Config.setOverwriteOutput(true);
 Config.overrideBundlerConfig(enableTailwind);
