@@ -23,9 +23,9 @@ jobs:
         working-directory: my-video
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Validate downloader
@@ -38,7 +38,7 @@ jobs:
         run: |
           node -e "const fs=require('node:fs');const p='public/assets/ASSET_CREDITS.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));if(!j.assets.length)throw Error('No assets downloaded');for(const a of j.assets){if(a.license!=='CC0-1.0'||!a.downloaded?.length)throw Error('Invalid asset record: '+a.id);for(const f of a.downloaded){if(!fs.existsSync(f.path))throw Error('Missing '+f.path);}}"
       - name: Upload licensed asset pack
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: realistic-3d-pbr-asset-pack
           path: |
