@@ -2,6 +2,8 @@ import React from "react";
 import {ThreeCanvas} from "@remotion/three";
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from "remotion";
 import {CinematicFinish} from "../graphics/CinematicFinish";
+import {PbrMaterial} from "../graphics/PbrMaterial";
+import {usePbrTextureSet} from "../graphics/usePbrTextureSet";
 
 type TrafficCar = {
   id: string;
@@ -111,6 +113,22 @@ const House: React.FC<{x: number; z: number; color: string; roof: string}> = ({x
 );
 
 const StreetScene: React.FC<{frame: number}> = ({frame}) => {
+  const asphalt = usePbrTextureSet({
+    baseColor: "/assets/polyhaven/textures/asphalt_02/asphalt_02_diff_2k.jpg",
+    normal: "/assets/polyhaven/textures/asphalt_02/asphalt_02_nor_gl_2k.jpg",
+    roughness: "/assets/polyhaven/textures/asphalt_02/asphalt_02_rough_ao_2k.jpg",
+  }, [2, 24]);
+  const pavement = usePbrTextureSet({
+    baseColor: "/assets/polyhaven/textures/concrete_pavement/concrete_pavement_diff_2k.jpg",
+    normal: "/assets/polyhaven/textures/concrete_pavement/concrete_pavement_nor_gl_2k.jpg",
+    roughness: "/assets/polyhaven/textures/concrete_pavement/concrete_pavement_rough_2k.jpg",
+    ambientOcclusion: "/assets/polyhaven/textures/concrete_pavement/concrete_pavement_ao_2k.jpg",
+  }, [2, 24]);
+  const grass = usePbrTextureSet({
+    baseColor: "/assets/polyhaven/textures/leafy_grass/leafy_grass_diff_2k.jpg",
+    normal: "/assets/polyhaven/textures/leafy_grass/leafy_grass_nor_gl_2k.jpg",
+    roughness: "/assets/polyhaven/textures/leafy_grass/leafy_grass_rough_2k.jpg",
+  }, [18, 28]);
   const houseColors = ["#d6c5a9", "#c4d0c8", "#d8b8a1", "#b9c7d0"];
   return (
     <>
@@ -121,16 +139,16 @@ const StreetScene: React.FC<{frame: number}> = ({frame}) => {
       <directionalLight position={[-9, 15, 8]} intensity={2.25} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-22} shadow-camera-right={22} shadow-camera-top={32} shadow-camera-bottom={-32} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.08, 0]} receiveShadow>
         <planeGeometry args={[70, 110]} />
-        <meshStandardMaterial color="#759064" roughness={1} />
+        <PbrMaterial maps={grass} roughness={1} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.015, 0]} receiveShadow>
         <planeGeometry args={[9.2, 100]} />
-        <meshStandardMaterial color="#34383b" roughness={0.96} />
+        <PbrMaterial maps={asphalt} roughness={0.96} />
       </mesh>
       {[-4.9, 4.9].map((x) => (
         <mesh key={x} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.005, 0]} receiveShadow>
           <planeGeometry args={[1.0, 100]} />
-          <meshStandardMaterial color="#b8b5a9" roughness={0.9} />
+          <PbrMaterial maps={pavement} roughness={0.9} />
         </mesh>
       ))}
       <mesh position={[0, 0.018, 0]} receiveShadow>
@@ -182,7 +200,7 @@ export const RoadTraffic15Second: React.FC = () => {
       <ThreeCanvas
         width={width}
         height={height}
-        camera={{fov: 46, position: [0, 7.4, 15.5], rotation: [-0.34, 0, 0], near: 0.1, far: 120}}
+        camera={{fov: 48, position: [0, 15.5, 22], rotation: [-0.58, 0, 0], near: 0.1, far: 140}}
         shadows
         style={{width: "100%", height: "100%", opacity: intro}}
       >
