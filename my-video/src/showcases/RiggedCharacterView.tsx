@@ -33,7 +33,6 @@ export const RiggedCharacterView: React.FC<{view: CharacterView}> = ({view}) => 
         </mesh>
         <group position={[0, -0.88, 0]} scale={config.scale}>
           <RiggedGLBCharacter
-            src="/models/hero-character.glb"
             position={[0, 0, 0]}
             rotation={config.rotation}
             scale={1}
