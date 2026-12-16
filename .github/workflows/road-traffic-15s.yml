@@ -1,0 +1,67 @@
+name: Render 15-second road traffic demo
+
+on:
+  pull_request:
+    paths:
+      - "my-video/**"
+      - ".github/workflows/road-traffic-15s.yml"
+  push:
+    branches: ["**"]
+    paths:
+      - "my-video/**"
+      - ".github/workflows/road-traffic-15s.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-road-traffic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: my-video
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: my-video/package-lock.json
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: TypeScript and lint validation
+        run: npm run lint
+
+      - name: Render 15-second 3D road traffic sample
+        run: |
+          mkdir -p out/road-traffic-stills
+          npx remotion render src/index.ts RoadTraffic15Second out/road-traffic-15s.mp4 --codec h264 --crf 18 --concurrency=1 --gl=swangle
+          for frame in 0 75 150 225 300 375 449; do
+            npx remotion still src/index.ts RoadTraffic15Second "out/road-traffic-stills/frame-$(printf '%03d' "$frame").png" --frame="$frame" --gl=swangle
+          done
+          test -s out/road-traffic-15s.mp4
+          duration=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/road-traffic-15s.mp4)
+          node -e 'const d=Number(process.argv[1]); if (!Number.isFinite(d) || Math.abs(d-15)>0.08) { console.error("Expected 15.00s render, got "+d+"s"); process.exit(1); } console.log("Verified MP4 duration: "+d.toFixed(3)+"s");' "$duration"
+          for frame in out/road-traffic-stills/*.png; do test -s "$frame"; done
+
+      - name: Upload rendered MP4 and visual proof
+        uses: actions/upload-artifact@v6
+        with:
+          name: road-traffic-15s-demo
+          path: |
+            my-video/out/road-traffic-15s.mp4
+            my-video/out/road-traffic-stills/
+          if-no-files-found: error
+          retention-days: 14
