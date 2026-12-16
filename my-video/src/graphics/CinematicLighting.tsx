@@ -1,3 +1,4 @@
+import "@remotion/three";
 import React from "react";
 
 export type LightingMood = "warm" | "cool" | "neutral" | "dramatic";
