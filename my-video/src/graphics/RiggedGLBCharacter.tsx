@@ -19,7 +19,7 @@ export const RiggedGLBCharacter: React.FC<{
   rotation?: [number, number, number];
   animationIndex?: number;
 }> = ({
-  src = "/models/hero-character.glb",
+  src = "https://tevy.dev/models/casual-walker/v1/lod0.glb",
   scale = 1,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
