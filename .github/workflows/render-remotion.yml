@@ -63,6 +63,9 @@ jobs:
       - name: Install patched locked dependencies
         run: npm ci
 
+      - name: Download licensed PBR assets for local rendering
+        run: node scripts/download-polyhaven-assets.mjs
+
       - name: Generate and enforce dependency audit report
         run: |
           mkdir -p out
