@@ -104,19 +104,6 @@ function check() {
       if (!existsSync(path.join(directory, kind, target))) errors.push(`skills/${folder}/SKILL.md: missing ${kind}/${target}`);
     }
   }
-  // Some packs keep supporting references/scripts at repository level or beside
-  // the skill folder. Resolve those files into each skill's self-contained bundle.
-  for (const folder of folders) {
-    const directory = path.join(skillsDir, folder);
-    const file = path.join(directory, "SKILL.md");
-    if (!existsSync(file)) continue;
-    const source = readFileSync(file, "utf8");
-    for (const [, kind, target] of source.matchAll(/(?<![\\w./-])(?:\\.\\/)?(scripts|references)\\/([\\w.-]+(?:\\/[\\w.-]+)*)/g)) {
-      const destination = path.join(directory, kind, target);
-      if (existsSync(destination)) continue;
-      // Supporting files are copied by sync() from the originating pack when available.
-    }
-  }
   if (folders.length < config.minimumSkills) {
     errors.push(`expected at least ${config.minimumSkills} skills from ${config.packs.length} packs, found ${folders.length}`);
   }
