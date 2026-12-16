@@ -38,7 +38,6 @@ export const CinematicLighting: React.FC<{
       <spotLight
         castShadow
         position={[1.5, 6, -4]}
-        target-position={[0, 1, 0]}
         angle={0.72}
         penumbra={0.82}
         intensity={1.45 * intensity}
