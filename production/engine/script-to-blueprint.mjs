@@ -11,10 +11,13 @@ const input=args.find(a=>!a.startsWith("--"));
 const oi=args.indexOf("--out");
 const output=oi>=0?args[oi+1]:"production/output/video-blueprint.json";
 if(!input||!fs.existsSync(input)){console.error("Usage: node production/engine/script-to-blueprint.mjs <script.md|txt> [--out output.json]");process.exit(2);}
-const source=fs.readFileSync(input,"utf8").replace(/\r\n/g,"\n").trim();
+const source=fs.readFileSync(input,"utf8").replace(/\r
+/g,"
+").trim();
 if(source.length<80){console.error("Script is too short; provide the complete narration (at least 80 characters).");process.exit(2);}
 const plain=source.replace(/^#{1,6}\s+.+$/gm,"").replace(/^\s*(?:[-*]|\d+[.)])\s+/gm,"").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1");
-const paras=plain.split(/\n{2,}/).map(p=>p.trim()).filter(Boolean);
+const paras=plain.split(/
+{2,}/).map(p=>p.trim()).filter(Boolean);
 const lines=paras.length>1?paras:plain.split(/(?<=[.!?])\s+/).map(p=>p.trim()).filter(Boolean);
 const themes=[
 ["space",/\b(space|planet|star|galaxy|universe|astronaut|black hole|mars|moon)\b/gi],
@@ -58,7 +61,8 @@ shots,
 required_deliverables:["world bible","character bible","asset manifest with origin/license","all 3D models, textures and rigs or documented procedural replacements","narration-aligned shot plan","Remotion composition and scene modules","voice timing and audio mix","rendered MP4","technical and visual QA report"],
 qa_gates:{missing_assets_are_fatal:true,silent_asset_fallbacks_forbidden:true,watermark_scan_required:true,visual_review_required:true,audio_sync_required:true,output:"1080x1920, 30fps, H.264 MP4"}};
 fs.mkdirSync(path.dirname(output),{recursive:true});
-fs.writeFileSync(output,JSON.stringify(blueprint,null,2)+"\n");
+fs.writeFileSync(output,JSON.stringify(blueprint,null,2)+"
+");
 console.log("Blueprint created at "+output);
 console.log("Theme hint: "+theme+"; narration beats: "+shots.length);
 console.log("Claude must replace every TODO with concrete script-specific decisions before render.");
