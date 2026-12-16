@@ -1,4 +1,5 @@
 name: Render Remotion video
+# Reference fidelity preview: 3D world depth + expressive flat 2D acting
 
 on:
   pull_request:
