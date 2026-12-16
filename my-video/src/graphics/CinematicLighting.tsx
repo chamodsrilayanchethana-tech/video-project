@@ -17,12 +17,12 @@ export const CinematicLighting: React.FC<{
 
   return (
     <>
-      <hemisphereLight args={["#dce8ff", "#342b2b", 0.52 * intensity]} />
-      <ambientLight intensity={0.16 * intensity} color="#d5ddff" />
+      <hemisphereLight args={["#dce8ff", "#342b2b", 0.82 * intensity]} />
+      <ambientLight intensity={0.3 * intensity} color="#d5ddff" />
       <directionalLight
         castShadow
         position={[-5, 8, 5]}
-        intensity={2.25 * intensity}
+        intensity={2.75 * intensity}
         color={keyColor}
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
@@ -35,13 +35,13 @@ export const CinematicLighting: React.FC<{
         shadow-bias={-0.00012}
         shadow-normalBias={0.025}
       />
-      <pointLight position={[4, 3, 3]} intensity={0.72 * intensity} distance={14} color={fillColor} />
+      <pointLight position={[4, 3, 3]} intensity={1.05 * intensity} distance={14} color={fillColor} />
       <spotLight
         castShadow
         position={[1.5, 6, -4]}
         angle={0.72}
         penumbra={0.82}
-        intensity={1.45 * intensity}
+        intensity={1.8 * intensity}
         distance={22}
         color={rimColor}
         shadow-mapSize-width={1024}
