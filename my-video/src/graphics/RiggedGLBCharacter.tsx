@@ -1,16 +1,16 @@
 import React, {useEffect, useMemo} from "react";
-import {useLoader, useFrame} from "@react-three/fiber";
+import {useLoader, useFrame, useThree} from "@react-three/fiber";
 import {AnimationMixer} from "three";
 import {GLTF, GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
+import {KTX2Loader} from "three/examples/jsm/loaders/KTX2Loader.js";
+import {MeshoptDecoder} from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
 import {useCurrentFrame, useVideoConfig} from "remotion";
 
 /**
- * Loads a locally bundled, licensed GLB actor and evaluates its animation at
- * the exact Remotion frame. Put the approved model at public/models/hero-character.glb.
- *
- * The component deliberately has no procedural/toy fallback: a missing asset
- * must fail loudly rather than silently render the old placeholder.
+ * Loads the pinned, licensed GLB actor and evaluates animation at the exact
+ * Remotion frame. KTX2 support is configured against the active WebGL renderer
+ * before GLTFLoader parses the model's compressed textures.
  */
 export const RiggedGLBCharacter: React.FC<{
   src?: string;
@@ -19,13 +19,20 @@ export const RiggedGLBCharacter: React.FC<{
   rotation?: [number, number, number];
   animationIndex?: number;
 }> = ({
-  src = "/models/hero-character.glb",
+  src = "https://tevy.dev/models/casual-walker/v1/lod0.glb",
   scale = 1,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   animationIndex = 0,
 }) => {
-  const gltf = useLoader(GLTFLoader, src) as GLTF;
+  const {gl} = useThree();
+  const gltf = useLoader(GLTFLoader, src, (loader) => {
+    const ktx2Loader = new KTX2Loader();
+    ktx2Loader.setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/basis/");
+    ktx2Loader.detectSupport(gl);
+    loader.setKTX2Loader(ktx2Loader);
+    loader.setMeshoptDecoder(MeshoptDecoder);
+  }) as GLTF;
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
@@ -34,9 +41,7 @@ export const RiggedGLBCharacter: React.FC<{
   const clip = gltf.animations[animationIndex];
 
   useEffect(() => {
-    if (clip) {
-      mixer.clipAction(clip).play();
-    }
+    if (clip) mixer.clipAction(clip).play();
     return () => {
       mixer.stopAllAction();
       mixer.uncacheRoot(actor);
@@ -44,7 +49,6 @@ export const RiggedGLBCharacter: React.FC<{
   }, [actor, clip, mixer]);
 
   useFrame(() => {
-    // Absolute time evaluation keeps renders deterministic when frames render out of order.
     mixer.setTime(frame / fps);
   });
 

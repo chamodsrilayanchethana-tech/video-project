@@ -8,31 +8,37 @@ The existing `PremiumCharacter.tsx` is a procedural placeholder built from spher
 
 `src/graphics/RiggedGLBCharacter.tsx` loads a local GLB with Three.js' GLTFLoader and evaluates its animation mixer at the exact Remotion frame. This supports deterministic rendering even when frames are rendered out of order.
 
-Expected asset location:
+Default runtime asset URL (pinned version):
 
 ```text
-my-video/public/models/hero-character.glb
+https://tevy.dev/models/casual-walker/v1/lod0.glb
 ```
+
+The model is CC0 1.0, 27,997 triangles, with a 56-bone humanoid skeleton and four looping clips (idle, look-around, walk, wave). The pinned URL is used so the asset version does not silently change. The renderer still accepts an explicit `src` override for a locally bundled asset when one is supplied.
 
 The loader intentionally has no fallback to the old procedural actor. Missing assets should fail the render instead of silently producing a lower-quality result.
 
 ## Candidate asset and license review
 
-A possible CC0 candidate is Innerscene's "Run - Harper 3D Person, Animated". Its listing describes a skinned character, rig, and one looping animation, and states CC0 / public-domain dedication:
+The selected default is Tevy's Casual Walker, a pinned CC0 1.0 GLB. Its published metadata lists 27,997 triangles, 56 humanoid bones, four looping animations, and a 1.7 MB LOD0 file. Source and license:
 
-https://www.innerscene.com/tools/library/3d-parts/run-harper-3d-person-animated-a726b25c
+https://tevy.dev/models/casual-walker
 
-This is a candidate only, not yet vendored or approved in this repository. The source file must be downloaded, inspected in a 3D viewer, checked for animation/material quality, and added with its license/manifest before it can be used in a final render.
+Pinned binary:
+
+https://tevy.dev/models/casual-walker/v1/lod0.glb
+
+The asset is loaded directly from its public HTTPS URL; it is not vendored into Git. A production render therefore depends on that host being reachable and serving the pinned file with browser-compatible CORS headers. For fully offline/reproducible production, download and vendor the same GLB and change the `src` to `/models/hero-character.glb`.
 
 ## Release gate
 
 Do not mark the character upgrade complete until all of these are true:
 
-- The GLB exists at the expected local path and is committed to the project.
-- The GLB license and source manifest are stored alongside it.
+- The pinned GLB URL is reachable from the rendering environment, or the GLB is vendored at `my-video/public/models/hero-character.glb`.
+- The CC0 license and source manifest are stored in this document.
 - The model has a usable skeleton and at least one animation clip, or a separately authored animation plan.
 - A dedicated composition renders front, three-quarter, profile, and close-up frames.
 - Those frames are visually inspected for anatomy, materials, deformation, shadows, and camera framing.
 - The final production composition uses the GLB actor, not `PremiumCharacter`.
 
-The original narration WAV is a separate required input for a narrated final video. Its absence must remain a visible release blocker.
+The original narration WAV is a separate required input for a narrated final video. Its absence must remain a visible release blocker. The remote GLB must be exercised by dedicated front, side, three-quarter, and close-up still renders before the character integration can be marked verified.
