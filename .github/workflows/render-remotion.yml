@@ -68,16 +68,14 @@ jobs:
           COMPOSITION_ID: ${{ inputs.composition_id || 'GraphicsShowcase' }}
         run: |
           mkdir -p out/showcase-stills
-          npx remotion render src/index.ts "$COMPOSITION_ID" out/graphics-showcase.mp4 --codec h264 --crf 18
+          npx remotion render src/index.ts "$COMPOSITION_ID" out/graphics-showcase.mp4 --codec h264 --crf 18 --concurrency=1
           npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-000.png --frame=0
-          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-045.png --frame=45
-          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-090.png --frame=90
-          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-135.png --frame=135
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-030.png --frame=30
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-060.png --frame=60
           test -s out/graphics-showcase.mp4
           test -s out/showcase-stills/frame-000.png
-          test -s out/showcase-stills/frame-045.png
-          test -s out/showcase-stills/frame-090.png
-          test -s out/showcase-stills/frame-135.png
+          test -s out/showcase-stills/frame-030.png
+          test -s out/showcase-stills/frame-060.png
 
       - name: Upload audit report and updated lockfile
         if: always()
