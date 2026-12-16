@@ -19,7 +19,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate-and-render:
@@ -31,6 +31,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -41,6 +43,16 @@ jobs:
 
       - name: Refresh lockfile with patched transitive semver
         run: npm install --package-lock-only --ignore-scripts --no-audit
+
+      - name: Commit patched dependency lockfile
+        run: |
+          if ! git diff --quiet -- package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "chore: lock patched semver dependency"
+            git push
+          fi
 
       - name: Install patched locked dependencies
         run: npm ci
