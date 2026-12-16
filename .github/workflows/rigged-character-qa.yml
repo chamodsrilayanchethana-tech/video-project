@@ -10,7 +10,7 @@ on:
       - "my-video/package-lock.json"
       - ".github/workflows/rigged-character-qa.yml"
   push:
-    branches: ["**"]
+    branches: [main]
     paths:
       - "my-video/src/graphics/RiggedGLBCharacter.tsx"
       - "my-video/src/showcases/RiggedCharacterView.tsx"
@@ -20,6 +20,10 @@ on:
       - ".github/workflows/rigged-character-qa.yml"
 
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   render-four-camera-views:
