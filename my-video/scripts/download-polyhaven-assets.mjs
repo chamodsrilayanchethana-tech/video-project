@@ -30,6 +30,14 @@ const findFiles = (node, trail = []) => {
 const chooseFiles = (asset, fileTree) => {
   const candidates = findFiles(fileTree);
   const resolution = asset.resolution ?? "2k";
+  if (asset.assetType === "hdri") {
+    const matches = candidates.filter((file) =>
+      file.trail.includes(resolution) &&
+      (file.url.toLowerCase().endsWith(".hdr") || file.url.toLowerCase().endsWith(".exr")),
+    );
+    const preferred = matches.find((file) => file.url.toLowerCase().endsWith(".hdr")) ?? matches[0];
+    return preferred ? [preferred] : [];
+  }
   const aliases = {
     diffuse: ["diff", "diffuse"],
     normal: ["nor_gl", "nor_dx", "normal"],
