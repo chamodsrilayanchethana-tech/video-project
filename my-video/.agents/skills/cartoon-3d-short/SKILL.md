@@ -97,3 +97,12 @@ This is the default graphics-production standard for the repository. It upgrades
 ## Phone-only operating rule
 
 The creator directs and edits from a phone. Use the connected GitHub workspace for source edits and GitHub Actions for remote rendering. Keep commits small and reviewable. Report exact failures. Do not imply a render completed unless an artifact exists.
+
+
+## Graphics Workshop-derived techniques
+
+- Use `WorkshopPhysicalMaterial` for procedural world-space surface variation while retaining Three.js physical lighting, shadows and tone mapping.
+- Use `WorkshopPhysicalMaterial mode="toon"` only when the shot intentionally calls for stylized quantized lighting; the default remains `pbr`.
+- Use `WorkshopTerrain` for deterministic procedural landscape blocking and environment shots. Increase mesh segments only when camera distance and final resolution justify it.
+- See `my-video/src/graphics/GRAPHICS_WORKSHOP.md` for the adapted workflow and compatibility notes.
+- The upstream workshop is a GLSL/WebGL learning harness, not a complete character-animation or production asset library. Do not substitute its sample meshes for a custom rigged hero character.
