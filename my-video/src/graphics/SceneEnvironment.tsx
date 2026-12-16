@@ -1,7 +1,7 @@
 import React, {useEffect} from "react";
 import {useLoader, useThree} from "@react-three/fiber";
 import {staticFile} from "remotion";
-import {EquirectangularReflectionMapping, type Texture} from "three";
+import {EquirectangularReflectionMapping} from "three";
 import {RGBELoader} from "three/examples/jsm/loaders/RGBELoader.js";
 
 export type SceneEnvironmentProps = {
