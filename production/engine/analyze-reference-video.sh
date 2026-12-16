@@ -32,10 +32,10 @@ FRAME_COUNT="$(find "$OUT_ABS/frames-1fps" -maxdepth 1 -type f -name '*.jpg' | w
 SCENE_COUNT="$(find "$OUT_ABS/scene-changes" -maxdepth 1 -type f -name '*.jpg' | wc -l | tr -d ' ')"
 
 if [[ "$FRAME_COUNT" -gt 0 ]]; then
-  ffmpeg -hide_banner -loglevel error -pattern_type glob -i "$OUT_ABS/frames-1fps/*.jpg" -vf "tile=4x" -frames:v 1 "$OUT_ABS/contact-sheet-1fps.jpg" -y
+  ffmpeg -hide_banner -loglevel error -pattern_type glob -i "$OUT_ABS/frames-1fps/*.jpg" -vf "tile=4x4" -frames:v 1 "$OUT_ABS/contact-sheet-1fps.jpg" -y
 fi
 if [[ "$SCENE_COUNT" -gt 0 ]]; then
-  ffmpeg -hide_banner -loglevel error -pattern_type glob -i "$OUT_ABS/scene-changes/*.jpg" -vf "tile=3x" -frames:v 1 "$OUT_ABS/contact-sheet-scenes.jpg" -y
+  ffmpeg -hide_banner -loglevel error -pattern_type glob -i "$OUT_ABS/scene-changes/*.jpg" -vf "tile=3x3" -frames:v 1 "$OUT_ABS/contact-sheet-scenes.jpg" -y
 fi
 
 cat > "$OUT_ABS/analysis-checklist.md" <<EOF
