@@ -9,8 +9,51 @@ const m={wood:mat("#563723"),wood2:mat("#98613c"),plaster:mat("#d8b97e"),cream:m
 function B({p,s,c,r=[0,0,0]}:{p:[number,number,number];s:[number,number,number];c:THREE.Material;r?:[number,number,number]}){return <mesh position={p} scale={s} rotation={r} material={c} castShadow receiveShadow><boxGeometry args={[1,1,1]}/></mesh>}
 function C({p,rad,h,c,rot=[0,0,0],n=16}:{p:[number,number,number];rad:number;h:number;c:THREE.Material;rot?:[number,number,number];n?:number}){return <mesh position={p} rotation={rot} material={c} castShadow receiveShadow><cylinderGeometry args={[rad,rad,h,n]}/></mesh>}
 function S({p,s,c}:{p:[number,number,number];s:[number,number,number];c:THREE.Material}){return <mesh position={p} scale={s} material={c} castShadow receiveShadow><sphereGeometry args={[1,18,14]}/></mesh>}
-function Roof({w=6,d=3.4,y=3.5}:{w?:number;d?:number;y?:number}){return <group position={[0,y,0]}><B p={[0,0,0]} s={[w,.2,d]} c={m.roof}/><B p={[0,.14,0]} s={[w+.45,.12,d+.35]} c={m.roof2}/>{[-1,1].map(v=><group key={v} position={[v*w/2,.05,0]}><B p={[v*.13,.1,0]} s={[.42,.2,d+.48]} c={m.roof}/><B p={[v*.2,.22,0]} s={[.35,.12,d+.2]} c={m.roof2}/></group>)}{Array.from({length:Math.floor(w/.4)},(_,i)=><C key={i} p={[-w/2+.2+i*.4,.2,d/2+.02]} rad={.05} h={.12} c={m.roof} rot={[Math.PI/2,0,0]} n={10}/>)}<B p={[0,.28,0]} s={[.13,.25,.13]} c={m.gold}/></group>}
-function House({x,z,w=6,red=false}:{x:number;z:number;w?:number;red?:boolean}){return <group position={[x,0,z]}><B p={[0,1.6,0]} s={[w,3.2,2.7]} c={red?m.red:m.plaster}/><B p={[0,.25,1.38]} s={[w+.2,.32,.2]} c={m.wood}/><B p={[0,3,1.4]} s={[w+.2,.2,.2]} c={m.wood2}/>{Array.from({length:Math.floor(w/1.2)},(_,i)=>{const xx=-w/2+.6+i*1.2;return <group key={i}><B p={[xx,1.6,1.4]} s={[.86,2.1,.08]} c={m.wood}/><B p={[xx,1.6,1.45]} s={[.72,1.95,.025]} c={m.cream}/>{[-.28,0,.28].map(dx=><B key={dx} p={[xx+dx,1.6,1.48]} s={[.03,1.95,.025]} c={m.wood2}/>)}{[-.55,-.18,.18,.55].map(dy=><B key={dy} p={[xx,1.6+dy,1.48]} s={[.72,.03,.025]} c={m.wood2}/>)}</group>})}<Roof w={w+.7} d={3.5}/></group>}
+function Roof({w=6,d=3.4,y=3.5}:{w?:number;d?:number;y?:number}){
+ return <group position={[0,y,0]}>
+  <B p={[0,0,0]} s={[w,.2,d]} c={m.roof}/>
+  <B p={[0,.14,0]} s={[w+.45,.12,d+.35]} c={m.roof2}/>
+  {[-1,1].map(v=><group key={v} position={[v*w/2,.05,0]}>
+   <B p={[v*.13,.1,0]} s={[.42,.2,d+.48]} c={m.roof}/>
+   <B p={[v*.2,.22,0]} s={[.35,.12,d+.2]} c={m.roof2}/>
+  </group>)}
+  {Array.from({length:Math.max(3,Math.floor(d/.42))},(_,i)=>{
+   const z=-d/2+.2+i*.42;
+   return <group key={i}>
+    <C p={[0,.19,z]} rad={.055} h={w-.2} c={i%2?m.roof2:m.roof} rot={[0,0,Math.PI/2]} n={10}/>
+    {Array.from({length:Math.floor(w/.7)},(_,j)=><C key={j} p={[-w/2+.35+j*.7,.24,z]} rad={.075} h={.12} c={m.roof2} n={10}/>)}
+   </group>
+  })}
+  {Array.from({length:Math.floor(w/.4)},(_,i)=><C key={"e"+i} p={[-w/2+.2+i*.4,.2,d/2+.02]} rad={.05} h={.12} c={m.roof} rot={[Math.PI/2,0,0]} n={10}/>)}
+  <B p={[0,.28,0]} s={[.13,.25,.13]} c={m.gold}/>
+ </group>
+}
+function House({x,z,w=6,red=false}:{x:number;z:number;w?:number;red?:boolean}){
+ return <group position={[x,0,z]}>
+  <B p={[0,1.6,0]} s={[w,3.2,2.7]} c={red?m.red:m.plaster}/>
+  <B p={[0,.25,1.38]} s={[w+.2,.32,.2]} c={m.wood}/>
+  <B p={[0,3,1.4]} s={[w+.2,.2,.2]} c={m.wood2}/>
+  <B p={[0,.18,1.42]} s={[w,.36,.22]} c={m.stone}/>
+  {Array.from({length:Math.floor(w/1.2)},(_,i)=>{
+   const xx=-w/2+.6+i*1.2;
+   return <group key={i}>
+    <B p={[xx,1.6,1.4]} s={[.86,2.1,.08]} c={m.wood}/>
+    <B p={[xx,1.6,1.45]} s={[.72,1.95,.025]} c={m.cream}/>
+    {[-.28,0,.28].map(dx=><B key={dx} p={[xx+dx,1.6,1.48]} s={[.03,1.95,.025]} c={m.wood2}/>)}
+    {[-.55,-.18,.18,.55].map(dy=><B key={dy} p={[xx,1.6+dy,1.48]} s={[.72,.03,.025]} c={m.wood2}/>)}
+    <B p={[xx,2.72,1.5]} s={[.94,.12,.1]} c={m.wood2}/>
+    <B p={[xx,0.48,1.5]} s={[.94,.12,.1]} c={m.wood2}/>
+   </group>
+  })}
+  <B p={[0,1.18,1.47]} s={[.86,1.95,.12]} c={m.wood}/>
+  <B p={[0,1.18,1.55]} s={[.68,1.78,.035]} c={m.red2}/>
+  {[-.22,0,.22].map(dx=><B key={dx} p={[dx,1.18,1.58]} s={[.035,1.78,.025]} c={m.gold}/>)}
+  <B p={[0,2.22,1.6]} s={[.9,.12,.12]} c={m.wood2}/>
+  <B p={[0,.2,1.55]} s={[.95,.12,.12]} c={m.wood2}/>
+  {[-w/2+.2,w/2-.2].map(v=><B key={v} p={[v,1.62,1.48]} s={[.16,3.05,.16]} c={m.wood2}/>)}
+  <Roof w={w+.7} d={3.5}/>
+ </group>
+}
 function Pagoda(){return <group position={[-6.8,0,-12]}><B p={[0,2,0]} s={[2.5,4,2.2]} c={m.red}/>{[1,2.3,3.6,4.9].map((y,i)=><group key={i} position={[0,y,0]}><B p={[0,0,0]} s={[4.8-i*.62,.18,3.8-i*.52]} c={m.roof}/><B p={[0,.13,0]} s={[5-i*.62,.1,4-i*.52]} c={m.roof2}/><B p={[0,.22,0]} s={[.15,.3,.15]} c={m.gold}/>{[-1,1].map(v=><B key={v} p={[v*(2.3-i*.3),.1,0]} s={[.13,.2,3.8-i*.5]} c={m.red2}/>)}</group>)}<C p={[0,6.1,0]} rad={.1} h={1.8} c={m.gold}/><S p={[0,7,0]} s={[.25,.25,.25]} c={m.gold}/></group>}
 function Tree({x,z,s=1}:{x:number;z:number;s?:number}){return <group position={[x,0,z]} scale={s}><C p={[0,1.7,0]} rad={.23} h={3.4} c={m.wood}/>{[[0,3.1,0],[.7,3.4,0],[-.7,3.6,0],[.1,4.2,0],[.8,4.4,0],[-.8,4.5,0],[0,5,0]].map((p,i)=><S key={i} p={p as [number,number,number]} s={[1,.72,.9]} c={i%3?m.leaf:m.leaf2}/>)}</group>}
 function Bamboo({x,z,s=1}:{x:number;z:number;s?:number}){return <group position={[x,0,z]} scale={s}>{[0,.9,1.8,2.7].map((y,i)=><group key={i} position={[0,y,0]}><C p={[0,.46,0]} rad={.15} h={.92} c={m.bamboo}/><C p={[0,.9,0]} rad={.17} h={.08} c={m.bamboo2}/><B p={[.04,.5,.145]} s={[.025,.6,.02]} c={m.bamboo2}/></group>)}</group>}
