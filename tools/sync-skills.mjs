@@ -2,7 +2,7 @@
 // Mirrors every installable skill folder from all official iart-ai motion skill packs.
 // The upstream pack repositories remain the source of truth.
 import {execFileSync} from "node:child_process";
-import {cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync} from "node:fs";
+import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
@@ -15,6 +15,15 @@ const checkOnly = process.argv.includes("--check");
 function frontmatterName(file) {
   const frontmatter = readFileSync(file, "utf8").match(/^---\n([\s\S]*?)\n---/);
   return frontmatter?.[1].match(/^name:\s*["']?([^"'\n]+?)["']?\s*$/m)?.[1];
+}
+
+function* localSupportReferences(source) {
+  const pattern = /(?<![\\w./-])(?:\\.\\/)?(scripts|references)\\/([\\w.-]+(?:\\/[\\w.-]+)*)/g;
+  for (const match of source.matchAll(pattern)) {
+    // Markdown prose often places a full stop directly after a filename.
+    const target = match[2].replace(/[.,;:!?]+$/, "");
+    if (target) yield [match[1], target];
+  }
 }
 
 function sync() {
@@ -86,7 +95,7 @@ function sync() {
       const destination = path.join(skillsDir, folder);
       const skillFile = path.join(destination, "SKILL.md");
       const source = readFileSync(skillFile, "utf8");
-      for (const [, kind, target] of source.matchAll(/(?<![\w./-])(?:\.\/)?(scripts|references)\/([\w.-]+(?:\/[\w.-]+)*)/g)) {
+    for (const [kind, target] of localSupportReferences(source)) {
         const targetPath = path.join(destination, kind, target);
         if (existsSync(targetPath)) continue;
         const suffix = path.join(kind, target);
@@ -96,6 +105,7 @@ function sync() {
         const selected = exactSkillMatch ?? matches[0];
         const resolved = path.resolve(targetPath);
         if (!resolved.startsWith(path.resolve(destination) + path.sep)) throw new Error(`Unsafe support-file path: ${folder}/${suffix}`);
+        mkdirSync(path.dirname(resolved), {recursive: true});
         cpSync(selected, resolved, {recursive: true});
       }
     }
@@ -121,7 +131,7 @@ function check() {
     if (name && names.has(name)) errors.push(`duplicate skill name "${name}" in ${names.get(name)} and ${folder}`);
     if (name) names.set(name, folder);
     const source = readFileSync(file, "utf8");
-    for (const [, kind, target] of source.matchAll(/(?<![\w./-])(?:\.\/)?(scripts|references)\/([\w.-]+(?:\/[\w.-]+)*)/g)) {
+    for (const [kind, target] of localSupportReferences(source)) {
       if (!existsSync(path.join(directory, kind, target))) errors.push(`skills/${folder}/SKILL.md: missing ${kind}/${target}`);
     }
   }
