@@ -45,7 +45,12 @@ function sync() {
         const source = path.join(sourceRoot, entry.name);
         if (!existsSync(path.join(source, "SKILL.md"))) continue;
         const destination = path.join(skillsDir, entry.name);
-        if (existsSync(destination)) throw new Error(`duplicate skill folder "${entry.name}" (found in iart-ai/${packName})`);
+        if (existsSync(destination)) {
+          // Several official packs intentionally ship the same shared skill (for example lower-thirds).
+          // Keep the first copy deterministically rather than failing or overwriting it.
+          console.log(`shared skill ${entry.name} already synced; keeping first upstream copy`);
+          continue;
+        }
         cpSync(source, destination, {recursive: true});
         const sharedScripts = path.join(getPack(packName), "scripts");
         if (existsSync(sharedScripts)) {
