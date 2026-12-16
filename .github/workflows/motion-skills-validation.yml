@@ -44,6 +44,34 @@ jobs:
         run: node tools/sync-skills.mjs
       - name: Validate skill metadata and references
         run: node tools/sync-skills.mjs --check
+      - name: Smoke-test photo slideshow manifest builder
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import {mkdtempSync, rmSync, writeFileSync} from "node:fs";
+          import {tmpdir} from "node:os";
+          import {join, basename} from "node:path";
+          import {spawnSync} from "node:child_process";
+          const folder = mkdtempSync(join(tmpdir(), "photo-manifest-test-"));
+          try {
+            const png = Buffer.alloc(24);
+            png[0] = 0x89;
+            png.write("PNG", 1, "ascii");
+            png.writeUInt32BE(640, 16);
+            png.writeUInt32BE(480, 20);
+            writeFileSync(join(folder, "photo10.png"), png);
+            writeFileSync(join(folder, "photo2.png"), png);
+            const result = spawnSync(process.execPath, ["skills/photo-slideshow/scripts/build-manifest.mjs", folder], {encoding: "utf8"});
+            if (result.status !== 0) throw new Error(result.stderr || "manifest builder failed");
+            const manifest = JSON.parse(result.stdout);
+            assert.deepEqual(manifest.photos.map((photo) => basename(photo.src)), ["photo2.png", "photo10.png"]);
+            assert.equal(manifest.photos[0].width, 640);
+            assert.equal(manifest.photos[0].height, 480);
+            console.log("Photo manifest builder passed natural-sort and image-dimension checks");
+          } finally {
+            rmSync(folder, {recursive: true, force: true});
+          }
+          NODE
       - name: Install locked Remotion dependencies
         working-directory: my-video
         run: npm ci
