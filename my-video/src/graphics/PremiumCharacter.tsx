@@ -1,6 +1,4 @@
 import React from "react";
-import {Group} from "three";
-
 export type CharacterEmotion = "neutral" | "concerned" | "happy" | "surprised";
 export type CharacterMotion = "idle" | "walk" | "run";
 
@@ -36,7 +34,7 @@ export const PremiumCharacter: React.FC<{
   const mouthY = emotion === "happy" ? 1.49 : emotion === "surprised" ? 1.48 : 1.5;
   const mouthScaleY = emotion === "happy" ? 0.55 : emotion === "surprised" ? 1.45 : 0.22;
 
-  const limb = (side: -1 | 1, upper: number, lower: number, material: string) => (
+  const limb = (side: -1 | 1, lower: number, material: string) => (
     <group position={[side * 0.205, 1.34, 0]} rotation={[0, 0, side * -0.12 + stride * side * 0.55]}>
       <mesh position={[0, -0.19, 0]} castShadow>
         <capsuleGeometry args={[0.075, 0.29, 5, 12]} />
@@ -130,8 +128,8 @@ export const PremiumCharacter: React.FC<{
         </mesh>
       </group>
       {/* Shoulder masses and articulated arms */}
-      {limb(-1, 0.29, 0.12, outfitColor)}
-      {limb(1, 0.29, 0.12, outfitColor)}
+      {limb(-1, 0.12, outfitColor)}
+      {limb(1, 0.12, outfitColor)}
       {/* Legs with separate upper/lower segments and grounded shoes */}
       {([-1, 1] as const).map((side) => (
         <group key={side} position={[side * 0.105, 0.62, 0]} rotation={[0, 0, stride * side]}>
