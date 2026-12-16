@@ -1,0 +1,55 @@
+name: Motion skills and Remotion integration
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - "skills.sync.json"
+      - "tools/sync-skills.mjs"
+      - "tools/install-all-motion-packs.sh"
+      - "production/MOTION_SKILLS_INTEGRATION.md"
+      - ".github/workflows/motion-skills-validation.yml"
+      - "my-video/**"
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "skills.sync.json"
+      - "tools/sync-skills.mjs"
+      - "my-video/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-motion-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: my-video/package-lock.json
+      - name: Validate installer syntax and pack count
+        run: |
+          bash -n tools/install-all-motion-packs.sh
+          count=$(grep -c '^  [a-z].*-skills$' tools/install-all-motion-packs.sh)
+          test "$count" -eq 19
+          echo "Validated $count official pack entries"
+      - name: Sync upstream core skills
+        run: node tools/sync-skills.mjs
+      - name: Validate skill metadata and references
+        run: node tools/sync-skills.mjs --check
+      - name: Install locked Remotion dependencies
+        working-directory: my-video
+        run: npm ci
+      - name: TypeScript and lint validation
+        working-directory: my-video
+        run: npm run lint
+      - name: Bundle all Remotion compositions
+        working-directory: my-video
+        run: npm run build
