@@ -1,3 +1,4 @@
+import "@remotion/three";
 import React from "react";
 export type CharacterEmotion = "neutral" | "concerned" | "happy" | "surprised";
 export type CharacterMotion = "idle" | "walk" | "run";
