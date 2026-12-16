@@ -1,6 +1,15 @@
 name: Render Remotion video
 
 on:
+  pull_request:
+    paths:
+      - "my-video/**"
+      - ".github/workflows/render-remotion.yml"
+  push:
+    branches: ["**"]
+    paths:
+      - "my-video/**"
+      - ".github/workflows/render-remotion.yml"
   workflow_dispatch:
     inputs:
       composition_id:
@@ -13,7 +22,7 @@ permissions:
   contents: read
 
 jobs:
-  render:
+  validate-and-render:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
@@ -33,9 +42,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: TypeScript and lint validation
+        run: npm run lint
+
       - name: Validate composition ID
         env:
-          COMPOSITION_ID: ${{ inputs.composition_id }}
+          COMPOSITION_ID: ${{ inputs.composition_id || 'HelloWorld' }}
         run: |
           if ! printf '%s' "$COMPOSITION_ID" | grep -Eq '^[A-Za-z0-9_-]+$'; then
             echo "Invalid composition ID. Use letters, numbers, underscores, or hyphens only."
@@ -44,7 +56,7 @@ jobs:
 
       - name: Render video
         env:
-          COMPOSITION_ID: ${{ inputs.composition_id }}
+          COMPOSITION_ID: ${{ inputs.composition_id || 'HelloWorld' }}
         run: |
           mkdir -p out
           npx remotion render src/index.ts "$COMPOSITION_ID" out/video.mp4 --codec h264 --crf 18
