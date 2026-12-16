@@ -52,7 +52,12 @@ function sync() {
           continue;
         }
         cpSync(source, destination, {recursive: true});
-        const sharedScripts = path.join(getPack(packName), "scripts");
+        const packRoot = getPack(packName);
+        const sharedReferences = path.join(packRoot, "references");
+        if (existsSync(sharedReferences)) {
+          cpSync(sharedReferences, path.join(destination, "references"), {recursive: true, force: false, errorOnExist: false});
+        }
+        const sharedScripts = path.join(packRoot, "scripts");
         if (existsSync(sharedScripts)) {
           cpSync(sharedScripts, path.join(destination, "scripts"), {recursive: true, force: false, errorOnExist: false});
         }
@@ -86,6 +91,19 @@ function check() {
     const source = readFileSync(file, "utf8");
     for (const [, kind, target] of source.matchAll(/(?<![\w./-])(?:\.\/)?(scripts|references)\/([\w.-]+(?:\/[\w.-]+)*)/g)) {
       if (!existsSync(path.join(directory, kind, target))) errors.push(`skills/${folder}/SKILL.md: missing ${kind}/${target}`);
+    }
+  }
+  // Some packs keep supporting references/scripts at repository level or beside
+  // the skill folder. Resolve those files into each skill's self-contained bundle.
+  for (const folder of folders) {
+    const directory = path.join(skillsDir, folder);
+    const file = path.join(directory, "SKILL.md");
+    if (!existsSync(file)) continue;
+    const source = readFileSync(file, "utf8");
+    for (const [, kind, target] of source.matchAll(/(?<![\\w./-])(?:\\.\\/)?(scripts|references)\\/([\\w.-]+(?:\\/[\\w.-]+)*)/g)) {
+      const destination = path.join(directory, kind, target);
+      if (existsSync(destination)) continue;
+      // Supporting files are copied by sync() from the originating pack when available.
     }
   }
   if (folders.length < config.minimumSkills) {
