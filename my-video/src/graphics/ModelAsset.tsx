@@ -1,7 +1,7 @@
 import React, {useMemo} from "react";
 import {useLoader} from "@react-three/fiber";
 import {staticFile} from "remotion";
-import {Mesh} from "three";
+import type {Mesh} from "three";
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
 
 export type ModelAssetProps = {
