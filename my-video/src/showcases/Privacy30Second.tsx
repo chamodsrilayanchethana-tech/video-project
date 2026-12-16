@@ -52,7 +52,6 @@ const Campfire: React.FC<{frame: number}> = ({frame}) => {
 };
 
 const AncientWorld: React.FC<{frame: number; shot: number}> = ({frame, shot}) => {
-  const walk = shot === 1 || shot === 2 || shot === 5;
   const groupTurn = interpolate(frame % 150, [0, 149], [-0.12, 0.12]);
   return (
     <>
