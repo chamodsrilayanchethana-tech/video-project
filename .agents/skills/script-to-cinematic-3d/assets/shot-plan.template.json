@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "scriptTitle": "REPLACE_WITH_SCRIPT_TITLE",
+  "visualStyle": {
+    "target": "Reference-matched realistic 3D / cinematic visualization",
+    "aspectRatio": "16:9",
+    "fps": 30,
+    "resolution": "1920x1080"
+  },
+  "shots": [
+    {
+      "id": "SHOT_001",
+      "narration": {
+        "lineId": "LINE_001",
+        "text": "Paste the exact narration line here."
+      },
+      "visualIntent": "Describe exactly what this narration beat must communicate.",
+      "sceneType": "Choose a scene category based on the script.",
+      "literalOrMetaphor": "literal",
+      "layers": {
+        "foreground": [],
+        "midground": [],
+        "background": []
+      },
+      "assets": [
+        {
+          "role": "hero subject",
+          "query": "Describe the exact required asset",
+          "status": "required",
+          "hero": true
+        }
+      ],
+      "materials": [
+        {
+          "target": "Describe the surface",
+          "materialType": "PBR",
+          "maps": [
+            "baseColor",
+            "normal",
+            "roughness"
+          ]
+        }
+      ],
+      "lighting": {
+        "environment": "Choose a shot-specific HDRI or documented studio environment",
+        "key": "Motivated key light",
+        "fill": "Soft fill light",
+        "rim": "Optional rim light",
+        "practicals": [],
+        "weatherAtmosphere": "Only if supported by the script."
+      },
+      "camera": {
+        "framing": "Describe shot size and composition",
+        "lens": "Choose lens/FOV",
+        "movement": "Deterministic frame-based movement",
+        "focusTarget": "Hero subject"
+      },
+      "motion": [],
+      "continuity": [],
+      "doNotShowYet": [],
+      "assumptions": [],
+      "qa": [
+        "Verify script synchronization",
+        "Verify all required assets and dependencies",
+        "Inspect preview frames"
+      ]
+    }
+  ]
+}
