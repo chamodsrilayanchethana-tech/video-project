@@ -67,15 +67,36 @@ function sync() {
       // The final minimum-skill and metadata checks below still fail for genuinely empty/incomplete syncs.
       console.log(`synced ${copied} new skills from iart-ai/${packName}`);
     }
-    // Resolve shared support files that upstream packs store outside individual
-    // skill folders. Bundle them into each skill so the mirrored skills are portable.
+    // Resolve every local support-file reference against the complete upstream
+    // pack trees. Some packs keep support files beside a skill, while others
+    // place them in a pack-level or sibling-skill directory. Copy only the
+    // referenced file, preserving its relative scripts/ or references/ path.
+    const walkFiles = (directory) => {
+      if (!existsSync(directory)) return [];
+      const found = [];
+      for (const entry of readdirSync(directory, {withFileTypes: true})) {
+        const full = path.join(directory, entry.name);
+        if (entry.isDirectory()) found.push(...walkFiles(full));
+        else if (entry.isFile()) found.push(full);
+      }
+      return found;
+    };
+    const upstreamFiles = [...cloned.values()].flatMap((packRoot) => walkFiles(packRoot));
     for (const folder of readdirSync(skillsDir, {withFileTypes: true}).filter((entry) => entry.isDirectory()).map((entry) => entry.name)) {
       const destination = path.join(skillsDir, folder);
-      for (const packRoot of cloned.values()) {
-        for (const kind of ["scripts", "references"]) {
-          const shared = path.join(packRoot, kind);
-          if (existsSync(shared)) cpSync(shared, path.join(destination, kind), {recursive: true, force: false, errorOnExist: false});
-        }
+      const skillFile = path.join(destination, "SKILL.md");
+      const source = readFileSync(skillFile, "utf8");
+      for (const [, kind, target] of source.matchAll(/(?<![\\w./-])(?:\\.\\/)?(scripts|references)\\/([\\w.-]+(?:\\/[\\w.-]+)*)/g)) {
+        const targetPath = path.join(destination, kind, target);
+        if (existsSync(targetPath)) continue;
+        const suffix = path.join(kind, target);
+        const matches = upstreamFiles.filter((file) => file.endsWith(path.sep + suffix));
+        if (matches.length === 0) continue;
+        const exactSkillMatch = matches.find((file) => file.includes(path.join("skills", folder, suffix)));
+        const selected = exactSkillMatch ?? matches[0];
+        const resolved = path.resolve(targetPath);
+        if (!resolved.startsWith(path.resolve(destination) + path.sep)) throw new Error(`Unsafe support-file path: ${folder}/${suffix}`);
+        cpSync(selected, resolved, {recursive: true});
       }
     }
   } finally {
