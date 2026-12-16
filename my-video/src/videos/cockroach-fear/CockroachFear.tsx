@@ -1,7 +1,6 @@
 import React from "react";
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from "remotion";
 import {ThreeCanvas} from "@remotion/three";
-import {Canvas} from "@react-three/fiber";
 import * as THREE from "three";
 
 const SHOTS = [
@@ -55,6 +54,8 @@ const Kitchen:React.FC<{frame:number}> = ({frame}) => {
   const local=interpolate(frame,[shot.start,shot.end],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp",easing:smooth});
   const cameraPos=new THREE.Vector3(...shot.cam).lerp(new THREE.Vector3(shot.cam[0]+.35,shot.cam[1]+.12,shot.cam[2]-.35),local);
   const look=new THREE.Vector3(...shot.look);
+  const direction=look.clone().sub(cameraPos).normalize();
+  const cameraRotation:[number,number,number]=[-Math.asin(direction.y),Math.atan2(direction.x,direction.z),0];
   const roachX=interpolate(frame,[shot.start,shot.end],[shot.roach[0]-.2,shot.roach[0]+.2],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
   return <>
     <color attach="background" args={["#17202d"]}/>
@@ -63,7 +64,7 @@ const Kitchen:React.FC<{frame:number}> = ({frame}) => {
     <directionalLight position={[-4,8,5]} intensity={2.2} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024}/>
     <pointLight position={[0,3,-3]} intensity={32} distance={12} color="#ffb56f"/>
     <pointLight position={[4,2,2]} intensity={8} distance={10} color="#627dff"/>
-    <perspectiveCamera makeDefault position={cameraPos.toArray()} fov={42}/>
+    <perspectiveCamera makeDefault position={cameraPos.toArray()} rotation={cameraRotation} fov={42}/>
     <group>
       <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.05,0]} receiveShadow><planeGeometry args={[18,18]}/><meshStandardMaterial color="#766b5c" roughness={.85}/></mesh>
       {Array.from({length:9}).map((_,i)=><mesh key={i} position={[-7+i*1.75,.005,0]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[.025,18]}/><meshStandardMaterial color="#a69780" roughness={1}/></mesh>)}
