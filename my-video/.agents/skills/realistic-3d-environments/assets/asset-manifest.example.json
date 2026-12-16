@@ -98,7 +98,7 @@
       "assetType": "model",
       "format": "gltf",
       "license": "CC0-1.0",
-      "resolution": "2k",
+      "resolution": "1k",
       "maps": [],
       "localDirectory": "public/assets/polyhaven/models/tree_small_02",
       "tags": [
@@ -117,7 +117,7 @@
       "assetType": "model",
       "format": "gltf",
       "license": "CC0-1.0",
-      "resolution": "2k",
+      "resolution": "1k",
       "maps": [],
       "localDirectory": "public/assets/polyhaven/models/street_lamp_01",
       "tags": [
@@ -136,7 +136,7 @@
       "assetType": "model",
       "format": "gltf",
       "license": "CC0-1.0",
-      "resolution": "2k",
+      "resolution": "1k",
       "maps": [],
       "localDirectory": "public/assets/polyhaven/models/covered_car",
       "tags": [
