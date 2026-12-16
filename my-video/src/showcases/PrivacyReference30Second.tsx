@@ -56,14 +56,14 @@ const Tree: React.FC<{position: Vec3; color: string; scale?: number}> = ({positi
 const AncientPerson: React.FC<{frame: number; position?: Vec3; scale?: number; robe?: string; walking?: boolean; turn?: number}> = ({
   frame, position = [0, 0, 0], scale = 1, robe = "#596b55", walking = false, turn = 0,
 }) => {
-  const phase = frame * 0.16;
-  const stride = walking ? Math.sin(phase) * 0.38 : 0;
+  const phase = frame * 0.12;
+  const stride = walking ? Math.sin(phase) * 0.22 : 0;
   const bob = walking ? Math.abs(Math.sin(phase * 2)) * 0.045 : Math.sin(frame * 0.04) * 0.012;
   return (
     <group position={[position[0], position[1] + bob, position[2]]} scale={scale} rotation-y={turn}>
       <mesh position={[0, 1.02, 0]} castShadow>
-        <capsuleGeometry args={[0.29, 0.47, 6, 14]} />
-        <meshStandardMaterial color={robe} roughness={0.86} flatShading />
+        <capsuleGeometry args={[0.27, 0.46, 8, 18]} />
+        <meshStandardMaterial color={robe} roughness={0.82} />
       </mesh>
       <mesh position={[0, 0.73, 0.03]} castShadow>
         <boxGeometry args={[0.55, 0.18, 0.36]} />
@@ -74,11 +74,11 @@ const AncientPerson: React.FC<{frame: number; position?: Vec3; scale?: number; r
         <meshStandardMaterial color="#d8b18c" roughness={0.82} />
       </mesh>
       <group position={[0, 1.78, 0.015]}>
-        <mesh scale={[0.32, 0.36, 0.29]} castShadow>
+        <mesh scale={[0.34, 0.39, 0.3]} castShadow>
           <sphereGeometry args={[1, 24, 18]} />
-          <meshStandardMaterial color="#f0d5b4" roughness={0.72} flatShading />
+          <meshStandardMaterial color="#f0d5b4" roughness={0.72} />
         </mesh>
-        <mesh position={[0, 0.245, -0.035]} scale={[0.33, 0.16, 0.3]} castShadow>
+        <mesh position={[0, 0.285, -0.035]} scale={[0.34, 0.14, 0.3]} castShadow>
           <sphereGeometry args={[1, 20, 14]} />
           <meshStandardMaterial color="#2e2926" roughness={0.92} />
         </mesh>
@@ -99,8 +99,8 @@ const AncientPerson: React.FC<{frame: number; position?: Vec3; scale?: number; r
       </group>
       {([-1, 1] as const).map((side) => (
         <group key={side}>
-          <mesh position={[side * 0.36, 1.16, 0]} rotation={[0, 0, side * -0.22 + stride * side * 0.45]} castShadow>
-            <capsuleGeometry args={[0.09, 0.48, 5, 10]} />
+          <mesh position={[side * 0.29, 1.02, 0]} rotation={[0, 0, side * -0.62 + stride * side * 0.16]} castShadow>
+            <capsuleGeometry args={[0.078, 0.34, 7, 14]} />
             <meshStandardMaterial color={robe} roughness={0.86} flatShading />
           </mesh>
           <mesh position={[side * 0.12, 0.37, 0]} rotation={[0, 0, stride * side]} castShadow>
@@ -141,12 +141,16 @@ const PrehistoricWorld: React.FC<{frame: number; scene: number}> = ({frame, scen
     <CinematicLighting mood="warm" intensity={1.08} />
     <ShaderOverlay preset="cinematic" intensity={0.3} />
     <ShadowGround size={55} color="#88785c" y={-0.03} />
-    <Tree position={[-6, 0, -7]} color="#a65e35" scale={1.4} />
-    <Tree position={[5.8, 0, -8]} color="#b8793d" scale={1.55} />
-    <Tree position={[7, 0, 0]} color="#75804c" scale={1.05} />
-    <Tree position={[-7, 0, 1]} color="#78814d" scale={1.1} />
-    <Stone position={[-4.3, 0.75, -3.3]} scale={[1.8, 1.1, 1.45]} />
-    <Stone position={[4.2, 0.85, -3.7]} scale={[2.0, 1.25, 1.6]} color="#847665" />
+    <Tree position={[-3.8, 0, -5.8]} color="#b35f36" scale={0.95} />
+    <Tree position={[3.8, 0, -6.2]} color="#c07a39" scale={1.0} />
+    <Tree position={[5.2, 0, 0]} color="#7b874d" scale={0.82} />
+    <Tree position={[-5.2, 0, 0.4]} color="#7f8749" scale={0.85} />
+    <Stone position={[-3.5, 0.65, -3.0]} scale={[1.45, 0.9, 1.2]} />
+    <Stone position={[3.5, 0.7, -3.5]} scale={[1.55, 1.0, 1.25]} color="#847665" />
+    <Bush position={[-3.5, 0, 1.7]} scale={0.82} color="#718047" />
+    <Bush position={[3.4, 0, 1.9]} scale={0.78} color="#8a8247" />
+    <Stone position={[-1.9, 0.22, 2.4]} scale={[0.48, 0.28, 0.36]} color="#a08b6d" />
+    <Stone position={[2.0, 0.18, 2.7]} scale={[0.42, 0.22, 0.3]} color="#9a8568" />
     {scene === 0 && (
       <>
         <Bush position={[-2.9, 0, -1.3]} scale={1.2} />
@@ -236,31 +240,12 @@ export const PrivacyReference30Second: React.FC = () => {
         textAlign: "center",
       }}>
         <div style={{
-          color: "#f5c982",
-          fontSize: 19,
-          fontWeight: 900,
-          letterSpacing: 3.5,
-          marginBottom: 12,
-          textShadow: "0 2px 8px rgba(0,0,0,.9)",
-        }}>MAKE EXPLAIN</div>
-        <div style={{
-          color: "#fffaf0",
-          fontSize: 42,
-          fontWeight: 900,
-          lineHeight: 1.08,
-          maxWidth: 650,
-          marginBottom: 12,
-          WebkitTextStroke: "1.4px rgba(20,18,16,.9)",
-          paintOrder: "stroke fill",
-          textShadow: "0 3px 10px rgba(0,0,0,.9)",
-        }}>{shot.title}</div>
-        <div style={{
           color: "#ffffff",
-          fontSize: 30,
-          fontWeight: 800,
-          lineHeight: 1.16,
-          maxWidth: 640,
-          WebkitTextStroke: "1.2px rgba(20,18,16,.9)",
+          fontSize: 34,
+          fontWeight: 900,
+          lineHeight: 1.14,
+          maxWidth: 650,
+          WebkitTextStroke: "1.5px rgba(15,14,13,.96)",
           paintOrder: "stroke fill",
           textShadow: "0 3px 9px rgba(0,0,0,.95)",
         }}>{shot.caption}</div>
