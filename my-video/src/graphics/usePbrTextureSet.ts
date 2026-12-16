@@ -1,6 +1,7 @@
 import {useLoader} from "@react-three/fiber";
 import {
   NoColorSpace,
+  RepeatWrapping,
   SRGBColorSpace,
   TextureLoader,
   type Texture,
@@ -16,23 +17,26 @@ export type PbrTextureUrls = {
 };
 
 /**
- * Loads a local PBR texture set for use in any React Three Fiber scene.
- * Color textures are decoded as sRGB; numeric data maps stay in linear space.
- * Keep URLs local under public/assets for deterministic/offline Remotion renders.
+ * Loads a local PBR texture set for deterministic/offline Remotion renders.
+ * Base color uses sRGB; data maps remain linear. Repeat is applied consistently
+ * to all maps so the material channels stay spatially aligned.
  */
-export const usePbrTextureSet = (urls: PbrTextureUrls): PbrTextureSet => {
+export const usePbrTextureSet = (
+  urls: PbrTextureUrls,
+  repeat: readonly [number, number] = [1, 1],
+): PbrTextureSet => {
   const entries = Object.entries(urls).filter(
     (entry): entry is [keyof PbrTextureUrls, string] => Boolean(entry[1]),
   );
-  const loaded = useLoader(
-    TextureLoader,
-    entries.map(([, url]) => url),
-  );
-
+  const loaded = useLoader(TextureLoader, entries.map(([, url]) => url));
   const textures: Partial<Record<keyof PbrTextureUrls, Texture>> = {};
+
   entries.forEach(([key], index) => {
     const texture = loaded[index];
     texture.colorSpace = key === "baseColor" ? SRGBColorSpace : NoColorSpace;
+    texture.wrapS = RepeatWrapping;
+    texture.wrapT = RepeatWrapping;
+    texture.repeat.set(repeat[0], repeat[1]);
     texture.needsUpdate = true;
     textures[key] = texture;
   });
