@@ -37,6 +37,14 @@ export const RemotionRoot: React.FC = () => {
         />
       </Folder>
       <Composition
+        id="CockroachFearPictureOnly"
+        component={CockroachFearPictureOnly}
+        durationInFrames={2003}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
         // You can take the "id" to render a video:
         // bunx remotion render HelloWorld
         id="HelloWorld"
