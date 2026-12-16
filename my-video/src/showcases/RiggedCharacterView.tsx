@@ -2,6 +2,8 @@ import React from "react";
 import {ThreeCanvas} from "@remotion/three";
 import {AbsoluteFill} from "remotion";
 import {RiggedGLBCharacter} from "../graphics/RiggedGLBCharacter";
+import {CinematicColorManagement} from "../graphics/CinematicColorManagement";
+import {CinematicFinish} from "../graphics/CinematicFinish";
 
 export type CharacterView = "front" | "side" | "three-quarter" | "close-up";
 
@@ -23,6 +25,7 @@ export const RiggedCharacterView: React.FC<{view: CharacterView}> = ({view}) => 
         shadows
         style={{width: "100%", height: "100%"}}
       >
+        <CinematicColorManagement exposure={1.08} />
         <ambientLight intensity={0.65} />
         <directionalLight position={[4, 7, 5]} intensity={2.2} castShadow />
         <directionalLight position={[-4, 3, -3]} intensity={1.1} color="#9bb8d6" />
@@ -40,6 +43,7 @@ export const RiggedCharacterView: React.FC<{view: CharacterView}> = ({view}) => 
           />
         </group>
       </ThreeCanvas>
+      <CinematicFinish strength={0.72} />
       <div style={{position: "absolute", left: 36, bottom: 28, color: "#eef4fa", fontFamily: "Arial, sans-serif", fontSize: 18, letterSpacing: 3, fontWeight: 700}}>
         {view.toUpperCase().replace("-", " ")} VIEW
       </div>
