@@ -1,25 +1,41 @@
-# Make Explain — unified animation production pipeline
+# Make Explain — script-adaptive 3D production pipeline
 
-This document connects the existing production-notes structure with the Remotion project and the phone-first cartoon short skill.
+## Goal
 
-## Responsibilities
+Turn each user-approved script into an original vertical cinematic 3D short. The supplied reference video defines a quality target and broad visual grammar; it does **not** lock every video to its Japanese village setting. The script determines the world, era, characters, props, colour palette, atmosphere, camera and sound.
 
-- `production/<video-id>/`: research, script, voice audio, timing maps, shot lists, and QA reports.
-- `my-video/src/videos/<video-id>/`: reusable Three.js world, character, camera, and post-processing code for that short.
-- `my-video/src/Root.tsx`: Remotion composition registration.
-- `my-video/.agents/skills/cartoon-3d-short/`: the production instructions Claude should follow.
-- `.github/workflows/render-remotion.yml`: remote rendering from GitHub Actions.
+## Repository map
 
-## Cockroach-fear draft status
+- `production/<video-id>/`: research, approved script, world brief, storyboard, audio, asset manifest and QA.
+- `my-video/src/videos/<video-id>/`: Three.js world, 3D characters, props, camera, animation and Remotion composition.
+- `my-video/src/Root.tsx`: registers each Remotion composition.
+- `my-video/.agents/skills/cartoon-3d-short/`: instructions Claude must read before production.
+- `.github/workflows/render-remotion.yml`: cloud render and MP4 artifact.
 
-The existing `production/` notes describe a 66.76-second, 720x1280 first draft. Its voice timing map is phrase-level only; word-level forced alignment was not completed. The QC report also says the draft uses procedural 2D vector-style art, has limited camera/character motion, has no added music or SFX, and did not receive a complete real-time watch-through.
+## Production sequence
 
-Do not silently treat that draft as a finished 3D short or claim exact word sync. The next production pass should use the existing script/audio package if it is available to Claude, create a new shot plan, and build a fresh Remotion composition without deleting the first draft notes.
+1. Read the entire script and identify factual beats, period/location, characters, objects, tone and audience.
+2. Create `WORLD_BRIEF.md` using `production/VIDEO_BLUEPRINT_TEMPLATE.md`. Do not assume a setting not supported by the script.
+3. Research factual details when the script is historical/scientific. Keep sources and separate facts from illustrative metaphors.
+4. Create a narration-aligned shot list. Every beat must map to a visual action, reaction, explanation or transition.
+5. Create or source original/licensed 3D characters, environments and props. Verify every asset path and license.
+6. Implement reusable Three.js modules and a dedicated Remotion composition. Keep continuity across scenes.
+7. Add approved voice, honest timing data, original/licensed SFX and music. Never invent word-level timestamps.
+8. Run TypeScript and asset checks, render a preview, inspect representative frames and audio, fix issues, then render final.
+9. Save the QC report and provide the Actions artifact link only after the artifact exists.
 
-## First implementation milestone
+## Visual standard
 
-1. Confirm GitHub Actions can render the existing `HelloWorld` composition.
-2. Add a small vertical test composition using original procedural geometry.
-3. Connect the approved voice audio and timing map.
-4. Add character and camera animation in separate source modules.
-5. Run still-frame and full-video QA before final export.
+Use the supplied reference's cinematic 3D grammar: detailed stylized environments, depth layers, expressive characters, grounded shadows, material variation, warm/cool light, close-ups, wide shots and motivated camera motion. All scene choices must adapt to the script. Do not reuse the reference's exact characters, location, shot order or protected assets.
+
+## No-watermark contract
+
+No watermark, channel logo, platform logo, creator mark, fake studio mark, or accidental editor/UI overlay may appear at any point in the video. No opening/end watermark. Captions and title cards are off unless explicitly requested.
+
+## Existing draft status
+
+The older cockroach-fear draft is a 66.76-second 720x1280 procedural 2D draft with approximate phrase timing, no added music/SFX, and no completed full watch-through. It is not a finished 3D production. Preserve it as a historical draft; do not describe it as the target output.
+
+## Render status currently verified
+
+The 3D bridge test composition on branch `feat/make-explain-animation-test` passed GitHub Actions run #7 (TypeScript, Remotion composition discovery, MP4 render, ffprobe verification and artifact upload). This validates the remote rendering path and that sample composition only. It does not prove that a complete script-adaptive production pipeline or all topic-specific worlds are finished.
