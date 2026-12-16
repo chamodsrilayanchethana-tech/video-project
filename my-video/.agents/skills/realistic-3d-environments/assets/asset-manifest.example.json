@@ -146,6 +146,45 @@
         "industrial",
         "static"
       ]
+    },
+    {
+      "id": "modular_urban_apartments_facade_model",
+      "source": "Poly Haven",
+      "sourceAssetId": "modular_urban_apartments_facade",
+      "sourceUrl": "https://polyhaven.com/a/modular_urban_apartments_facade",
+      "assetType": "model",
+      "format": "gltf",
+      "license": "CC0-1.0",
+      "resolution": "1k",
+      "maps": [],
+      "localDirectory": "public/assets/polyhaven/models/modular_urban_apartments_facade",
+      "tags": [
+        "architecture",
+        "building",
+        "apartments",
+        "city",
+        "facade",
+        "residential"
+      ]
+    },
+    {
+      "id": "concrete_road_barrier_02_model",
+      "source": "Poly Haven",
+      "sourceAssetId": "concrete_road_barrier_02",
+      "sourceUrl": "https://polyhaven.com/a/concrete_road_barrier_02",
+      "assetType": "model",
+      "format": "gltf",
+      "license": "CC0-1.0",
+      "resolution": "1k",
+      "maps": [],
+      "localDirectory": "public/assets/polyhaven/models/concrete_road_barrier_02",
+      "tags": [
+        "road",
+        "infrastructure",
+        "barrier",
+        "street",
+        "construction"
+      ]
     }
   ]
 }
