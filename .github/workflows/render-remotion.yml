@@ -31,10 +31,10 @@ jobs:
         working-directory: my-video
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -47,6 +47,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Audit locked dependencies
+        run: npm audit --audit-level=moderate
 
       - name: Production engine syntax and smoke tests
         run: |
@@ -93,7 +96,7 @@ jobs:
           bash production/engine/qa-video.sh my-video/out/video.mp4 my-video/out/qa
 
       - name: Upload rendered video
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: remotion-video
           path: |
