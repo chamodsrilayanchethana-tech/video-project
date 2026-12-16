@@ -2,6 +2,7 @@ import React, {useEffect, useMemo} from "react";
 import {useLoader, useFrame} from "@react-three/fiber";
 import {AnimationMixer, Group} from "three";
 import {GLTF, GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
+import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
 import {useCurrentFrame, useVideoConfig} from "remotion";
 
 /**
@@ -28,7 +29,7 @@ export const RiggedGLBCharacter: React.FC<{
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  const actor = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
+  const actor = useMemo(() => SkeletonUtils.clone(gltf.scene), [gltf.scene]);
   const mixer = useMemo(() => new AnimationMixer(actor), [actor]);
   const clip = gltf.animations[animationIndex];
 
