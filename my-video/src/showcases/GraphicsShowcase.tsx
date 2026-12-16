@@ -6,6 +6,7 @@ import {PremiumCharacter} from "../graphics/PremiumCharacter";
 import {WorkshopPhysicalMaterial} from "../graphics/WorkshopPhysicalMaterial";
 import {WorkshopTerrain} from "../graphics/WorkshopTerrain";
 import {ShaderOverlay} from "../graphics/ShaderOverlay";
+import {CinematicFinish} from "../graphics/CinematicFinish";
 
 const HeroStage: React.FC = () => {
   const frame = useCurrentFrame();
@@ -75,6 +76,7 @@ export const GraphicsShowcase: React.FC = () => {
       >
         <HeroStage />
       </ThreeCanvas>
+      <CinematicFinish strength={0.82} />
       <AbsoluteFill
         style={{
           justifyContent: "flex-start",
