@@ -3,6 +3,7 @@ import { Composition, Folder } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
+import { CockroachFearPictureOnly } from "./videos/cockroach-fear/CockroachFear";
 
 // Each <Composition> is an entry in the sidebar!
 
