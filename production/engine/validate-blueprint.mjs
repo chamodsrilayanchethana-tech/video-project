@@ -32,7 +32,7 @@ for(const [i,s] of (b.shots||[]).entries()){
  const id=isText(s.shot_id)?s.shot_id:String(i+1);
  fail(isText(s.shot_id),"Shot "+id+": shot_id missing.");
  fail(!ids.has(s.shot_id),"Duplicate shot_id: "+id);ids.add(s.shot_id);
- for(const k of ["narration","environment","characters","camera","action","lighting","transition"]){
+ for(const k of ["narration","environment","characters","performance","environment_depth","material_detail","camera","action","lighting","transition"]){
   fail(isText(s[k]),"Shot "+id+": "+k+" is empty.");
   fail(!hasPlaceholder(s[k]),"Shot "+id+": "+k+" still contains a placeholder.");
  }
