@@ -68,10 +68,10 @@ jobs:
           COMPOSITION_ID: ${{ inputs.composition_id || 'GraphicsShowcase' }}
         run: |
           mkdir -p out/showcase-stills
-          npx remotion render src/index.ts "$COMPOSITION_ID" out/graphics-showcase.mp4 --codec h264 --crf 18 --concurrency=1
-          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-000.png --frame=0
-          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-030.png --frame=30
-          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-060.png --frame=60
+          npx remotion render src/index.ts "$COMPOSITION_ID" out/graphics-showcase.mp4 --codec h264 --crf 18 --concurrency=1 --gl=swangle
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-000.png --frame=0 --gl=swangle
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-030.png --frame=30 --gl=swangle
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-060.png --frame=60 --gl=swangle
           test -s out/graphics-showcase.mp4
           test -s out/showcase-stills/frame-000.png
           test -s out/showcase-stills/frame-030.png
