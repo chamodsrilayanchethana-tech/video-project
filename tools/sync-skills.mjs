@@ -58,8 +58,9 @@ function sync() {
         }
         copied += 1;
       }
-      if (copied === 0) throw new Error(`iart-ai/${packName}: no skills with SKILL.md found`);
-      console.log(`synced ${copied} skills from iart-ai/${packName}`);
+      // A pack may contain only a skill already mirrored from an earlier pack.
+      // The final minimum-skill and metadata checks below still fail for genuinely empty/incomplete syncs.
+      console.log(`synced ${copied} new skills from iart-ai/${packName}`);
     }
   } finally {
     rmSync(temp, {recursive: true, force: true});
