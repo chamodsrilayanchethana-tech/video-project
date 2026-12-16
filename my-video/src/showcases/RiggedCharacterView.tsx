@@ -17,6 +17,8 @@ export const RiggedCharacterView: React.FC<{view: CharacterView}> = ({view}) => 
   return (
     <AbsoluteFill style={{background: "linear-gradient(145deg, #101a27 0%, #26384a 55%, #111923 100%)"}}>
       <ThreeCanvas
+        width={1280}
+        height={720}
         camera={{position: config.camera, fov: view === "close-up" ? 32 : 38}}
         shadows
         style={{width: "100%", height: "100%"}}
