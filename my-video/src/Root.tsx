@@ -6,6 +6,7 @@ import {Title} from "./HelloWorld/Title";
 import {GraphicsShowcase} from "./showcases/GraphicsShowcase";
 import {RiggedCharacterView} from "./showcases/RiggedCharacterView";
 import {Privacy30Second} from "./showcases/Privacy30Second";
+import {PrivacyReference30Second} from "./showcases/PrivacyReference30Second";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -17,6 +18,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="HelloWorld" component={HelloWorld} durationInFrames={150} fps={30} width={1920} height={1080} defaultProps={{titleText: "Welcome to Remotion", titleColor: "#000000"}} />
       <Composition id="GraphicsShowcase" component={GraphicsShowcase} durationInFrames={180} fps={30} width={1280} height={720} />
       <Composition id="Privacy30Second" component={Privacy30Second} durationInFrames={900} fps={30} width={1280} height={720} />
+      <Composition id="PrivacyReference30Second" component={PrivacyReference30Second} durationInFrames={900} fps={30} width={720} height={1280} />
       <Folder name="Rigged-Character-QA">
         <Composition id="CharacterFront" component={RiggedCharacterView} durationInFrames={90} fps={30} width={1280} height={720} defaultProps={{view: "front"}} />
         <Composition id="CharacterSide" component={RiggedCharacterView} durationInFrames={90} fps={30} width={1280} height={720} defaultProps={{view: "side"}} />
