@@ -30,20 +30,20 @@ jobs:
         working-directory: my-video
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
 
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: my-video/package-lock.json
 
-      - name: Install locked dependencies
-        run: npm ci
+      - name: Refresh lockfile with patched transitive semver
+        run: npm install --package-lock-only --ignore-scripts --no-audit
 
-      - name: Apply compatible security updates
-        run: npm audit fix
+      - name: Install patched locked dependencies
+        run: npm ci
 
       - name: Generate and enforce dependency audit report
         run: |
@@ -81,7 +81,7 @@ jobs:
 
       - name: Upload audit report and updated lockfile
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: dependency-audit-proof
           path: |
