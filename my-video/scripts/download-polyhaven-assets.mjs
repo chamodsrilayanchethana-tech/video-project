@@ -38,6 +38,16 @@ const chooseFiles = (asset, fileTree) => {
     const preferred = matches.find((file) => file.url.toLowerCase().endsWith(".hdr")) ?? matches[0];
     return preferred ? [preferred] : [];
   }
+  if (asset.assetType === "model") {
+    const matches = candidates.filter((file) => {
+      const extension = path.extname(new URL(file.url).pathname).toLowerCase();
+      const formatFolder = file.trail.some((part) => part.toLowerCase() === (asset.format ?? "gltf"));
+      const resolutionMatch = file.trail.includes(resolution) || !file.trail.some((part) => /^\\d+k$/i.test(part));
+      return formatFolder && resolutionMatch &&
+        [".gltf", ".glb", ".bin", ".jpg", ".jpeg", ".png", ".webp"].includes(extension);
+    });
+    return matches;
+  }
   const aliases = {
     diffuse: ["diff", "diffuse"],
     normal: ["nor_gl", "nor_dx", "normal"],
@@ -79,8 +89,14 @@ const download = async (asset, file) => {
   if (bytes.length > maxBytes) throw new Error(`Downloaded file exceeds size budget: ${asset.id}`);
   const name = path.basename(new URL(file.url).pathname);
   const directory = path.resolve(root, asset.localDirectory);
-  await mkdir(directory, {recursive: true});
-  const target = path.join(directory, name);
+  let relativeDirectory = [];
+  if (asset.assetType === "model") {
+    const formatIndex = file.trail.findIndex((part) => part.toLowerCase() === (asset.format ?? "gltf"));
+    relativeDirectory = file.trail.slice(formatIndex + 1).filter((part) => part !== asset.resolution);
+  }
+  const targetDirectory = path.join(directory, ...relativeDirectory);
+  await mkdir(targetDirectory, {recursive: true});
+  const target = path.join(targetDirectory, name);
   await writeFile(target, bytes);
   return {path: path.relative(root, target).replaceAll(path.sep, "/"), bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex"), sourceUrl: file.url};
 };
