@@ -1,5 +1,6 @@
 import "@remotion/three";
 import React from "react";
+import {CinematicColorManagement} from "./CinematicColorManagement";
 
 export type LightingMood = "warm" | "cool" | "neutral" | "dramatic";
 
@@ -17,6 +18,7 @@ export const CinematicLighting: React.FC<{
 
   return (
     <>
+      <CinematicColorManagement />
       <hemisphereLight args={["#dce8ff", "#342b2b", 0.82 * intensity]} />
       <ambientLight intensity={0.3 * intensity} color="#d5ddff" />
       <directionalLight

@@ -5,6 +5,8 @@ import {CinematicLighting, ShadowGround} from "../graphics/CinematicLighting";
 import {PremiumCharacter} from "../graphics/PremiumCharacter";
 import {WorkshopPhysicalMaterial} from "../graphics/WorkshopPhysicalMaterial";
 import {WorkshopTerrain} from "../graphics/WorkshopTerrain";
+import {ShaderOverlay} from "../graphics/ShaderOverlay";
+import {CinematicFinish} from "../graphics/CinematicFinish";
 
 type Shot = {title: string; subtitle: string; camera: [number, number, number]; target: [number, number, number]};
 const shots: Shot[] = [
@@ -58,6 +60,7 @@ const AncientWorld: React.FC<{frame: number; shot: number}> = ({frame, shot}) =>
       <color attach="background" args={["#9b9a83"]} />
       <fog attach="fog" args={["#9b9a83", 10, 25]} />
       <CinematicLighting mood="warm" intensity={1.05} />
+      <ShaderOverlay preset="cinematic" intensity={0.38} />
       <ShadowGround size={50} color="#746b55" y={-0.025} />
       <group position={[0, -0.72, -8]}>
         <WorkshopTerrain size={32} segments={72} seed={shot + 11} color="#77775a" detailScale={1.6} />
@@ -154,6 +157,7 @@ export const Privacy30Second: React.FC = () => {
       >
         <AncientWorld frame={frame} shot={shot} />
       </ThreeCanvas>
+      <CinematicFinish strength={0.82} />
       <AbsoluteFill style={{justifyContent: "flex-end", padding: "0 76px 72px", opacity: headline, fontFamily: "Arial, sans-serif", pointerEvents: "none"}}>
         <div style={{color: "#f0c58f", fontSize: 17, fontWeight: 800, letterSpacing: 5, marginBottom: 13}}>MAKE EXPLAIN  /  ANCIENT HUMAN LIFE</div>
         <div style={{color: "#fff8ed", fontSize: 43, fontWeight: 800, lineHeight: 1.08, maxWidth: 1040, textShadow: "0 3px 18px rgba(0,0,0,.7)"}}>{current.title}</div>

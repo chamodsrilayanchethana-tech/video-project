@@ -1,0 +1,25 @@
+{
+  "$comment": "Mirror every skill folder from all official iart-ai motion skill pack repositories. The pack repositories are the source of truth.",
+  "minimumSkills": 56,
+  "packs": [
+    "tiktok-video-skills",
+    "text-message-video-skills",
+    "youtube-video-skills",
+    "ecommerce-video-skills",
+    "ad-video-skills",
+    "data-animation-skills",
+    "explainer-video-skills",
+    "map-animation-skills",
+    "web-animation-skills",
+    "motion-design-skills",
+    "kinetic-typography-skills",
+    "freelance-motion-skills",
+    "webgl-animation-skills",
+    "manim-skills",
+    "generative-illustration-skills",
+    "javascript-animation-skills",
+    "lower-thirds-skills",
+    "b-roll-skills",
+    "talking-head-skills"
+  ]
+}
