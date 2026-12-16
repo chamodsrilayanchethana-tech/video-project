@@ -4,6 +4,7 @@ import {HelloWorld} from "./HelloWorld";
 import {Logo} from "./HelloWorld/Logo";
 import {Title} from "./HelloWorld/Title";
 import {GraphicsShowcase} from "./showcases/GraphicsShowcase";
+import {RiggedCharacterView} from "./showcases/RiggedCharacterView";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -14,6 +15,12 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Composition id="HelloWorld" component={HelloWorld} durationInFrames={150} fps={30} width={1920} height={1080} defaultProps={{titleText: "Welcome to Remotion", titleColor: "#000000"}} />
       <Composition id="GraphicsShowcase" component={GraphicsShowcase} durationInFrames={180} fps={30} width={1280} height={720} />
+      <Folder name="Rigged-Character-QA">
+        <Composition id="CharacterFront" component={RiggedCharacterView} durationInFrames={90} fps={30} width={1280} height={720} defaultProps={{view: "front"}} />
+        <Composition id="CharacterSide" component={RiggedCharacterView} durationInFrames={90} fps={30} width={1280} height={720} defaultProps={{view: "side"}} />
+        <Composition id="CharacterThreeQuarter" component={RiggedCharacterView} durationInFrames={90} fps={30} width={1280} height={720} defaultProps={{view: "three-quarter"}} />
+        <Composition id="CharacterCloseUp" component={RiggedCharacterView} durationInFrames={90} fps={30} width={1280} height={720} defaultProps={{view: "close-up"}} />
+      </Folder>
     </>
   );
 };
