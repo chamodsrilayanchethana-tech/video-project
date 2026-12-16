@@ -109,6 +109,13 @@ function sync() {
         cpSync(selected, resolved, {recursive: true});
       }
     }
+    // Apply repository-owned compatibility helpers for upstream skills that
+    // reference a helper file which the upstream pack does not actually ship.
+    const localSupport = path.join(root, "tools", "skill-support");
+    if (existsSync(localSupport)) {
+      cpSync(localSupport, skillsDir, {recursive: true, force: true});
+      console.log("applied local motion-skill compatibility helpers");
+    }
   } finally {
     rmSync(temp, {recursive: true, force: true});
   }
