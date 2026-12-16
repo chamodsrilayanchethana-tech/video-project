@@ -2,7 +2,9 @@
   "schemaVersion": 1,
   "project": "video-project",
   "policy": {
-    "allowedLicenses": ["CC0-1.0"],
+    "allowedLicenses": [
+      "CC0-1.0"
+    ],
     "requireSourceUrl": true,
     "requireLicenseEvidence": true,
     "requireChecksum": true,
@@ -17,9 +19,17 @@
       "assetType": "texture",
       "license": "CC0-1.0",
       "resolution": "2k",
-      "maps": ["diffuse", "nor_gl", "rough"],
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough"
+      ],
       "localDirectory": "public/assets/polyhaven/textures/asphalt_02",
-      "tags": ["road", "asphalt", "urban"]
+      "tags": [
+        "road",
+        "asphalt",
+        "urban"
+      ]
     },
     {
       "id": "concrete_pavement",
@@ -29,9 +39,18 @@
       "assetType": "texture",
       "license": "CC0-1.0",
       "resolution": "2k",
-      "maps": ["diffuse", "nor_gl", "rough", "ao"],
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
       "localDirectory": "public/assets/polyhaven/textures/concrete_pavement",
-      "tags": ["sidewalk", "paving", "urban"]
+      "tags": [
+        "sidewalk",
+        "paving",
+        "urban"
+      ]
     },
     {
       "id": "leafy_grass",
@@ -41,9 +60,35 @@
       "assetType": "texture",
       "license": "CC0-1.0",
       "resolution": "2k",
-      "maps": ["diffuse", "nor_gl", "rough"],
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough"
+      ],
       "localDirectory": "public/assets/polyhaven/textures/leafy_grass",
-      "tags": ["grass", "landscape", "park"]
+      "tags": [
+        "grass",
+        "landscape",
+        "park"
+      ]
+    },
+    {
+      "id": "wide_street_02",
+      "source": "Poly Haven",
+      "sourceAssetId": "wide_street_02",
+      "sourceUrl": "https://polyhaven.com/a/wide_street_02",
+      "assetType": "hdri",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "maps": [],
+      "localDirectory": "public/assets/polyhaven/hdris/wide_street_02",
+      "tags": [
+        "outdoor",
+        "urban",
+        "daylight",
+        "street",
+        "lighting"
+      ]
     }
   ]
 }
