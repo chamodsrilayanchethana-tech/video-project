@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "assets": [
+    {
+      "id": "example-procedural-world",
+      "path": "my-video/src/videos/example/world.ts",
+      "type": "procedural-3d-source",
+      "license_or_origin": "Original project code; replace with the real source path and provenance for this video",
+      "verification": "Confirm file exists and renders"
+    }
+  ]
+}
