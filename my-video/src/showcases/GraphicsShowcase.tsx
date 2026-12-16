@@ -14,17 +14,17 @@ const HeroStage: React.FC = () => {
   return (
     <>
       <color attach="background" args={["#182636"]} />
-      <fog attach="fog" args={["#182636", 11, 30]} />
+      <fog attach="fog" args={["#182636", 8, 20]} />
       <CinematicLighting mood="warm" intensity={1.2} />
       <group position={[0, -0.11, 0]}>
-        <ShadowGround size={52} color="#66746b" y={0} />
+        <ShadowGround size={52} color="#343b46" y={0} />
       </group>
       <group position={[0, -0.72, -9]}>
-        <WorkshopTerrain size={30} segments={88} seed={7} color="#465b51" detailScale={1.4} />
+        <WorkshopTerrain size={30} segments={88} seed={7} color="#2d4143" detailScale={1.8} />
       </group>
 
       {/* Character turn and breathing are deterministic from the Remotion frame. */}
-      <group position={[1.55, 0.15, 0]} rotation-y={turn} scale={pulse}>
+      <group position={[0.15, -0.48, 0]} rotation-y={turn} scale={pulse * 1.55}>
         <PremiumCharacter
           frame={frame}
           motion="idle"
@@ -33,20 +33,20 @@ const HeroStage: React.FC = () => {
           hairColor="#211b1a"
           outfitColor="#536f8b"
           accentColor="#c28b54"
-          scale={1.18}
+          scale={1}
         />
       </group>
 
       {/* A few physically shaded hero props make the material response visible. */}
-      <mesh position={[-0.55, 0.42, -0.25]} rotation={[0.18, 0.3, 0.2]} castShadow>
+      <mesh position={[-1.75, 0.48, -0.35]} rotation={[0.18, 0.3, 0.2]} castShadow>
         <torusGeometry args={[0.34, 0.085, 20, 56]} />
         <WorkshopPhysicalMaterial color="#b97842" roughness={0.28} metalness={0.68} clearcoat={0.42} detailScale={5} detailStrength={0.08} />
       </mesh>
-      <mesh position={[2.8, 0.3, -0.45]} rotation={[0.2, -0.3, 0]} castShadow>
+      <mesh position={[1.85, 0.36, -0.55]} rotation={[0.2, -0.3, 0]} castShadow>
         <dodecahedronGeometry args={[0.36, 1]} />
         <WorkshopPhysicalMaterial color="#607c91" roughness={0.34} metalness={0.32} clearcoat={0.25} detailScale={4} detailStrength={0.12} />
       </mesh>
-      <mesh position={[1.55, -0.02, -1.05]} castShadow receiveShadow>
+      <mesh position={[0.15, -0.02, -1.05]} castShadow receiveShadow>
         <cylinderGeometry args={[0.92, 1.02, 0.16, 64]} />
         <meshPhysicalMaterial color="#303b49" roughness={0.4} metalness={0.36} clearcoat={0.24} />
       </mesh>
@@ -67,7 +67,7 @@ export const GraphicsShowcase: React.FC = () => {
       <ThreeCanvas
         width={width}
         height={height}
-        camera={{fov: 42, position: [3.15, 3.0, 7.5], rotation: [-0.2, 0.4, 0]}}
+        camera={{fov: 34, position: [0.15, 2.55, 7.1], rotation: [-0.18, 0, 0]}}
         shadows
         style={{width: "100%", height: "100%"}}
       >
@@ -77,19 +77,19 @@ export const GraphicsShowcase: React.FC = () => {
         style={{
           justifyContent: "flex-start",
           alignItems: "flex-start",
-          padding: "74px 88px",
+          padding: "42px 64px",
           pointerEvents: "none",
           opacity: titleOpacity,
           fontFamily: "Arial, sans-serif",
         }}
       >
-        <div style={{color: "#e7edf5", fontSize: 22, letterSpacing: 7, fontWeight: 700}}>
+        <div style={{color: "#e7edf5", fontSize: 17, letterSpacing: 5, fontWeight: 700}}>
           MAKE EXPLAIN  /  REAL-TIME 3D PIPELINE
         </div>
-        <div style={{color: "#ffffff", fontSize: 56, fontWeight: 800, marginTop: 16}}>
+        <div style={{color: "#ffffff", fontSize: 44, fontWeight: 800, marginTop: 16}}>
           CINEMATIC 3D SHOWCASE
         </div>
-        <div style={{color: "#b7c6d8", fontSize: 24, marginTop: 12}}>
+        <div style={{color: "#b7c6d8", fontSize: 18, marginTop: 10}}>
           Procedural surface • Physical materials • Three-point lighting • Real shadows
         </div>
       </AbsoluteFill>
