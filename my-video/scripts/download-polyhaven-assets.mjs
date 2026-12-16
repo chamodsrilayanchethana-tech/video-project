@@ -142,8 +142,14 @@ const downloadModel = async (asset, modelFile, candidates) => {
     const match = candidates.find((candidate) =>
       path.basename(new URL(candidate.url).pathname) === dependencyName,
     );
-    if (!match) throw new Error(`Missing GLTF dependency "${uri}" for ${asset.id}`);
-    results.push(await download(asset, match, uri));
+    // Poly Haven's API file tree can omit sidecar .bin/.jpg entries even
+    // though the GLTF references them. Resolve relative to the selected GLTF.
+    const resolvedUrl = new URL(uri, modelFile.url);
+    if (resolvedUrl.protocol !== "https:" || resolvedUrl.hostname !== "dl.polyhaven.org") {
+      throw new Error(`Refusing unexpected GLTF dependency host for ${asset.id}: ${resolvedUrl.href}`);
+    }
+    const dependencyFile = match ?? {url: resolvedUrl.href};
+    results.push(await download(asset, dependencyFile, uri));
   }
   return results;
 };
