@@ -4,7 +4,7 @@
 - Source: user-supplied `reference-video-1.mp4`.
 - Full duration: 47.766667 s; 1,433 frames; 30 fps; 720x1280; 9:16 portrait.
 - Audio: AAC stereo, 44.1 kHz. Audio is present; this document does not claim a verified transcript or exact sound-cue transcription.
-- Inspection: metadata probe; visual contact sheet sampled every 3 seconds across the complete duration; additional frame checks around major action changes; frame-difference scan at 0.5-second intervals. Time ranges below are approximate scene groups, not asserted edit-frame boundaries.
+- Inspection: metadata probe; visual contact sheet sampled every 3 seconds across the complete duration; selected full-resolution frame checks around major action changes; frame-difference scan at 0.5-second intervals. This covers the full timeline but is not a manual frame-by-frame inspection of all 1,433 frames. Time ranges below are approximate scene groups, not asserted edit-frame boundaries.
 - No visible watermark or creator/platform logo in sampled frames.
 
 ## What the reference actually looks like
