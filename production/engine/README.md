@@ -27,3 +27,8 @@ This is the deterministic front-end of the script-adaptive workflow. It converts
 ## Limitation
 
 The theme guess is only a starting hint. Production-ready output requires Claude to interpret the full script and author/verify actual 3D environment assets and animated 2D character artwork. Passing the validator alone does not certify visual quality.
+
+
+## Reference fidelity contract
+
+The complete visual scan and reusable rules for the supplied reference live in `production/reference/REFERENCE_ANALYSIS.md` and `production/reference/REFERENCE_DNA.md`. The connected `cartoon-3d-short` skill must read both before scene design. The compiler now emits explicit shot-level TODO fields for emotional performance, 3D depth construction and material detail; the validator blocks rendering until these are concretely authored. A technical render pass does not mean the reference look has passed.
