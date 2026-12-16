@@ -89,7 +89,7 @@ jobs:
           retention-days: 14
 
       - name: Upload graphics showcase and visual proof
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: graphics-showcase-proof
           path: |
