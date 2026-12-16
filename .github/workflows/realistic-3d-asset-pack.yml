@@ -1,0 +1,42 @@
+name: Download realistic 3D asset pack
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "my-video/.agents/skills/realistic-3d-environments/**"
+      - "my-video/scripts/download-polyhaven-assets.mjs"
+      - ".github/workflows/realistic-3d-asset-pack.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  download-pbr-assets:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: my-video
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate downloader
+        run: node --check scripts/download-polyhaven-assets.mjs
+      - name: Download CC0 PBR starter pack
+        run: node scripts/download-polyhaven-assets.mjs
+      - name: Verify downloaded files and credits
+        run: |
+          node -e "const fs=require('node:fs');const p='public/assets/ASSET_CREDITS.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));if(!j.assets.length)throw Error('No assets downloaded');for(const a of j.assets){if(a.license!=='CC0-1.0'||!a.downloaded?.length)throw Error('Invalid asset record: '+a.id);for(const f of a.downloaded){if(!fs.existsSync(f.path))throw Error('Missing '+f.path);}}"
+      - name: Upload licensed asset pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: realistic-3d-pbr-asset-pack
+          path: |
+            my-video/public/assets/polyhaven/
+            my-video/public/assets/ASSET_CREDITS.json
+          if-no-files-found: error
+          retention-days: 30
