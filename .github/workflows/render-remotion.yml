@@ -15,7 +15,7 @@ on:
       composition_id:
         description: "Exact Remotion composition ID from my-video/src/Root.tsx"
         required: true
-        default: "HelloWorld"
+        default: "GraphicsShowcase"
         type: string
 
 permissions:
@@ -24,47 +24,78 @@ permissions:
 jobs:
   validate-and-render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: my-video
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: my-video/package-lock.json
 
-      - name: Install dependencies
+      - name: Install locked dependencies
         run: npm ci
+
+      - name: Apply compatible security updates
+        run: npm audit fix
+
+      - name: Generate and enforce dependency audit report
+        run: |
+          mkdir -p out
+          npm audit --json > out/npm-audit.json
+          node -e "const r=require('./out/npm-audit.json'); const c=r.metadata?.vulnerabilities || {}; console.log(JSON.stringify(c, null, 2)); if ((c.critical||0)+(c.high||0)+(c.moderate||0)>0) process.exit(1);"
 
       - name: TypeScript and lint validation
         run: npm run lint
 
       - name: Validate composition ID
         env:
-          COMPOSITION_ID: ${{ inputs.composition_id || 'HelloWorld' }}
+          COMPOSITION_ID: ${{ inputs.composition_id || 'GraphicsShowcase' }}
         run: |
           if ! printf '%s' "$COMPOSITION_ID" | grep -Eq '^[A-Za-z0-9_-]+$'; then
             echo "Invalid composition ID. Use letters, numbers, underscores, or hyphens only."
             exit 1
           fi
 
-      - name: Render video
+      - name: Render dedicated 3D showcase
         env:
-          COMPOSITION_ID: ${{ inputs.composition_id || 'HelloWorld' }}
+          COMPOSITION_ID: ${{ inputs.composition_id || 'GraphicsShowcase' }}
         run: |
-          mkdir -p out
-          npx remotion render src/index.ts "$COMPOSITION_ID" out/video.mp4 --codec h264 --crf 18
+          mkdir -p out/showcase-stills
+          npx remotion render src/index.ts "$COMPOSITION_ID" out/graphics-showcase.mp4 --codec h264 --crf 18
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-000.png --frame=0
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-045.png --frame=45
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-090.png --frame=90
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-135.png --frame=135
+          test -s out/graphics-showcase.mp4
+          test -s out/showcase-stills/frame-000.png
+          test -s out/showcase-stills/frame-045.png
+          test -s out/showcase-stills/frame-090.png
+          test -s out/showcase-stills/frame-135.png
 
-      - name: Upload rendered video
-        uses: actions/upload-artifact@v4
+      - name: Upload audit report and updated lockfile
+        if: always()
+        uses: actions/upload-artifact@v5
         with:
-          name: remotion-video
-          path: my-video/out/video.mp4
+          name: dependency-audit-proof
+          path: |
+            my-video/package-lock.json
+            my-video/out/npm-audit.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload graphics showcase and visual proof
+        uses: actions/upload-artifact@v5
+        with:
+          name: graphics-showcase-proof
+          path: |
+            my-video/out/graphics-showcase.mp4
+            my-video/out/showcase-stills/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
