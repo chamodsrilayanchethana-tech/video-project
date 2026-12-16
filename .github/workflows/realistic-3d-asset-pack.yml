@@ -28,6 +28,8 @@ jobs:
         run: node --check scripts/download-polyhaven-assets.mjs
       - name: Download CC0 PBR starter pack
         run: node scripts/download-polyhaven-assets.mjs
+      - name: Validate licenses, checksums, and GLTF dependencies
+        run: node scripts/validate-asset-pack.mjs
       - name: Verify downloaded files and credits
         run: |
           node -e "const fs=require('node:fs');const p='public/assets/ASSET_CREDITS.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));if(!j.assets.length)throw Error('No assets downloaded');for(const a of j.assets){if(a.license!=='CC0-1.0'||!a.downloaded?.length)throw Error('Invalid asset record: '+a.id);for(const f of a.downloaded){if(!fs.existsSync(f.path))throw Error('Missing '+f.path);}}"
