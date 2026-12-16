@@ -68,6 +68,7 @@ export const GraphicsShowcase: React.FC = () => {
         width={width}
         height={height}
         camera={{fov: 38, position: [3.15, 2.05, 6.4]}}
+        shadows
         style={{width: "100%", height: "100%"}}
       >
         <HeroStage />
