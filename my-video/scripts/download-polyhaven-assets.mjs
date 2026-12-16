@@ -47,7 +47,7 @@ const readModelDocument = (bytes, sourceUrl) => {
     const end = start + chunkLength;
     if (end > bytes.length) throw new Error("GLB chunk exceeds file bounds.");
     if (chunkType === 0x4e4f534a) {
-      return JSON.parse(bytes.subarray(start, end).toString("utf8").replace(/[\\u0000\\s]+$/u, ""));
+      return JSON.parse(bytes.subarray(start, end).toString("utf8").replace(/[\u0000\s]+$/u, ""));
     }
     offset = end;
   }
