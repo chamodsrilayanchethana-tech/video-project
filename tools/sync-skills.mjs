@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Mirrors the curated, Remotion-relevant skills listed in skills.sync.json.
+// Mirrors every installable skill folder from all official iart-ai motion skill packs.
 // The upstream pack repositories remain the source of truth.
 import {execFileSync} from "node:child_process";
 import {cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync} from "node:fs";
@@ -12,7 +12,7 @@ const skillsDir = path.join(root, "skills");
 const config = JSON.parse(readFileSync(path.join(root, "skills.sync.json"), "utf8"));
 const checkOnly = process.argv.includes("--check");
 
-function skillName(file) {
+function frontmatterName(file) {
   const frontmatter = readFileSync(file, "utf8").match(/^---\n([\s\S]*?)\n---/);
   return frontmatter?.[1].match(/^name:\s*["']?([^"'\n]+?)["']?\s*$/m)?.[1];
 }
@@ -20,32 +20,41 @@ function skillName(file) {
 function sync() {
   const localRoot = process.env.SYNC_LOCAL_ROOT;
   const temp = mkdtempSync(path.join(tmpdir(), "motion-skills-"));
-  const clones = new Map();
-  const getPack = (repo) => {
-    if (clones.has(repo)) return clones.get(repo);
+  const cloned = new Map();
+  const getPack = (name) => {
+    if (cloned.has(name)) return cloned.get(name);
     let folder;
     if (localRoot) {
-      folder = path.resolve(localRoot, repo.split("/")[1]);
+      folder = path.resolve(localRoot, name);
     } else {
-      folder = path.join(temp, repo.replace("/", "__"));
-      execFileSync("git", ["clone", "--quiet", "--depth", "1", `https://github.com/${repo}.git`, folder], {stdio: "inherit"});
+      folder = path.join(temp, name);
+      execFileSync("git", ["clone", "--quiet", "--depth", "1", `https://github.com/iart-ai/${name}.git`, folder], {stdio: "inherit"});
     }
-    clones.set(repo, folder);
+    cloned.set(name, folder);
     return folder;
   };
 
   try {
     rmSync(skillsDir, {recursive: true, force: true});
-    for (const {repo, skill} of config.skills) {
-      const source = path.join(getPack(repo), "skills", skill);
-      if (!existsSync(path.join(source, "SKILL.md"))) throw new Error(`${repo}: skills/${skill}/SKILL.md not found`);
-      const destination = path.join(skillsDir, skill);
-      cpSync(source, destination, {recursive: true});
-      const sharedScripts = path.join(getPack(repo), "scripts");
-      if (existsSync(sharedScripts)) {
-        cpSync(sharedScripts, path.join(destination, "scripts"), {recursive: true, force: false, errorOnExist: false});
+    for (const packName of config.packs) {
+      const sourceRoot = path.join(getPack(packName), "skills");
+      if (!existsSync(sourceRoot)) throw new Error(`iart-ai/${packName}: missing skills/ directory`);
+      let copied = 0;
+      for (const entry of readdirSync(sourceRoot, {withFileTypes: true})) {
+        if (!entry.isDirectory()) continue;
+        const source = path.join(sourceRoot, entry.name);
+        if (!existsSync(path.join(source, "SKILL.md"))) continue;
+        const destination = path.join(skillsDir, entry.name);
+        if (existsSync(destination)) throw new Error(`duplicate skill folder "${entry.name}" (found in iart-ai/${packName})`);
+        cpSync(source, destination, {recursive: true});
+        const sharedScripts = path.join(getPack(packName), "scripts");
+        if (existsSync(sharedScripts)) {
+          cpSync(sharedScripts, path.join(destination, "scripts"), {recursive: true, force: false, errorOnExist: false});
+        }
+        copied += 1;
       }
-      console.log(`synced ${repo} → skills/${skill}`);
+      if (copied === 0) throw new Error(`iart-ai/${packName}: no skills with SKILL.md found`);
+      console.log(`synced ${copied} skills from iart-ai/${packName}`);
     }
   } finally {
     rmSync(temp, {recursive: true, force: true});
@@ -54,32 +63,33 @@ function sync() {
 
 function check() {
   const errors = [];
-  const seen = new Map();
-  const actual = [];
-  for (const folder of readdirSync(skillsDir)) {
+  const names = new Map();
+  const folders = [];
+  for (const entry of readdirSync(skillsDir, {withFileTypes: true})) {
+    if (!entry.isDirectory()) continue;
+    const folder = entry.name;
+    folders.push(folder);
     const directory = path.join(skillsDir, folder);
-    if (!statSync(directory).isDirectory()) continue;
-    actual.push(folder);
     const file = path.join(directory, "SKILL.md");
     if (!existsSync(file)) { errors.push(`skills/${folder}: missing SKILL.md`); continue; }
-    const name = skillName(file);
+    const name = frontmatterName(file);
     if (!name) errors.push(`skills/${folder}/SKILL.md: missing frontmatter name`);
     else if (name !== folder) errors.push(`skills/${folder}: frontmatter name is "${name}"`);
-    if (name && seen.has(name)) errors.push(`duplicate skill name: ${name}`);
-    if (name) seen.set(name, folder);
+    if (name && names.has(name)) errors.push(`duplicate skill name "${name}" in ${names.get(name)} and ${folder}`);
+    if (name) names.set(name, folder);
     const source = readFileSync(file, "utf8");
     for (const [, kind, target] of source.matchAll(/(?<![\w./-])(?:\.\/)?(scripts|references)\/([\w.-]+(?:\/[\w.-]+)*)/g)) {
       if (!existsSync(path.join(directory, kind, target))) errors.push(`skills/${folder}/SKILL.md: missing ${kind}/${target}`);
     }
   }
-  const expected = config.skills.map((item) => item.skill).sort();
-  actual.sort();
-  if (actual.join() !== expected.join()) errors.push("skills/ does not match skills.sync.json");
+  if (folders.length < config.minimumSkills) {
+    errors.push(`expected at least ${config.minimumSkills} skills from ${config.packs.length} packs, found ${folders.length}`);
+  }
   if (errors.length) {
     console.error(errors.map((error) => `✗ ${error}`).join("\n"));
     process.exit(1);
   }
-  console.log(`✓ ${actual.length} synced skills; names are unique and local references resolve`);
+  console.log(`✓ ${folders.length} skills from ${config.packs.length} official packs; names are unique and every local reference resolves`);
 }
 
 if (!checkOnly) sync();
