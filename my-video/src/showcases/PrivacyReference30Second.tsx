@@ -141,10 +141,10 @@ const PrehistoricWorld: React.FC<{frame: number; scene: number}> = ({frame, scen
     <CinematicLighting mood="warm" intensity={1.08} />
     <ShaderOverlay preset="cinematic" intensity={0.3} />
     <ShadowGround size={55} color="#88785c" y={-0.03} />
-    <Tree position={[-6, 0, -7]} color="#a65e35"} scale={1.4} />
-    <Tree position={[5.8, 0, -8]} color="#b8793d"} scale={1.55} />
-    <Tree position={[7, 0, 0]} color="#75804c"} scale={1.05} />
-    <Tree position={[-7, 0, 1]} color="#78814d"} scale={1.1} />
+    <Tree position={[-6, 0, -7]} color="#a65e35" scale={1.4} />
+    <Tree position={[5.8, 0, -8]} color="#b8793d" scale={1.55} />
+    <Tree position={[7, 0, 0]} color="#75804c" scale={1.05} />
+    <Tree position={[-7, 0, 1]} color="#78814d" scale={1.1} />
     <Stone position={[-4.3, 0.75, -3.3]} scale={[1.8, 1.1, 1.45]} />
     <Stone position={[4.2, 0.85, -3.7]} scale={[2.0, 1.25, 1.6]} color="#847665" />
     {scene === 0 && (
