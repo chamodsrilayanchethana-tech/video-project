@@ -74,7 +74,7 @@ jobs:
           COMPOSITION_ID: ${{ steps.composition.outputs.id }}
         run: |
           mkdir -p out
-          npx remotion render src/index.ts "$COMPOSITION_ID" out/video.mp4 --codec h264 --crf 20 --concurrency=2
+          npx remotion render src/index.ts "$COMPOSITION_ID" out/video.mp4 --codec h264 --crf 20 --concurrency=4
 
       - name: Verify rendered MP4
         run: |
