@@ -4,9 +4,9 @@ A phone-first Remotion + Three.js production repository for creating original ve
 
 ## Visual target
 
-Use the supplied reference video as a visual-quality guide only: stylized cinematic 3D environments, dimensional characters, expressive acting, layered depth, polished materials, motivated camera movement, soft shadows, reflections and carefully staged shots. The script determines the actual world, era, locations, characters, props, palette and atmosphere. Do not reuse the reference's Japanese setting unless the new script calls for it.
+Use the supplied reference video as a visual-quality guide only: stylized cinematic 3D environments with flat 2D illustrated characters, expressive acting, layered depth, polished materials, motivated camera movement, soft shadows, reflections and carefully staged shots. The script determines the actual world, era, locations, characters, props, palette and atmosphere. Do not reuse the reference's Japanese setting unless the new script calls for it.
 
-**No watermark or unsolicited branding anywhere in the final frames.** No flat SVG/2D-only substitute for a requested 3D character.
+**No watermark or unsolicited branding anywhere in the final frames.** Characters must stay flat 2D illustrations animated inside the 3D scene; do not replace them with 3D models or static unanimated images.
 
 ## Repository map
 

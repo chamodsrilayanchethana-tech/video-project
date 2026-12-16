@@ -12,7 +12,7 @@ This document extracts the reusable visual grammar only. It does **not** prescri
 - Layered set dressing: foreground occluders, playable subject area, midground props, distant environment and atmosphere.
 - Consistent stylized materials; deliberate roughness/metalness; believable contact shadows and ambient occlusion.
 - Warm/cool lighting contrast adapted to scene mood and time of day.
-- Expressive, readable 3D character acting and prop interaction.
+- Expressive, readable flat 2D character acting and prop interaction inside the 3D world.
 - Cinematic shot variety: establishing wide, medium action, reaction close-up, insert/macro and motivated transition.
 - Camera motion supports the story and never distracts from it.
 - No watermark or logo anywhere in frame. No unsolicited captions or title cards.
@@ -45,7 +45,7 @@ These are illustrative routes only. Verify details for historical/scientific scr
 
 - Does every environment element belong to the script's actual setting?
 - Are period/culture/science details supported, or explicitly marked as illustrative?
-- Is the character a volume-bearing 3D model rather than a flat image plane?
+- Is the character flat 2D artwork with smooth articulated animation, correct perspective scaling, scene-aware placement and contact shadows rather than a static overlay?
 - Are shadows, scale, perspective and contact points coherent?
 - Does each shot communicate the current narration beat?
 - Are camera changes motivated?

@@ -1,4 +1,4 @@
-# Make Explain — script-adaptive 3D production pipeline
+# Make Explain — script-adaptive hybrid 3D-world / 2D-character production pipeline
 
 ## Goal
 
@@ -7,7 +7,7 @@ Turn each user-approved script into an original vertical cinematic 3D short. The
 ## Repository map
 
 - `production/<video-id>/`: research, approved script, world brief, storyboard, audio, asset manifest and QA.
-- `my-video/src/videos/<video-id>/`: Three.js world, 3D characters, props, camera, animation and Remotion composition.
+- `my-video/src/videos/<video-id>/`: Three.js world, 2D character artwork/animation, props, camera, animation and Remotion composition.
 - `my-video/src/Root.tsx`: registers each Remotion composition.
 - `my-video/.agents/skills/cartoon-3d-short/`: instructions Claude must read before production.
 - `.github/workflows/render-remotion.yml`: cloud render and MP4 artifact.
@@ -18,7 +18,7 @@ Turn each user-approved script into an original vertical cinematic 3D short. The
 2. Create `WORLD_BRIEF.md` using `production/VIDEO_BLUEPRINT_TEMPLATE.md`. Do not assume a setting not supported by the script.
 3. Research factual details when the script is historical/scientific. Keep sources and separate facts from illustrative metaphors.
 4. Create a narration-aligned shot list. Every beat must map to a visual action, reaction, explanation or transition.
-5. Create or source original/licensed 3D characters, environments and props. Verify every asset path and license.
+5. Create original 2D illustrated characters and original/licensed 3D environments and props. Verify every asset path and license.
 6. Implement reusable Three.js modules and a dedicated Remotion composition. Keep continuity across scenes.
 7. Add approved voice, honest timing data, original/licensed SFX and music. Never invent word-level timestamps.
 8. Run TypeScript and asset checks, render a preview, inspect representative frames and audio, fix issues, then render final.
@@ -26,7 +26,7 @@ Turn each user-approved script into an original vertical cinematic 3D short. The
 
 ## Visual standard
 
-Use the supplied reference's cinematic 3D grammar: detailed stylized environments, depth layers, expressive characters, grounded shadows, material variation, warm/cool light, close-ups, wide shots and motivated camera motion. All scene choices must adapt to the script. Do not reuse the reference's exact characters, location, shot order or protected assets.
+Use the supplied reference's hybrid grammar: detailed stylized 3D environments, depth layers, flat 2D illustrated characters with smooth acting and expressive poses, grounded shadows, material variation, warm/cool light, close-ups, wide shots and motivated camera motion. All scene choices must adapt to the script. Do not reuse the reference's exact characters, location, shot order or protected assets.
 
 ## No-watermark contract
 

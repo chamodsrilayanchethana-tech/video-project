@@ -10,6 +10,6 @@ try{
  const run=spawnSync(process.execPath,[path.join(root,"production/engine/script-to-blueprint.mjs"),script,"--out",path.join(tmp,"blueprint.json")],{encoding:"utf8"});
  if(run.status!==0)throw new Error(run.stderr||"compiler exited non-zero");
  const b=JSON.parse(fs.readFileSync(path.join(tmp,"blueprint.json"),"utf8"));
- if(b.project.theme!=="science"||b.shots.length<2||b.project.width!==1080||b.visual_direction.characters.indexOf("fully 3D")<0)throw new Error("compiler output did not satisfy expected contract: "+JSON.stringify({theme:b.project.theme,shots:b.shots.length,width:b.project.width,characters:b.visual_direction.characters}));
+ if(b.project.theme!=="science"||b.shots.length<2||b.project.width!==1080||b.visual_direction.characters.indexOf("flat 2D illustrated")<0)throw new Error("compiler output did not satisfy expected hybrid 3D-world/2D-character contract: "+JSON.stringify({theme:b.project.theme,shots:b.shots.length,width:b.project.width,characters:b.visual_direction.characters}));
  console.log("PASS: compiler smoke test; theme="+b.project.theme+", beats="+b.shots.length);
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}

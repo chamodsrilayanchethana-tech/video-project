@@ -10,7 +10,7 @@ This is the production contract for the connected Remotion + Three.js repository
 ## Non-negotiable visual target
 
 - Create a stylized, cinematic **3D world** with real depth, perspective, lighting, shadows, materials, foreground/midground/background separation and deliberate camera movement.
-- Characters should be genuine 3D models or carefully built 3D geometry with volume, readable silhouettes, expressive faces, articulated limbs and grounded contact shadows. Do not pass off flat SVGs, 2D cut-outs, or simple text/shape slides as the requested 3D character animation.
+- Characters must be flat 2D illustrated/cartoon designs composited as camera-facing cards inside the 3D world. Give them strong ink outlines, expressive faces, articulated limbs, smooth walk/acting cycles, foot contact and grounded contact shadows. They must remain visually 2D, not 3D models; static unanimated images are not acceptable.
 - Match the reference's broad visual grammar: richly dressed environments, stylized forms, warm/cool colour contrast, readable staging, expressive character acting, smooth tracking/push-ins/orbits and purposeful close-ups. Adapt the art direction to the script.
 - **No watermark, creator mark, platform logo, fake production logo, or decorative branding anywhere in the rendered frames.** Do not add one at the beginning, end, corners, lower thirds, or metadata overlays. Captions are also off by default; add only when explicitly requested.
 - Never use one fixed environment for every topic. The script determines the world. Keep the visual quality consistent, not the setting.
@@ -125,7 +125,7 @@ For every final video, provide a per-shot visual review report and audio review 
 The supplied 47.77-second reference is a polished, stylized 3D animated short in a vertical 9:16 frame. Its visual language is **not photorealism and not low-poly minimalism**. It combines deliberately simplified, expressive cartoon characters with richly dressed, dimensional environments and cinematic presentation.
 
 ### Character target
-- Use fully volumetric 3D characters with a coherent head, face, torso, pelvis, separate limbs, hands and feet. A simplified cartoon face is acceptable; flat cut-outs are not.
+- Use flat 2D illustrated characters with coherent head, face, torso, separate limbs, hands and feet. Animate them with pose changes, walk cycles, gestures, facial expressions, blinks and follow-through. Composite them into the 3D world with perspective scaling and contact shadows. Do not convert them into volumetric 3D models or leave them static.
 - Preserve expressive face design: readable eyes and brows, mouth shapes, cheek/jaw silhouette and head turns. Expressions must change with the action and narration.
 - Clothing must read as constructed garments: layered pieces, collars/cuffs/waist ties, folds, seams and material response. Avoid a single plain capsule or featureless shirt.
 - Use proper rigging or articulated joints. Actions need anticipation, follow-through, weight transfer, foot contact and believable prop interaction. No floating feet, sliding, stiff T-poses or loop-only movement where the story calls for acting.

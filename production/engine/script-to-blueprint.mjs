@@ -41,9 +41,9 @@ const blueprint={
 schema_version:"1.0.0",
 project:{title,source_script:path.basename(input),theme,language:"detect-from-script",aspect_ratio:"9:16",width:1080,height:1920,fps:30},
 visual_direction:{
-target:"premium cinematic stylized 3D animation",
+target:"premium cinematic hybrid animation: richly detailed 3D environments with flat 2D illustrated characters",
 reference_usage:"Transfer visual grammar only; never copy the reference's Japanese setting unless the script requires it.",
-characters:"fully 3D stylized characters, rigged and animated; no flat SVG or 2D-only substitutes",
+characters:"flat 2D illustrated characters, animated with articulated poses, walk cycles, facial expressions and gestures; composited in the fully 3D world with perspective scaling and contact shadows",
 world:"fully 3D script-specific environment with foreground, midground and background depth",
 rendering:["PBR materials","soft global-illumination look","ambient occlusion","contact shadows","motivated depth of field","atmospheric depth","cinematic color grade","physically motivated reflections"],
 camera_language:["establishing wides","character tracking","motivated push-ins","close-up emotion beats","macro inserts","parallax through layered 3D space"],

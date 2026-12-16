@@ -1,6 +1,6 @@
 # Make Explain production engine
 
-This is the deterministic front-end of the script-adaptive workflow. It converts a complete script into a structured brief. Claude's cartoon-3d-short skill must then design the world, characters, assets, shots and Remotion scene modules.
+This is the deterministic front-end of the script-adaptive workflow. It converts a complete script into a structured brief. Claude's cartoon-3d-short skill must then design the fully 3D world, flat 2D illustrated characters, props, shots and Remotion scene modules.
 
 ## Phone-first workflow
 
@@ -17,7 +17,7 @@ This is the deterministic front-end of the script-adaptive workflow. It converts
 
 - Reference controls visual grammar and quality, not the story setting.
 - Each script gets its own era, location, palette, props, characters and camera plan.
-- Fully 3D characters and environments; no flat SVG or 2D-only substitutes.
+- Fully 3D environments with flat 2D illustrated characters; no static character cut-outs.
 - No watermark, platform logo, creator mark, fake studio mark or unrequested title cards.
 - No missing assets silently skipped. Procedural replacements must be explicit and documented.
 - Preserve approved narration and align actions, captions (if requested), and SFX to it.
@@ -26,4 +26,4 @@ This is the deterministic front-end of the script-adaptive workflow. It converts
 
 ## Limitation
 
-The theme guess is only a starting hint. Production-ready output requires Claude to interpret the full script and author/verify actual 3D assets. Passing the validator alone does not certify visual quality.
+The theme guess is only a starting hint. Production-ready output requires Claude to interpret the full script and author/verify actual 3D environment assets and animated 2D character artwork. Passing the validator alone does not certify visual quality.

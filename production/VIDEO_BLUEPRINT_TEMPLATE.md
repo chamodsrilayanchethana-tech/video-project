@@ -30,7 +30,7 @@
 For each character record:
 - Stable character ID:
 - Role in story:
-- 3D model / geometry source:
+- 2D character artwork / animation source:
 - Face and body design:
 - Clothing / colours:
 - Props:
@@ -60,8 +60,8 @@ For each character record:
 - [ ] Facts and visual metaphors distinguished
 - [ ] Every narration beat mapped to a shot
 - [ ] Character and prop continuity checked
-- [ ] All 3D assets exist and load
-- [ ] No flat placeholder characters used as a substitute for required 3D
+- [ ] All 3D environment assets exist and load; all 2D character art/animation assets render
+- [ ] No static unanimated character images used as a substitute for animated 2D characters
 - [ ] TypeScript passes
 - [ ] MP4 dimensions / fps / duration verified
 - [ ] Opening, middle, ending and action frames inspected

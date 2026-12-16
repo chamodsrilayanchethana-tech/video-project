@@ -5,7 +5,7 @@ Read the complete script at production/input/script.md and the connected cartoon
 Build the complete video package, not a proposal:
 - Interpret the entire narration and establish facts, era, place, mood and story beats.
 - Run the script-to-blueprint compiler and replace every generic field with concrete decisions.
-- Design a unique 3D world and full 3D characters that fit this script. Model or create procedural assets; do not substitute flat SVG/2D scenes.
+- Design a unique fully 3D world and flat 2D illustrated characters that fit this script. Animate the 2D characters with articulated limbs, expressions, walk cycles and prop interaction; do not convert them into 3D models or leave them as static cut-outs.
 - Build shot-by-shot scenes, camera, character animation, lighting, materials, transitions and prop continuity synchronized to narration.
 - Include approved narration, word/phrase timing, original/licensed music and scene-specific SFX when source files are supplied.
 - Create an asset manifest with file path and license/origin for every asset. Verify every path and load.
