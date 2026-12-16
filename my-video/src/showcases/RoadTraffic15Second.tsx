@@ -1,6 +1,6 @@
 import React from "react";
 import {ThreeCanvas} from "@remotion/three";
-import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from "remotion";
+import {AbsoluteFill, interpolate, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {CinematicFinish} from "../graphics/CinematicFinish";
 import {PbrMaterial} from "../graphics/PbrMaterial";
 import {usePbrTextureSet} from "../graphics/usePbrTextureSet";
@@ -114,20 +114,20 @@ const House: React.FC<{x: number; z: number; color: string; roof: string}> = ({x
 
 const StreetScene: React.FC<{frame: number}> = ({frame}) => {
   const asphalt = usePbrTextureSet({
-    baseColor: "/assets/polyhaven/textures/asphalt_02/asphalt_02_diff_2k.jpg",
-    normal: "/assets/polyhaven/textures/asphalt_02/asphalt_02_nor_gl_2k.jpg",
-    roughness: "/assets/polyhaven/textures/asphalt_02/asphalt_02_rough_ao_2k.jpg",
+    baseColor: staticFile("assets/polyhaven/textures/asphalt_02/asphalt_02_diff_2k.jpg"),
+    normal: staticFile("assets/polyhaven/textures/asphalt_02/asphalt_02_nor_gl_2k.jpg"),
+    roughness: staticFile("assets/polyhaven/textures/asphalt_02/asphalt_02_rough_ao_2k.jpg"),
   }, [2, 24]);
   const pavement = usePbrTextureSet({
-    baseColor: "/assets/polyhaven/textures/concrete_pavement/concrete_pavement_diff_2k.jpg",
-    normal: "/assets/polyhaven/textures/concrete_pavement/concrete_pavement_nor_gl_2k.jpg",
-    roughness: "/assets/polyhaven/textures/concrete_pavement/concrete_pavement_rough_2k.jpg",
-    ambientOcclusion: "/assets/polyhaven/textures/concrete_pavement/concrete_pavement_ao_2k.jpg",
+    baseColor: staticFile("assets/polyhaven/textures/concrete_pavement/concrete_pavement_diff_2k.jpg"),
+    normal: staticFile("assets/polyhaven/textures/concrete_pavement/concrete_pavement_nor_gl_2k.jpg"),
+    roughness: staticFile("assets/polyhaven/textures/concrete_pavement/concrete_pavement_rough_2k.jpg"),
+    ambientOcclusion: staticFile("assets/polyhaven/textures/concrete_pavement/concrete_pavement_ao_2k.jpg"),
   }, [2, 24]);
   const grass = usePbrTextureSet({
-    baseColor: "/assets/polyhaven/textures/leafy_grass/leafy_grass_diff_2k.jpg",
-    normal: "/assets/polyhaven/textures/leafy_grass/leafy_grass_nor_gl_2k.jpg",
-    roughness: "/assets/polyhaven/textures/leafy_grass/leafy_grass_rough_2k.jpg",
+    baseColor: staticFile("assets/polyhaven/textures/leafy_grass/leafy_grass_diff_2k.jpg"),
+    normal: staticFile("assets/polyhaven/textures/leafy_grass/leafy_grass_nor_gl_2k.jpg"),
+    roughness: staticFile("assets/polyhaven/textures/leafy_grass/leafy_grass_rough_2k.jpg"),
   }, [18, 28]);
   const houseColors = ["#d6c5a9", "#c4d0c8", "#d8b8a1", "#b9c7d0"];
   return (
