@@ -6,7 +6,7 @@ on:
       composition_id:
         description: "Exact Remotion composition ID from my-video/src/Root.tsx"
         required: true
-        default: "HelloWorld"
+        default: "CockroachFearPictureOnly"
         type: string
 
 permissions:
