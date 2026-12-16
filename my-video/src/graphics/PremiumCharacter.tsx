@@ -31,7 +31,6 @@ export const PremiumCharacter: React.FC<{
   const bob = motion === "idle" ? Math.sin(phase) * 0.012 : Math.abs(Math.sin(phase * 2)) * 0.055;
   const browTilt = emotion === "concerned" ? 0.16 : emotion === "surprised" ? -0.08 : 0;
   const eyeScale = emotion === "surprised" ? 1.22 : 1;
-  const mouthY = emotion === "happy" ? 1.49 : emotion === "surprised" ? 1.48 : 1.5;
   const mouthScaleY = emotion === "happy" ? 0.55 : emotion === "surprised" ? 1.45 : 0.22;
 
   const limb = (side: -1 | 1, lower: number, material: string) => (
