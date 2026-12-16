@@ -160,3 +160,26 @@ Reject a render as **not reference-matched** if any of these are true:
 - Captions are absent when requested, mistimed, misspelled or cover the action.
 - Any watermark, platform logo, accidental UI, creator mark or unrequested text appears.
 A successful render command is only a technical pass. Reference matching requires visual review of the complete video, not only three still frames.
+
+
+## Mandatory reference-scan lock (2026-12-16)
+Before creating or changing any scene, read both repository documents:
+- production/reference/REFERENCE_ANALYSIS.md
+- production/reference/REFERENCE_DNA.md
+
+These documents are based on a complete pass over the supplied 47.7667-second reference (all 1,433 frames at 30 fps, 9:16, 720x1280, with audio), not a single screenshot. Treat them as the active visual benchmark. Do not merely mention these rules in a prompt: implement them in the actual scene modules and inspect rendered frames against them.
+
+### Required 3D world construction
+A 3D look is not achieved by adding a perspective camera to a few boxes. Each shot must have a designed, coherent set with at least three readable depth planes (foreground occluders, active character/prop plane, and background architecture/landscape), dimensional silhouettes, bevelled edges, varied physically plausible materials, texture scale, contact shadows and motivated light. Build roofs, walls, windows, doors, paving, foliage, furniture and hero props as designed assets, not stacks of identical cubes. Add parallax through camera travel and spatially separated set pieces. Use a coherent stylized/toon PBR finish rather than photorealism or low-poly placeholder geometry. Ground reflections only when the surface and lighting justify them; never use a planar mirror effect as a substitute for polished material response.
+
+### Required 2D character acting
+Characters remain flat 2D illustrations, but must be authored as expressive, articulated performers rather than one static canvas drawing with a sinusoidal walk. Each recurring character needs a locked design sheet and reusable pose/face library. At minimum support neutral, curious, happy, worried, angry/determined, surprised and speaking expressions using independently animated brows, eyes/lids, pupils and mouth shapes. Add head tilt/turn, blink, gaze target, torso lean, shoulder movement, arm/elbow/wrist and leg/ankle poses. Use anticipation, action, follow-through, settle and secondary motion. Reactions must be legible at phone size. A scene must select the expression and body pose from the narration beat; do not keep a neutral smile through tense, surprising or explanatory moments.
+
+### Character-to-world integration
+Keep the character artwork visually 2D and camera-facing, with consistent perspective scale and orientation. The character's feet must meet the ground plane; add soft contact shadows and ensure the character's movement respects world depth, occlusion and props. A prop interaction must show the hand reaching, gripping, moving the prop and releasing it in a continuous sequence. Do not fake sword/tool interaction by rotating an unrelated floating rectangle. Characters must not slide, hover, face the camera constantly or repeat the same walk loop while supposedly acting.
+
+### Shot-level mandatory performance fields
+Every shot card and blueprint shot must explicitly specify: emotional intention; starting facial expression; expression transition; eye/gaze target; head/torso posture; hand/arm gesture; locomotion/weight shift; prop contact; anticipation; action; follow-through; settle; and background/camera response. If a field is genuinely irrelevant, state why. A shot with only "walks" or "moves naturally" is incomplete.
+
+### Visual acceptance gate
+A technical render pass is not a style pass. Reject and revise if the environment reads as a flat stage, sparse primitive blockout, untextured toy set, or static backdrop; if the character's face is unchanged across emotional beats; if arms/legs do not articulate; if the action does not make contact with props; or if the camera has no purposeful relation to the action. Review at least one wide, one medium, one facial close-up, one prop insert and one action/reaction frame at native vertical resolution. No final approval until the 3D environment and expressive 2D acting both visibly match the reference's quality level.
