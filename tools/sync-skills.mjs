@@ -67,6 +67,17 @@ function sync() {
       // The final minimum-skill and metadata checks below still fail for genuinely empty/incomplete syncs.
       console.log(`synced ${copied} new skills from iart-ai/${packName}`);
     }
+    // Resolve shared support files that upstream packs store outside individual
+    // skill folders. Bundle them into each skill so the mirrored skills are portable.
+    for (const folder of readdirSync(skillsDir, {withFileTypes: true}).filter((entry) => entry.isDirectory()).map((entry) => entry.name)) {
+      const destination = path.join(skillsDir, folder);
+      for (const packRoot of cloned.values()) {
+        for (const kind of ["scripts", "references"]) {
+          const shared = path.join(packRoot, kind);
+          if (existsSync(shared)) cpSync(shared, path.join(destination, kind), {recursive: true, force: false, errorOnExist: false});
+        }
+      }
+    }
   } finally {
     rmSync(temp, {recursive: true, force: true});
   }
