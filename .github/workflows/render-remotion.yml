@@ -82,12 +82,14 @@ jobs:
           mkdir -p out/showcase-stills
           npx remotion render src/index.ts "$COMPOSITION_ID" out/graphics-showcase.mp4 --codec h264 --crf 18 --concurrency=1 --gl=swangle
           npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-000.png --frame=0 --gl=swangle
-          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-030.png --frame=30 --gl=swangle
-          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-060.png --frame=60 --gl=swangle
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-045.png --frame=45 --gl=swangle
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-090.png --frame=90 --gl=swangle
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-135.png --frame=135 --gl=swangle
+          npx remotion still src/index.ts "$COMPOSITION_ID" out/showcase-stills/frame-179.png --frame=179 --gl=swangle
           test -s out/graphics-showcase.mp4
-          test -s out/showcase-stills/frame-000.png
-          test -s out/showcase-stills/frame-030.png
-          test -s out/showcase-stills/frame-060.png
+          for frame in 000 045 090 135 179; do test -s "out/showcase-stills/frame-${frame}.png"; done
+          duration=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/graphics-showcase.mp4)
+          node -e 'const d=Number(process.argv[1]); if (!Number.isFinite(d) || Math.abs(d-6)>0.08) { console.error("Expected 6.00s render, got "+d+"s"); process.exit(1); } console.log("Verified MP4 duration: "+d.toFixed(3)+"s");' "$duration"
 
       - name: Upload audit report and updated lockfile
         if: always()
