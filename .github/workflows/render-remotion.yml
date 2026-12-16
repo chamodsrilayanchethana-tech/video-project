@@ -44,7 +44,7 @@ jobs:
 
       - name: Validate composition ID
         env:
-          COMPOSITION_ID: ${{ inputs.composition_id }}
+          COMPOSITION_ID: ${{ inputs.composition_id || 'CockroachFearPictureOnly' }}
         run: |
           if ! printf '%s' "$COMPOSITION_ID" | grep -Eq '^[A-Za-z0-9_-]+$'; then
             echo "Invalid composition ID. Use letters, numbers, underscores, or hyphens only."
@@ -53,7 +53,7 @@ jobs:
 
       - name: Render video
         env:
-          COMPOSITION_ID: ${{ inputs.composition_id }}
+          COMPOSITION_ID: ${{ inputs.composition_id || 'CockroachFearPictureOnly' }}
         run: |
           mkdir -p out
           npx remotion render src/index.ts "$COMPOSITION_ID" out/video.mp4 --codec h264 --crf 18
