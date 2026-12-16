@@ -30,15 +30,32 @@ const findFiles = (node, trail = []) => {
 const chooseFiles = (asset, fileTree) => {
   const candidates = findFiles(fileTree);
   const resolution = asset.resolution ?? "2k";
-  const matching = candidates.filter((file) => file.trail.includes(resolution));
-  const preferred = matching.filter((file) => {
-    const trail = file.trail.join("/").toLowerCase();
-    if (asset.assetType === "texture") {
-      return ["diff", "diffuse", "nor_gl", "rough", "ao", "disp"].some((map) => trail.includes(map));
-    }
-    return trail.includes("gltf") || trail.includes("blend");
-  });
-  return preferred.length ? preferred : matching;
+  const aliases = {
+    diffuse: ["diff", "diffuse"],
+    normal: ["nor_gl", "nor_dx", "normal"],
+    nor_gl: ["nor_gl"],
+    roughness: ["rough"],
+    rough: ["rough"],
+    ambientOcclusion: ["ao"],
+    ao: ["ao"],
+    displacement: ["disp", "height"],
+    disp: ["disp", "height"],
+  };
+  const requested = asset.maps ?? [];
+  const selected = [];
+  for (const map of requested) {
+    const tokens = aliases[map] ?? [map.toLowerCase()];
+    const matches = candidates.filter((file) => {
+      const filePath = [...file.trail, path.basename(file.url)].join("/").toLowerCase();
+      return filePath.includes(resolution.toLowerCase()) &&
+        tokens.some((token) => new RegExp(`(?:^|[_/])${token}(?:[_./]|$)`).test(filePath));
+    });
+    const preferred = matches.find((file) => file.url.toLowerCase().endsWith(".jpg")) ??
+      matches.find((file) => file.url.toLowerCase().endsWith(".png")) ??
+      matches.find((file) => file.url.toLowerCase().endsWith(".exr"));
+    if (preferred) selected.push(preferred);
+  }
+  return [...new Map(selected.map((file) => [file.url, file])).values()];
 };
 
 const download = async (asset, file) => {
