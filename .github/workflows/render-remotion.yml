@@ -6,7 +6,7 @@ on:
       - "my-video/**"
       - ".github/workflows/render-remotion.yml"
   push:
-    branches: ["**"]
+    branches: [main]
     paths:
       - "my-video/**"
       - ".github/workflows/render-remotion.yml"
@@ -19,7 +19,11 @@ on:
         type: string
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate-and-render:
@@ -47,20 +51,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends ffmpeg
           ffprobe -version
 
-      - name: Refresh lockfile with patched transitive semver
-        run: npm install --package-lock-only --ignore-scripts --no-audit
-
-      - name: Commit patched dependency lockfile
-        run: |
-          if ! git diff --quiet -- package-lock.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            git commit -m "chore: lock patched semver dependency"
-            git push
-          fi
-
-      - name: Install patched locked dependencies
+      - name: Install locked dependencies
         run: npm ci
 
       - name: Download licensed PBR assets for local rendering
