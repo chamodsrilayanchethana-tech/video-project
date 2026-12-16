@@ -1,6 +1,6 @@
 import React, {useEffect, useMemo} from "react";
 import {useLoader, useFrame} from "@react-three/fiber";
-import {AnimationMixer, Group} from "three";
+import {AnimationMixer} from "three";
 import {GLTF, GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
 import {useCurrentFrame, useVideoConfig} from "remotion";
