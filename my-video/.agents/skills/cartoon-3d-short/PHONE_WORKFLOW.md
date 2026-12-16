@@ -1,30 +1,30 @@
-# Phone-first workflow
+# Phone-first workflow — Premium 3D
 
-This repository is designed so the creator can direct and edit the project from a phone.
+This repository is operated from a phone; rendering runs on GitHub Actions, not on the phone's CPU/GPU.
 
 ## Editing
+1. Read `my-video/.agents/skills/cartoon-3d-short/SKILL.md` before changing visuals.
+2. Default to full 3D models and environments. 2D is permitted only when the creator explicitly requests it.
+3. Keep each video in `my-video/src/videos/<video-id>/`; keep production notes in `production/<video-id>/`.
+4. Separate model/rig, environment, lighting, camera, animation, FX and typography modules.
+5. Inspect all referenced GLB/GLTF, texture, audio and font paths. Do not invent missing assets.
+6. Commit small, reviewable changes; preserve the existing starter and skills.
 
-1. Open the repository in the phone browser or Claude's connected GitHub workspace.
-2. Ask Claude to read `my-video/.agents/skills/cartoon-3d-short/SKILL.md` before making video changes.
-3. Keep code changes inside `my-video/src/videos/<video-id>/`; update `my-video/src/Root.tsx` only to register the new composition.
-4. Keep script, voice timing, shot list, and QA notes in `production/<video-id>/`.
-5. Commit small, reviewable changes. Never replace the whole starter project to add one video.
+## Quality review before rendering
+- Render stills for a wide shot, medium shot, face close-up, dark scene and bright scene.
+- Inspect model volume, face detail, material response, contact shadows, key/fill/rim separation, camera framing and phone-size readability.
+- Confirm no flat 2D cut-out, children's-book aesthetic, missing texture, shadow acne, floating feet, clipping or watermarks.
+- Only then run the full render.
 
 ## Cloud rendering
-
-The workflow `.github/workflows/render-remotion.yml` runs Remotion on a GitHub-hosted runner. It does not use the phone's CPU, GPU, or Chrome installation.
-
-1. Push the composition code to the selected branch.
-2. Open the repository's **Actions** tab.
-3. Select **Render Remotion video** and choose **Run workflow**.
-4. Enter the exact composition ID registered in `my-video/src/Root.tsx` (the starter currently includes `HelloWorld`).
-5. Wait for the run to finish successfully.
-6. Open the completed run and download the `remotion-video` artifact.
+1. Push the selected branch.
+2. Open Actions → Render Remotion video.
+3. Run the workflow with the exact composition ID registered in `my-video/src/Root.tsx`.
+4. Wait for a successful render and uploaded `remotion-video` artifact.
+5. Download and inspect the artifact. A successful Action alone is not visual QC.
 
 ## Limits
-
-- GitHub Actions must be enabled for the repository.
-- A workflow run can fail if the composition has missing files, missing public assets, unsupported browser dependencies, or TypeScript/runtime errors.
-- The current uploaded cartoon-short ZIP does not include the Kenney GLB files referenced by the bridge demo. Those assets must be added or replaced before that specific demo can render.
-- The first cloud-render test should use the existing `HelloWorld` composition. This tests the remote render path, not the finished cartoon-short pipeline.
-- GitHub Actions usage, artifact retention, and execution limits depend on the repository/account settings.
+- GitHub Actions must be enabled.
+- Missing models, textures, fonts, audio, browser dependencies or TypeScript errors can stop rendering.
+- This workflow uses the repository's pinned Remotion/Three.js stack; avoid blind package upgrades.
+- Artifact retention and execution limits depend on GitHub account settings.
