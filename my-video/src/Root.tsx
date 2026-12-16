@@ -13,7 +13,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Title" component={Title} durationInFrames={115} fps={30} width={1920} height={1080} defaultProps={{titleText: "Welcome to Remotion", titleColor: "#000000"}} />
       </Folder>
       <Composition id="HelloWorld" component={HelloWorld} durationInFrames={150} fps={30} width={1920} height={1080} defaultProps={{titleText: "Welcome to Remotion", titleColor: "#000000"}} />
-      <Composition id="GraphicsShowcase" component={GraphicsShowcase} durationInFrames={180} fps={30} width={1920} height={1080} />
+      <Composition id="GraphicsShowcase" component={GraphicsShowcase} durationInFrames={120} fps={30} width={1280} height={720} />
     </>
   );
 };
