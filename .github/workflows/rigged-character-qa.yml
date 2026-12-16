@@ -1,0 +1,65 @@
+name: Rigged Character Asset QA
+
+on:
+  pull_request:
+    paths:
+      - "my-video/src/graphics/RiggedGLBCharacter.tsx"
+      - "my-video/src/showcases/RiggedCharacterView.tsx"
+      - "my-video/src/Root.tsx"
+      - "my-video/package.json"
+      - "my-video/package-lock.json"
+      - ".github/workflows/rigged-character-qa.yml"
+  push:
+    branches: [main]
+    paths:
+      - "my-video/src/graphics/RiggedGLBCharacter.tsx"
+      - "my-video/src/showcases/RiggedCharacterView.tsx"
+      - "my-video/src/Root.tsx"
+      - "my-video/package.json"
+      - "my-video/package-lock.json"
+      - ".github/workflows/rigged-character-qa.yml"
+
+jobs:
+  render-four-camera-views:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: my-video
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: my-video/package-lock.json
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Validate TypeScript and lint
+        run: npm run lint
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Render front camera
+        run: npx remotion still src/index.ts CharacterFront out/rigged-character/front.png --frame=0 --log=error
+      - name: Render side camera
+        run: npx remotion still src/index.ts CharacterSide out/rigged-character/side.png --frame=0 --log=error
+      - name: Render three-quarter camera
+        run: npx remotion still src/index.ts CharacterThreeQuarter out/rigged-character/three-quarter.png --frame=0 --log=error
+      - name: Render close-up camera
+        run: npx remotion still src/index.ts CharacterCloseUp out/rigged-character/close-up.png --frame=0 --log=error
+      - name: Validate all camera images
+        run: |
+          node -e "const fs=require('fs'); for (const f of ['front','side','three-quarter','close-up']) { const p='out/rigged-character/'+f+'.png'; if (!fs.existsSync(p) || fs.statSync(p).size < 10000) throw new Error('Missing or suspicious render: '+p); }"
+      - name: Upload four-view proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: rigged-character-four-view-proof
+          path: my-video/out/rigged-character/*.png
+          if-no-files-found: error
+          retention-days: 14
