@@ -92,6 +92,8 @@ function Bamboo({x=3.4,z=-0.4,scale=1}:{x?:number;z?:number;scale?:number}) {
     </group>)}
   </group>;
 }
+const MemoBamboo = React.memo(Bamboo);
+
 function Person({x,z,scale=1,main=false,variant=0,turn=0}:{x:number;z:number;scale?:number;main?:boolean;variant?:number;turn?:number}) {
   // Flat, ink-outlined storybook characters placed inside the 3D set.
   const tunic=main?"#283b58":["#5d5a50","#78503a","#405b55","#6e3f39"][variant%4];
@@ -130,6 +132,8 @@ function Person({x,z,scale=1,main=false,variant=0,turn=0}:{x:number;z:number;sca
     {flat([0.2,0.07,0.13],[0.31,0.12,0.19],ink)}
   </group>;
 }
+const MemoPerson = React.memo(Person);
+
 function Courtyard() {
   return <group>
     <Box p={[0,-0.22,-1]} s={[24,0.4,23]} m={stone}/>
@@ -140,14 +144,16 @@ function Courtyard() {
     <Tree x={-9} z={-3} color={leafRed}/>
     <Tree x={8.5} z={-3.4} color={leafRed}/>
     <Tree x={-7.4} z={-7} color={leafGold}/>
-    <Bamboo x={-8.2} z={1.2} scale={1.3}/>
-    <Bamboo x={3.3} z={-0.6} scale={1.15}/>
+    <MemoBamboo x={-8.2} z={1.2} scale={1.3}/>
+    <MemoBamboo x={3.3} z={-0.6} scale={1.15}/>
     <Lantern x={-4.7} z={-2.5}/><Lantern x={5.3} z={-2.7}/>
-    {Array.from({length:10},(_,i)=><Person key={i} x={-6.2+(i%5)*2.9} z={-4.4+Math.floor(i/5)*1.2} scale={0.72} variant={i}/>)}
+    {Array.from({length:10},(_,i)=><MemoPerson key={i} x={-6.2+(i%5)*2.9} z={-4.4+Math.floor(i/5)*1.2} scale={0.72} variant={i}/>)}
     <Box p={[-3,0.55,-1.4]} s={[1.8,1.1,0.9]} m={wood}/>
     <Box p={[4,0.55,-1.8]} s={[1.8,1.1,0.9]} m={wood}/>
   </group>;
 }
+const MemoCourtyard = React.memo(Courtyard);
+
 function CameraRig({frame}:{frame:number}) {
   const {camera}=useThree();
   useFrame(()=>{
@@ -179,10 +185,10 @@ function Action({frame}:{frame:number}) {
   const cut=smooth(39.2,40.4,t);
   return <group>
     <group position={[0,0.035*Math.sin(t*4),0]} rotation={[0,0,0.12*Math.sin(t*1.8)+0.10*swing+0.08*second]}>
-      <Person x={-0.5} z={2.5} scale={1.2} main/>
+      <MemoPerson x={-0.5} z={2.5} scale={1.2} main/>
     </group>
     <group position={[0,0,0]}>
-      <Bamboo x={3.3} z={-0.5} scale={1.1}/>
+      <MemoBamboo x={3.3} z={-0.5} scale={1.1}/>
       <group position={[3.3,1.25,-0.5]} rotation={[0,0,-cut*0.9]} scale={[cut,cut,cut]}>
         <Cylinder p={[0,0.46,0]} r={0.16} h={0.92} m={bambooCut}/>
       </group>
@@ -216,7 +222,7 @@ export const ReferenceSamuraiRecreation:React.FC=()=>{
       <hemisphereLight args={["#e8f1ff","#76604a",0.9]}/>
       <directionalLight castShadow position={[-8,12,7]} intensity={2.1} shadow-mapSize-width={1024} shadow-mapSize-height={1024}/>
       <pointLight position={[0,5,1]} intensity={0.85} color="#ffc879"/>
-      <Courtyard/>
+      <MemoCourtyard/>
       <Action frame={frame}/>
       <CameraRig frame={frame}/>
     </Canvas>
