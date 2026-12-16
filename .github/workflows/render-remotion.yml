@@ -41,6 +41,12 @@ jobs:
           cache: npm
           cache-dependency-path: my-video/package-lock.json
 
+      - name: Install FFmpeg tools for MP4 validation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffprobe -version
+
       - name: Refresh lockfile with patched transitive semver
         run: npm install --package-lock-only --ignore-scripts --no-audit
 
