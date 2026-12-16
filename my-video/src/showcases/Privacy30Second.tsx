@@ -74,7 +74,7 @@ const AncientWorld: React.FC<{frame: number; shot: number}> = ({frame, shot}) =>
           </mesh>
           <Rock position={[-3.05, 2.1, -1.7]} scale={[1.5, 0.38, 1.1]} />
           <Bush x={3.1} z={-1.2} size={1.15} />
-          <PremiumCharacter frame={frame} motion="idle" emotion="curious" scale={1.05} />
+          <PremiumCharacter frame={frame} motion="idle" emotion="surprised" scale={1.05} />
         </>
       )}
       {shot === 1 && (
@@ -142,7 +142,6 @@ export const Privacy30Second: React.FC = () => {
   const shot = Math.min(5, Math.floor(frame / (5 * fps)));
   const localFrame = frame % (5 * fps);
   const current = shots[shot];
-  const fade = interpolate(localFrame, [0, 12, 135, 149], [0, 1, 1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   const cameraX = current.camera[0] + Math.sin(localFrame / 150 * Math.PI) * 0.38;
   const headline = interpolate(localFrame, [0, 12, 135, 149], [0, 1, 1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   return (
