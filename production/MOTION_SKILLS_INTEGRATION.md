@@ -6,7 +6,7 @@ This project uses Remotion + React Three Fiber + Three.js as its single determin
 
 ## Curated skills mirrored into this repository
 
-The ten core skills below are mirrored from their source pack repositories by `tools/sync-skills.mjs`. The upstream pack repositories remain the source of truth.
+Every installable skill folder containing `SKILL.md` is mirrored from all 19 configured source pack repositories by `tools/sync-skills.mjs` (the CI minimum is 56 unique skills). The upstream pack repositories remain the source of truth, with narrowly scoped local compatibility overlays only where an upstream skill references a helper that its pack does not ship.
 
 | Skill | Production role |
 |---|---|
@@ -58,9 +58,11 @@ The upstream project currently documents these 19 separately installable packs. 
 ## Validation
 
 The motion-skills workflow:
-1. Syncs the ten curated skills from their upstream pack repositories.
-2. Checks frontmatter names, folder names, duplicate names, and every referenced local script/reference.
-3. Runs `npm ci`, `npm run lint`, and `npm run build` in `my-video/`.
-4. Renders the existing 30-second portrait sample and representative 3D QA views through their dedicated workflows.
+1. Syncs every discoverable skill from all 19 upstream pack repositories.
+2. Applies the local `photo-slideshow` manifest-builder compatibility helper because the upstream skill references `scripts/build-manifest.mjs` but the upstream pack does not include that file.
+3. Checks frontmatter names, folder names, duplicate names, and every referenced local script/reference.
+4. Smoke-tests the manifest builder against sample PNGs for natural filename ordering and image dimensions.
+5. Runs `npm ci`, `npm run lint`, and `npm run build` in `my-video/`.
+6. Renders the existing 30-second portrait sample and representative 3D QA views through their dedicated workflows.
 
 The full 19-pack installer is an optional local agent setup step because those packs target different workflows and should not all be forced into every render.
