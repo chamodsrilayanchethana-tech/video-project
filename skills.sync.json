@@ -1,15 +1,25 @@
 {
-  "$comment": "The upstream motion-skills repository owns these curated core skills. tools/sync-skills.mjs mirrors them into skills/ and validates every referenced helper.",
-  "skills": [
-    { "repo": "iart-ai/b-roll-skills", "skill": "talking-head-b-roll" },
-    { "repo": "iart-ai/data-animation-skills", "skill": "chart-animation" },
-    { "repo": "iart-ai/data-animation-skills", "skill": "animated-infographic" },
-    { "repo": "iart-ai/explainer-video-skills", "skill": "explainer-video" },
-    { "repo": "iart-ai/explainer-video-skills", "skill": "repo-launch-video" },
-    { "repo": "iart-ai/motion-design-skills", "skill": "remotion-video" },
-    { "repo": "iart-ai/motion-design-skills", "skill": "motion-art-direction" },
-    { "repo": "iart-ai/motion-design-skills", "skill": "animation-principles" },
-    { "repo": "iart-ai/javascript-animation-skills", "skill": "javascript-animation" },
-    { "repo": "iart-ai/lower-thirds-skills", "skill": "lower-thirds" }
+  "$comment": "Mirror every skill folder from all official iart-ai motion skill pack repositories. The pack repositories are the source of truth.",
+  "minimumSkills": 56,
+  "packs": [
+    "tiktok-video-skills",
+    "text-message-video-skills",
+    "youtube-video-skills",
+    "ecommerce-video-skills",
+    "ad-video-skills",
+    "data-animation-skills",
+    "explainer-video-skills",
+    "map-animation-skills",
+    "web-animation-skills",
+    "motion-design-skills",
+    "kinetic-typography-skills",
+    "freelance-motion-skills",
+    "webgl-animation-skills",
+    "manim-skills",
+    "generative-illustration-skills",
+    "javascript-animation-skills",
+    "lower-thirds-skills",
+    "b-roll-skills",
+    "talking-head-skills"
   ]
 }
