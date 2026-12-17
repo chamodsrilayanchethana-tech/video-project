@@ -6,7 +6,8 @@ The `UrbanWorld` scene is a reusable procedural 3D city environment for Remotion
 
 - Elevated, forward-facing aerial camera with a slow deterministic push.
 - Multi-lane asphalt boulevard, lane markings, sidewalks, moving traffic, street lamps, autumn trees, residential blocks, and a distant skyline.
-- Physically based road, pavement, and grass materials loaded from local assets.
+- Physically based road, pavement, grass, facade, brick, roof-tile, foliage, and bark materials.
+- Normal, roughness, and ambient-occlusion maps add surface variation; selected facade and brick sets also include displacement maps.
 - Atmospheric distance fog, directional sunlight, soft ambient fill, cast shadows, and a restrained cinematic finishing pass.
 
 ## Reuse
@@ -24,8 +25,8 @@ The scene is deterministic: motion is derived from the frame number, so timeline
 
 ## Assets and licensing
 
-Road, pavement, and grass texture maps are downloaded by the existing `scripts/download-polyhaven-assets.mjs` workflow from the asset manifest. The manifest currently restricts selected assets to CC0-1.0 and records the source URL and asset ID. The CI job downloads assets into `public/assets` before rendering, so binary texture files do not need to be committed to Git.
+The manifest downloads CC0-1.0 Poly Haven texture sets at 2K resolution for asphalt, pavement, grass, concrete-tile facades, brick walls, clay roof tiles, forest leaves, and pine bark. The downloader records the asset IDs, source URLs, license, file paths, byte sizes, and SHA-256 checksums in `public/assets/ASSET_CREDITS.json`. Binary assets are downloaded by CI into `public/assets` before rendering and are not committed to Git.
 
 ## Current scope
 
-This is the first reusable urban environment module, not a complete photoreal city generator. Buildings, windows, trees, lamps, and vehicles are procedural geometry. The existing Poly Haven manifest also contains optional model assets, but this scene does not yet load those models. A later verified pass can add glTF model loading, more facade variation, road markings, pedestrians, and scene-level quality presets without changing the narration/timing pipeline.
+This upgrade improves material detail but does not yet turn the scene into a fully photogrammetric city. Buildings, windows, trees, lamps, and vehicles are still procedural geometry; the new PBR maps make their surfaces more detailed. The manifest contains optional glTF models, but this composition does not yet load them. A separate verified model-integration pass can replace selected procedural props with licensed, optimized glTF assets and add LODs without changing the narration/timing pipeline.
