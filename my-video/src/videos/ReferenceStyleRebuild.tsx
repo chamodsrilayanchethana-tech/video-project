@@ -63,7 +63,6 @@ function paintChar(cv:HTMLCanvasElement,frame:number,id:number,hero:boolean){
  const g=cv.getContext("2d")!,t=frame/FPS,walk=Math.sin(t*7.5+id*1.2);
  const skin=["#f4c8a2","#e8b48e","#efcfad","#c78f68"][id%4],robe=hero?"#293b58":["#5c493b","#3c5550","#87473c","#4b5c6c","#75603f"][id%5],ink="#211923";
  const strike=hero?sm(12.8,13.35,t)*(1-sm(14.8,15.25,t)):0;
- const effort=hero?sm(12.7,13.25,t):0;
  const blink=(Math.sin(t*2.7+id*1.9)>.985)?1:0;
  const mood=hero?(t<12.8?"determined":t<14.5?"effort":"surprised"):(id%4===0?"curious":id%4===1?"neutral":id%4===2?"worried":"surprised");
  const browY=mood==="surprised"?157: mood==="worried"?151:146;
