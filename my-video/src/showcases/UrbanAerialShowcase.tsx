@@ -2,23 +2,23 @@ import React from "react";
 import {ThreeCanvas} from "@remotion/three";
 import {AbsoluteFill, interpolate, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {CinematicFinish} from "../graphics/CinematicFinish";
-import {PbrMaterial} from "../graphics/PbrMaterial";
+import {PbrMaterial, type PbrTextureSet} from "../graphics/PbrMaterial";
 import {usePbrTextureSet} from "../graphics/usePbrTextureSet";
 
-type BuildingProps = {x: number; z: number; width: number; height: number; depth: number; tint: string; seed: number};
+type BuildingProps = {x: number; z: number; width: number; height: number; depth: number; tint: string; seed: number; facade: PbrTextureSet; brick: PbrTextureSet; roof: PbrTextureSet};
 
-const Building: React.FC<BuildingProps> = ({x, z, width, height, depth, tint, seed}) => {
+const Building: React.FC<BuildingProps> = ({x, z, width, height, depth, tint, seed, facade, brick, roof}) => {
   const rows = Math.max(2, Math.floor(height / 1.25));
   const cols = Math.max(2, Math.floor(width / 0.9));
   return (
     <group position={[x, 0, z]}>
       <mesh position={[0, height / 2, 0]} castShadow receiveShadow>
         <boxGeometry args={[width, height, depth]} />
-        <meshStandardMaterial color={tint} roughness={0.82} />
+        <PbrMaterial maps={seed % 3 === 0 ? brick : facade} color={tint} roughness={0.86} />
       </mesh>
       <mesh position={[0, height + 0.12, 0]} castShadow>
         <boxGeometry args={[width + 0.12, 0.24, depth + 0.12]} />
-        <meshStandardMaterial color="#b9b8ad" roughness={0.9} />
+        <PbrMaterial maps={roof} color="#d4d0c5" roughness={0.9} />
       </mesh>
       {Array.from({length: rows}, (_, row) =>
         Array.from({length: cols}, (_, col) => {
@@ -43,16 +43,16 @@ const Building: React.FC<BuildingProps> = ({x, z, width, height, depth, tint, se
   );
 };
 
-const AutumnTree: React.FC<{x: number; z: number; scale: number; color: string}> = ({x, z, scale, color}) => (
+const AutumnTree: React.FC<{x: number; z: number; scale: number; color: string; leaves: PbrTextureSet; bark: PbrTextureSet}> = ({x, z, scale, color, leaves, bark}) => (
   <group position={[x, 0, z]} scale={scale}>
     <mesh position={[0, 1.25, 0]} castShadow>
       <cylinderGeometry args={[0.14, 0.22, 2.5, 10]} />
-      <meshStandardMaterial color="#594535" roughness={1} />
+      <PbrMaterial maps={bark} color="#8b7259" roughness={1} />
     </mesh>
     {[[0, 2.7, 0, 1.12], [-0.48, 2.35, 0.2, 0.72], [0.48, 2.42, -0.16, 0.76], [0.05, 3.35, 0.12, 0.68]].map((p, i) => (
       <mesh key={i} position={[p[0], p[1], p[2]]} castShadow>
         <icosahedronGeometry args={[p[3], 2]} />
-        <meshStandardMaterial color={color} roughness={0.96} />
+        <PbrMaterial maps={leaves} color={color} roughness={0.96} />
       </mesh>
     ))}
   </group>
@@ -116,6 +116,36 @@ export const UrbanWorld: React.FC<{frame: number}> = ({frame}) => {
     normal: staticFile("assets/polyhaven/textures/leafy_grass/leafy_grass_nor_gl_2k.jpg"),
     roughness: staticFile("assets/polyhaven/textures/leafy_grass/leafy_grass_rough_2k.jpg"),
   }, [16, 30]);
+  const facade = usePbrTextureSet({
+    baseColor: staticFile("assets/polyhaven/textures/concrete_tile_facade/concrete_tile_facade_diff_2k.jpg"),
+    normal: staticFile("assets/polyhaven/textures/concrete_tile_facade/concrete_tile_facade_nor_gl_2k.jpg"),
+    roughness: staticFile("assets/polyhaven/textures/concrete_tile_facade/concrete_tile_facade_rough_2k.jpg"),
+    ambientOcclusion: staticFile("assets/polyhaven/textures/concrete_tile_facade/concrete_tile_facade_ao_2k.jpg"),
+    displacement: staticFile("assets/polyhaven/textures/concrete_tile_facade/concrete_tile_facade_disp_2k.jpg"),
+  }, [2, 3]);
+  const brick = usePbrTextureSet({
+    baseColor: staticFile("assets/polyhaven/textures/brick_wall_02/brick_wall_02_diff_2k.jpg"),
+    normal: staticFile("assets/polyhaven/textures/brick_wall_02/brick_wall_02_nor_gl_2k.jpg"),
+    roughness: staticFile("assets/polyhaven/textures/brick_wall_02/brick_wall_02_rough_2k.jpg"),
+    ambientOcclusion: staticFile("assets/polyhaven/textures/brick_wall_02/brick_wall_02_ao_2k.jpg"),
+    displacement: staticFile("assets/polyhaven/textures/brick_wall_02/brick_wall_02_disp_2k.jpg"),
+  }, [2, 3]);
+  const roof = usePbrTextureSet({
+    baseColor: staticFile("assets/polyhaven/textures/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg"),
+    normal: staticFile("assets/polyhaven/textures/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_2k.jpg"),
+    roughness: staticFile("assets/polyhaven/textures/clay_roof_tiles_02/clay_roof_tiles_02_rough_2k.jpg"),
+    ambientOcclusion: staticFile("assets/polyhaven/textures/clay_roof_tiles_02/clay_roof_tiles_02_ao_2k.jpg"),
+  }, [2, 2]);
+  const leaves = usePbrTextureSet({
+    baseColor: staticFile("assets/polyhaven/textures/forest_leaves_02/forest_leaves_02_diff_2k.jpg"),
+    normal: staticFile("assets/polyhaven/textures/forest_leaves_02/forest_leaves_02_nor_gl_2k.jpg"),
+    roughness: staticFile("assets/polyhaven/textures/forest_leaves_02/forest_leaves_02_rough_2k.jpg"),
+  }, [2, 2]);
+  const bark = usePbrTextureSet({
+    baseColor: staticFile("assets/polyhaven/textures/pine_bark/pine_bark_diff_2k.jpg"),
+    normal: staticFile("assets/polyhaven/textures/pine_bark/pine_bark_nor_gl_2k.jpg"),
+    roughness: staticFile("assets/polyhaven/textures/pine_bark/pine_bark_rough_2k.jpg"),
+  }, [1, 2]);
   const foliage = ["#b65e3e", "#d18a3c", "#a94d43", "#bd9b42", "#738b4c"];
   const buildingTints = ["#d4d0c5", "#b9c5c5", "#c7b8a8", "#b8c2c9", "#d2c9b7"];
   return (
@@ -161,20 +191,20 @@ export const UrbanWorld: React.FC<{frame: number}> = ({frame}) => {
       )))}
       {Array.from({length: 13}, (_, i) => (
         <React.Fragment key={i}>
-          <AutumnTree x={-9.3} z={-66 + i * 10.8} scale={0.82 + (i % 3) * 0.12} color={foliage[i % foliage.length]} />
-          <AutumnTree x={9.3} z={-61 + i * 10.8} scale={0.86 + (i % 2) * 0.14} color={foliage[(i + 2) % foliage.length]} />
+          <AutumnTree x={-9.3} z={-66 + i * 10.8} scale={0.82 + (i % 3) * 0.12} color={foliage[i % foliage.length]} leaves={leaves} bark={bark} />
+          <AutumnTree x={9.3} z={-61 + i * 10.8} scale={0.86 + (i % 2) * 0.14} color={foliage[(i + 2) % foliage.length]} leaves={leaves} bark={bark} />
           <Lamp x={-7.0} z={-62 + i * 11} />
           <Lamp x={7.0} z={-56 + i * 11} />
         </React.Fragment>
       ))}
       {Array.from({length: 7}, (_, i) => (
         <React.Fragment key={i}>
-          <Building x={-16.5 - (i % 2) * 2.2} z={-59 + i * 18} width={7 + (i % 3)} height={8 + ((i * 7) % 19)} depth={8} tint={buildingTints[i % buildingTints.length]} seed={i + 1} />
-          <Building x={16.5 + (i % 2) * 2.2} z={-50 + i * 18} width={7.5 + (i % 2)} height={10 + ((i * 5) % 21)} depth={8.5} tint={buildingTints[(i + 2) % buildingTints.length]} seed={i + 8} />
+          <Building x={-16.5 - (i % 2) * 2.2} z={-59 + i * 18} width={7 + (i % 3)} height={8 + ((i * 7) % 19)} depth={8} tint={buildingTints[i % buildingTints.length]} seed={i + 1} facade={facade} brick={brick} roof={roof} />
+          <Building x={16.5 + (i % 2) * 2.2} z={-50 + i * 18} width={7.5 + (i % 2)} height={10 + ((i * 5) % 21)} depth={8.5} tint={buildingTints[(i + 2) % buildingTints.length]} seed={i + 8} facade={facade} brick={brick} roof={roof} />
         </React.Fragment>
       ))}
       {Array.from({length: 12}, (_, i) => (
-        <Building x={(i % 2 ? 1 : -1) * (25 + (i % 3) * 10)} z={-118 + i * 9} width={8 + (i % 4)} height={18 + ((i * 11) % 36)} depth={9} tint="#aab9bd" seed={i + 20} />
+        <Building x={(i % 2 ? 1 : -1) * (25 + (i % 3) * 10)} z={-118 + i * 9} width={8 + (i % 4)} height={18 + ((i * 11) % 36)} depth={9} tint="#aab9bd" seed={i + 20} facade={facade} brick={brick} roof={roof} />
       ))}
       <StreetCar x={-2.1} z={22} color="#355c7e" frame={frame} speed={0.11} direction={-1} />
       <StreetCar x={2.1} z={-12} color="#b6b9b4" frame={frame} speed={0.13} direction={1} />
