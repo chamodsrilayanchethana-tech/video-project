@@ -16,6 +16,18 @@ Operate this repository as a reusable, end-to-end video production system. Do no
 - Do not add watermarks unless the user explicitly asks.
 - Keep video content safe and non-graphic. For historical or action scenes, use nonviolent visual storytelling rather than detailed weapon-use or attack choreography.
 
+## Cloud rendering architecture (phone is the controller, not the renderer)
+- The phone is only the control/client device. Do not expect the phone CPU/GPU to perform heavy 3D rendering.
+- Use GitHub Actions as the remote orchestration and rendering environment: commit source/assets, dispatch a workflow, render on the runner, upload the output as a workflow artifact, and report its artifact link.
+- IMPORTANT: GitHub Actions is not automatically a GPU. Standard labels such as `ubuntu-latest` are CPU runners. Never describe them as GPU machines.
+- Before a heavy render, inspect the workflow's `runs-on` configuration and run a hardware preflight (`nvidia-smi`, GPU device visibility, driver/CUDA availability, CPU/RAM/disk). Save the preflight log as an artifact.
+- Only route a GPU-required job to a GPU runner label/group that the repository owner has actually provisioned and enabled. GitHub-hosted GPU larger runners require an eligible GitHub Team or Enterprise Cloud organization setup; do not assume this personal repository has access or invent a runner label.
+- If no GPU runner is configured, use the available CPU GitHub Actions runner for supported CPU rendering, reduce preview quality/resolution/frames as appropriate, and clearly report that it is CPU rendering. If the requested quality cannot reasonably be rendered on CPU, stop before the expensive render and explain the exact GPU-runner setup requirement.
+- Do not silently fall back from a requested GPU render to CPU and claim GPU success. Do not create an infinite queue by targeting a nonexistent GPU runner.
+- Separate lightweight lint/typecheck/plan validation from heavy render jobs. Cache dependencies safely, pin versions, use local licensed assets, and upload render outputs plus logs/metadata as artifacts.
+- Prefer a manually dispatchable workflow for on-demand renders, with inputs for composition, quality, resolution, and output name. Validate inputs and never accept arbitrary shell commands from workflow inputs.
+- A GPU helps only for rendering paths that actually use GPU acceleration. Verify the renderer/browser/Three.js path can access the GPU; do not assume installing CUDA makes Remotion/Chromium use it automatically.
+
 ## End-to-end production workflow
 For each new video request:
 1. **Intake:** identify topic, audience, target platform, aspect ratio, duration, language, visual reference, narration status, and required deliverables. Ask only for information that blocks production; otherwise use clearly stated defaults.
