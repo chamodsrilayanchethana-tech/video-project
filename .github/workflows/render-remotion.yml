@@ -2,6 +2,13 @@ name: Render Remotion video
 # CI-only render uses the neutral MakeExplainTest composition.
 
 on:
+  push:
+    branches:
+      - feat/reference-video-samurai-recreation
+    paths:
+      - "my-video/**"
+      - "production/**"
+      - ".github/workflows/render-remotion.yml"
   pull_request:
     paths:
       - "my-video/**"
