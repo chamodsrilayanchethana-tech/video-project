@@ -15,7 +15,7 @@ on:
       composition_id:
         description: "Exact Remotion composition ID from my-video/src/Root.tsx"
         required: true
-        default: "GraphicsShowcase"
+        default: "UrbanAerialShowcase"
         type: string
 
 permissions:
