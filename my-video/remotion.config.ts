@@ -7,6 +7,7 @@ import { Config } from "@remotion/cli/config";
 import { enableTailwind } from '@remotion/tailwind-v4';
 
 Config.setRspack(true);
+Config.setPublicDir("public");
 Config.setVideoImageFormat("jpeg");
 Config.setChromiumOpenGlRenderer("swangle");
 Config.setOverwriteOutput(true);

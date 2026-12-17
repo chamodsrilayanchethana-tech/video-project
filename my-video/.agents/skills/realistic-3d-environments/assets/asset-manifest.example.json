@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "project": "video-project",
+  "policy": {
+    "allowedLicenses": [
+      "CC0-1.0"
+    ],
+    "requireSourceUrl": true,
+    "requireLicenseEvidence": true,
+    "requireChecksum": true,
+    "polyHavenApiCredit": "Powered by Poly Haven"
+  },
+  "assets": [
+    {
+      "id": "asphalt_02",
+      "source": "Poly Haven",
+      "sourceAssetId": "asphalt_02",
+      "sourceUrl": "https://polyhaven.com/a/asphalt_02",
+      "assetType": "texture",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough"
+      ],
+      "localDirectory": "public/assets/polyhaven/textures/asphalt_02",
+      "tags": [
+        "road",
+        "asphalt",
+        "urban"
+      ]
+    },
+    {
+      "id": "concrete_pavement",
+      "source": "Poly Haven",
+      "sourceAssetId": "concrete_pavement",
+      "sourceUrl": "https://polyhaven.com/a/concrete_pavement",
+      "assetType": "texture",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "localDirectory": "public/assets/polyhaven/textures/concrete_pavement",
+      "tags": [
+        "sidewalk",
+        "paving",
+        "urban"
+      ]
+    },
+    {
+      "id": "leafy_grass",
+      "source": "Poly Haven",
+      "sourceAssetId": "leafy_grass",
+      "sourceUrl": "https://polyhaven.com/a/leafy_grass",
+      "assetType": "texture",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough"
+      ],
+      "localDirectory": "public/assets/polyhaven/textures/leafy_grass",
+      "tags": [
+        "grass",
+        "landscape",
+        "park"
+      ]
+    },
+    {
+      "id": "wide_street_02",
+      "source": "Poly Haven",
+      "sourceAssetId": "wide_street_02",
+      "sourceUrl": "https://polyhaven.com/a/wide_street_02",
+      "assetType": "hdri",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "maps": [],
+      "localDirectory": "public/assets/polyhaven/hdris/wide_street_02",
+      "tags": [
+        "outdoor",
+        "urban",
+        "daylight",
+        "street",
+        "lighting"
+      ]
+    },
+    {
+      "id": "tree_small_02_model",
+      "source": "Poly Haven",
+      "sourceAssetId": "tree_small_02",
+      "sourceUrl": "https://polyhaven.com/a/tree_small_02",
+      "assetType": "model",
+      "format": "gltf",
+      "license": "CC0-1.0",
+      "resolution": "1k",
+      "maps": [],
+      "localDirectory": "public/assets/polyhaven/models/tree_small_02",
+      "tags": [
+        "nature",
+        "tree",
+        "vegetation",
+        "outdoor",
+        "forest"
+      ]
+    },
+    {
+      "id": "street_lamp_01_model",
+      "source": "Poly Haven",
+      "sourceAssetId": "street_lamp_01",
+      "sourceUrl": "https://polyhaven.com/a/street_lamp_01",
+      "assetType": "model",
+      "format": "gltf",
+      "license": "CC0-1.0",
+      "resolution": "1k",
+      "maps": [],
+      "localDirectory": "public/assets/polyhaven/models/street_lamp_01",
+      "tags": [
+        "street",
+        "urban",
+        "lighting",
+        "sidewalk",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "covered_car_model",
+      "source": "Poly Haven",
+      "sourceAssetId": "covered_car",
+      "sourceUrl": "https://polyhaven.com/a/covered_car",
+      "assetType": "model",
+      "format": "gltf",
+      "license": "CC0-1.0",
+      "resolution": "1k",
+      "maps": [],
+      "localDirectory": "public/assets/polyhaven/models/covered_car",
+      "tags": [
+        "vehicle",
+        "car",
+        "garage",
+        "industrial",
+        "static"
+      ]
+    },
+    {
+      "id": "modular_urban_apartments_facade_model",
+      "source": "Poly Haven",
+      "sourceAssetId": "modular_urban_apartments_facade",
+      "sourceUrl": "https://polyhaven.com/a/modular_urban_apartments_facade",
+      "assetType": "model",
+      "format": "gltf",
+      "license": "CC0-1.0",
+      "resolution": "1k",
+      "maps": [],
+      "localDirectory": "public/assets/polyhaven/models/modular_urban_apartments_facade",
+      "tags": [
+        "architecture",
+        "building",
+        "apartments",
+        "city",
+        "facade",
+        "residential"
+      ]
+    },
+    {
+      "id": "concrete_road_barrier_02_model",
+      "source": "Poly Haven",
+      "sourceAssetId": "concrete_road_barrier_02",
+      "sourceUrl": "https://polyhaven.com/a/concrete_road_barrier_02",
+      "assetType": "model",
+      "format": "gltf",
+      "license": "CC0-1.0",
+      "resolution": "1k",
+      "maps": [],
+      "localDirectory": "public/assets/polyhaven/models/concrete_road_barrier_02",
+      "tags": [
+        "road",
+        "infrastructure",
+        "barrier",
+        "street",
+        "construction"
+      ]
+    }
+  ]
+}
