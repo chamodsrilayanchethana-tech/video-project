@@ -3,9 +3,9 @@ name: Render Remotion video
 on:
   pull_request:
     paths:
-      - 'my-video/**'
-      - 'production/**'
-      - '.github/workflows/render-remotion.yml'
+      - "my-video/**"
+      - "production/**"
+      - ".github/workflows/render-remotion.yml"
   workflow_dispatch:
     inputs:
       composition_id:
@@ -17,30 +17,37 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  render:
+  validate-and-render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: my-video
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: my-video/package-lock.json
 
       - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffprobe -version
 
-      - name: Install dependencies
+      - name: Install locked dependencies
         run: npm ci
 
       - name: Production engine syntax and smoke tests
@@ -49,6 +56,9 @@ jobs:
           node --check production/engine/script-to-blueprint.mjs
           node --check production/engine/validate-blueprint.mjs
           node production/engine/self-test.mjs
+
+      - name: TypeScript and lint validation
+        run: npm run lint
 
       - name: Resolve composition ID
         id: composition
@@ -63,9 +73,6 @@ jobs:
           echo "id=$COMPOSITION_ID" >> "$GITHUB_OUTPUT"
           echo "Rendering composition: $COMPOSITION_ID"
 
-      - name: TypeScript check
-        run: npx tsc --noEmit
-
       - name: List available compositions
         run: npx remotion compositions src/index.ts
 
@@ -74,7 +81,7 @@ jobs:
           COMPOSITION_ID: ${{ steps.composition.outputs.id }}
         run: |
           mkdir -p out
-          npx remotion render src/index.ts "$COMPOSITION_ID" out/video.mp4 --codec h264 --crf 18
+          npx remotion render src/index.ts "$COMPOSITION_ID" out/video.mp4 --codec h264 --crf 20 --concurrency=1 --gl=swangle
 
       - name: Verify rendered MP4
         run: |
@@ -87,12 +94,12 @@ jobs:
           cd ..
           bash production/engine/qa-video.sh my-video/out/video.mp4 my-video/out/qa
 
-      - name: Upload rendered video
-        uses: actions/upload-artifact@v4
+      - name: Upload rendered video and QA proof
+        uses: actions/upload-artifact@v6
         with:
-          name: remotion-video
+          name: remotion-video-and-qa
           path: |
             my-video/out/video.mp4
             my-video/out/qa/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
