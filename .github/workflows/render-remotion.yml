@@ -1,6 +1,13 @@
 name: Render Remotion video
 
 on:
+  push:
+    branches:
+      - feat/reference-video-forensics
+    paths:
+      - "my-video/**"
+      - "production/**"
+      - ".github/workflows/render-remotion.yml"
   pull_request:
     paths:
       - "my-video/**"
