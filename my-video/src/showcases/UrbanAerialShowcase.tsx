@@ -5,6 +5,7 @@ import {CinematicFinish} from "../graphics/CinematicFinish";
 import {ArchitecturalFacade} from "../graphics/ArchitecturalFacade";
 import {PbrMaterial, type PbrTextureSet} from "../graphics/PbrMaterial";
 import {usePbrTextureSet} from "../graphics/usePbrTextureSet";
+import {UrbanRoadInfrastructure} from "../graphics/UrbanRoadInfrastructure";
 
 type BuildingProps = {x: number; z: number; width: number; height: number; depth: number; tint: string; seed: number; facade: PbrTextureSet; brick: PbrTextureSet; roof: PbrTextureSet};
 
@@ -176,6 +177,7 @@ export const UrbanWorld: React.FC<{frame: number}> = ({frame}) => {
           <meshStandardMaterial color="#f0eee8" roughness={0.78} />
         </mesh>
       )))}
+      <UrbanRoadInfrastructure roadWidth={12.2} roadLength={150} crossings={[-42, 0, 42]} />
       {Array.from({length: 13}, (_, i) => (
         <React.Fragment key={i}>
           <AutumnTree x={-9.3} z={-66 + i * 10.8} scale={0.82 + (i % 3) * 0.12} color={foliage[i % foliage.length]} leaves={leaves} bark={bark} />
