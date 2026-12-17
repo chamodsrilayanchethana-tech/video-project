@@ -99,7 +99,7 @@ const Lamp: React.FC<{x: number; z: number}> = ({x, z}) => (
   </group>
 );
 
-const UrbanWorld: React.FC<{frame: number}> = ({frame}) => {
+export const UrbanWorld: React.FC<{frame: number}> = ({frame}) => {
   const asphalt = usePbrTextureSet({
     baseColor: staticFile("assets/polyhaven/textures/asphalt_02/asphalt_02_diff_2k.jpg"),
     normal: staticFile("assets/polyhaven/textures/asphalt_02/asphalt_02_nor_gl_2k.jpg"),
