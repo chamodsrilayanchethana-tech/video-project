@@ -185,6 +185,118 @@
         "street",
         "construction"
       ]
+    },
+    {
+      "id": "concrete_tile_facade",
+      "source": "Poly Haven",
+      "sourceAssetId": "concrete_tile_facade",
+      "sourceUrl": "https://polyhaven.com/a/concrete_tile_facade",
+      "assetType": "texture",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "localDirectory": "public/assets/polyhaven/textures/concrete_tile_facade",
+      "tags": [
+        "architecture",
+        "building",
+        "facade",
+        "concrete",
+        "urban"
+      ]
+    },
+    {
+      "id": "brick_wall_02",
+      "source": "Poly Haven",
+      "sourceAssetId": "brick_wall_02",
+      "sourceUrl": "https://polyhaven.com/a/brick_wall_02",
+      "assetType": "texture",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "localDirectory": "public/assets/polyhaven/textures/brick_wall_02",
+      "tags": [
+        "architecture",
+        "building",
+        "brick",
+        "facade",
+        "urban"
+      ]
+    },
+    {
+      "id": "clay_roof_tiles_02",
+      "source": "Poly Haven",
+      "sourceAssetId": "clay_roof_tiles_02",
+      "sourceUrl": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "assetType": "texture",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao"
+      ],
+      "localDirectory": "public/assets/polyhaven/textures/clay_roof_tiles_02",
+      "tags": [
+        "architecture",
+        "roof",
+        "tiles",
+        "residential"
+      ]
+    },
+    {
+      "id": "forest_leaves_02",
+      "source": "Poly Haven",
+      "sourceAssetId": "forest_leaves_02",
+      "sourceUrl": "https://polyhaven.com/a/forest_leaves_02",
+      "assetType": "texture",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough"
+      ],
+      "localDirectory": "public/assets/polyhaven/textures/forest_leaves_02",
+      "tags": [
+        "vegetation",
+        "leaves",
+        "tree",
+        "foliage"
+      ]
+    },
+    {
+      "id": "pine_bark",
+      "source": "Poly Haven",
+      "sourceAssetId": "pine_bark",
+      "sourceUrl": "https://polyhaven.com/a/pine_bark",
+      "assetType": "texture",
+      "license": "CC0-1.0",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough"
+      ],
+      "localDirectory": "public/assets/polyhaven/textures/pine_bark",
+      "tags": [
+        "tree",
+        "bark",
+        "wood",
+        "vegetation"
+      ]
     }
   ]
 }
