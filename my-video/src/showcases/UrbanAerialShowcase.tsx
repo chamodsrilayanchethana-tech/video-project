@@ -137,7 +137,7 @@ export const UrbanWorld: React.FC<{frame: number}> = ({frame}) => {
     ambientOcclusion: staticFile("assets/polyhaven/textures/clay_roof_tiles_02/clay_roof_tiles_02_ao_2k.jpg"),
   }, [2, 2]);
   const leaves = usePbrTextureSet({
-    baseColor: staticFile("assets/polyhaven/textures/forest_leaves_02/forest_leaves_02_diff_2k.jpg"),
+    baseColor: staticFile("assets/polyhaven/textures/forest_leaves_02/forest_leaves_02_diffuse_2k.jpg"),
     normal: staticFile("assets/polyhaven/textures/forest_leaves_02/forest_leaves_02_nor_gl_2k.jpg"),
     roughness: staticFile("assets/polyhaven/textures/forest_leaves_02/forest_leaves_02_rough_2k.jpg"),
   }, [2, 2]);
