@@ -1,6 +1,12 @@
 name: Reference intake tool tests
 
 on:
+  push:
+    branches:
+      - feat/reference-video-forensics
+    paths:
+      - "production/engine/analyze-reference-video.sh"
+      - ".github/workflows/reference-intake-test.yml"
   pull_request:
     paths:
       - 'production/engine/analyze-reference-video.sh'
