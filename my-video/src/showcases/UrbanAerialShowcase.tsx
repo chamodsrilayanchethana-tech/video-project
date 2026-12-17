@@ -2,6 +2,7 @@ import React from "react";
 import {ThreeCanvas} from "@remotion/three";
 import {AbsoluteFill, interpolate, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {CinematicFinish} from "../graphics/CinematicFinish";
+import {ArchitecturalFacade} from "../graphics/ArchitecturalFacade";
 import {PbrMaterial, type PbrTextureSet} from "../graphics/PbrMaterial";
 import {usePbrTextureSet} from "../graphics/usePbrTextureSet";
 
@@ -20,21 +21,7 @@ const Building: React.FC<BuildingProps> = ({x, z, width, height, depth, tint, se
         <boxGeometry args={[width + 0.12, 0.24, depth + 0.12]} />
         <PbrMaterial maps={roof} color="#d4d0c5" roughness={0.9} />
       </mesh>
-      {Array.from({length: rows}, (_, row) =>
-        Array.from({length: cols}, (_, col) => {
-          const lit = (row * 7 + col * 3 + seed) % 11 === 0;
-          return (
-            <mesh key={row + "-" + col} position={[
-              -width / 2 + ((col + 0.5) * width) / cols,
-              0.9 + row * ((height - 1.4) / Math.max(1, rows - 1)),
-              depth / 2 + 0.012,
-            ]}>
-              <boxGeometry args={[Math.min(0.48, width / cols * 0.56), 0.52, 0.025]} />
-              <meshStandardMaterial color={lit ? "#e8d5a1" : "#527080"} roughness={0.28} metalness={0.12} emissive={lit ? "#8b6d37" : "#142b3a"} emissiveIntensity={lit ? 0.18 : 0.04} />
-            </mesh>
-          );
-        }),
-      )}
+      <ArchitecturalFacade width={width} height={height} depth={depth} rows={rows} cols={cols} seed={seed} />
       <mesh position={[0, height + 0.42, 0]} castShadow>
         <boxGeometry args={[width * 0.32, 0.42, depth * 0.34]} />
         <meshStandardMaterial color="#8b9696" roughness={0.88} />
