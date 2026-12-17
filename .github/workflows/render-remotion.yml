@@ -6,7 +6,7 @@ on:
       - "my-video/**"
       - ".github/workflows/render-remotion.yml"
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
     paths:
       - "my-video/**"
       - ".github/workflows/render-remotion.yml"
