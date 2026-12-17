@@ -5,6 +5,19 @@ Use this command to run the repository's reusable video-production workflow for 
 ## Request
 $ARGUMENTS
 
+## Cloud compute requirement — critical
+The phone is only the controller. Heavy rendering must run remotely through GitHub Actions or another explicitly configured cloud runner, never on the phone.
+
+GitHub Actions standard runners are CPU machines, not automatic GPUs. Before rendering:
+1. Inspect the existing workflow files and their `runs-on` labels.
+2. Add or use a remote render workflow that runs on GitHub Actions, accepts safe inputs (composition ID, quality, resolution, output filename), installs locked dependencies, downloads only verified licensed assets, runs the render, validates the MP4, and uploads the video plus logs as artifacts.
+3. Run a hardware preflight and record `nvidia-smi`, GPU visibility, driver availability, CPU, RAM, and disk. Do not claim GPU use unless the log proves a GPU was available and the rendering process used it.
+4. Use a GPU runner only if the repository owner has provisioned and enabled a real GPU runner group/label. GitHub-hosted GPU larger runners require an eligible Team/Enterprise Cloud organization setup. Never guess labels such as `gpu` or `ubuntu-latest-gpu`.
+5. If only a standard CPU runner is available, use it for lint, TypeScript, shot-plan validation, and low-cost CPU preview. For a high-quality render that genuinely requires GPU acceleration, stop and report the missing runner setup instead of pretending a GPU was used or silently downgrading.
+6. The final video must be uploaded as a GitHub Actions artifact. Report the exact workflow run and artifact, not a made-up local phone path.
+
+Do not assume a GPU is useful for every Remotion operation. Confirm the actual browser/Three.js rendering backend is hardware accelerated before selecting GPU rendering.
+
 ## Instructions
 Act as the production engineer and creative lead for this repository. Complete the work, not just provide a plan, while keeping all changes reviewable.
 
