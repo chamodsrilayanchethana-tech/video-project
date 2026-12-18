@@ -1,4 +1,5 @@
 name: Render Samurai Village Remake
+# Re-render after the custom character readability pass.
 
 on:
   workflow_dispatch:
