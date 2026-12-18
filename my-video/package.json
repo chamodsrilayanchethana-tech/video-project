@@ -37,7 +37,9 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "plan:validate": "node scripts/validate-shot-plan.mjs"
+    "plan:validate": "node scripts/validate-shot-plan.mjs",
+    "render:validate": "node scripts/validate-render.mjs",
+    "test:render": "node --test scripts/validate-render.test.mjs"
   },
   "allowScripts": {
     "esbuild": false
