@@ -1,6 +1,6 @@
 import React from "react";
 import {ThreeCanvas} from "@remotion/three";
-import {AbsoluteFill, interpolate, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
+import {AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {CinematicFinish} from "../graphics/CinematicFinish";
 import {PbrMaterial} from "../graphics/PbrMaterial";
 import {usePbrTextureSet} from "../graphics/usePbrTextureSet";
