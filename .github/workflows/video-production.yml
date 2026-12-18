@@ -44,6 +44,7 @@ on:
       - my-video/src/Root.tsx
       - my-video/scripts/validate-render*
       - my-video/scripts/render-blender-video.py
+      - my-video/scripts/create-blender-smoke-scene.py
       - my-video/package.json
       - .github/workflows/video-production.yml
 
@@ -71,7 +72,64 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run test:render
-      - run: python3 -m py_compile scripts/render-blender-video.py
+      - run: python3 -m py_compile scripts/render-blender-video.py scripts/create-blender-smoke-scene.py
+
+  integration-smoke:
+    name: Blender to Remotion composite integration smoke test
+    if: github.event_name == 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: my-video
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: my-video/package-lock.json
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender ffmpeg
+          blender --version
+          ffmpeg -version
+      - run: npm ci
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Create deterministic one-second Blender scene
+        run: |
+          mkdir -p out/production public/production
+          blender --background --python scripts/create-blender-smoke-scene.py -- "$PWD/out/production/smoke-scene.blend" 2>&1 | tee out/production/blender-scene-setup.log
+      - name: Render Blender MP4 on CPU
+        env:
+          BLENDER_RESOLUTION_PERCENTAGE: "100"
+        run: |
+          set -euo pipefail
+          blender --background out/production/smoke-scene.blend --python scripts/render-blender-video.py -- "$PWD/public/production/blender-scene.mp4" 2>&1 | tee out/production/blender-render.log
+          test -s public/production/blender-scene.mp4
+      - name: Create test narration and inspect Blender output
+        run: |
+          ffmpeg -hide_banner -loglevel error -y -f lavfi -i "sine=frequency=880:duration=1" -ar 48000 -ac 2 -c:a pcm_s16le public/production/voiceover.wav
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,avg_frame_rate,r_frame_rate -of json public/production/blender-scene.mp4 > out/production/blender-probe.json
+          AUDIO_PUBLIC_PATH="production/voiceover.wav" node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("out/production/blender-probe.json"));const v=p.streams.find(s=>s.codec_type==="video");const [n,d="1"]=(v.avg_frame_rate||v.r_frame_rate).split("/");const fps=Number(n)/Number(d);const duration=Number(p.format.duration);if(!(fps>0&&duration>0&&v.width>0&&v.height>0))throw Error("Invalid Blender MP4 metadata");const props={videoSrc:"production/blender-scene.mp4",audioSrc:process.env.AUDIO_PUBLIC_PATH,durationInFrames:Math.ceil(duration*fps),fps,width:Number(v.width),height:Number(v.height)};fs.writeFileSync("out/production/smoke-props.json",JSON.stringify(props,null,2));'
+      - name: Render Blender footage plus narration through Remotion
+        run: |
+          set -euo pipefail
+          npx remotion render src/index.ts ProductionVideo out/production/blender-remotion-smoke.mp4 --props=out/production/smoke-props.json --codec=h264 --crf=30 --concurrency=1 --gl=swangle 2>&1 | tee out/production/remotion-smoke-render.log
+          node scripts/validate-render.mjs out/production/blender-remotion-smoke.mp4 --require-audio --report=out/production/smoke-render-metadata.json
+          ffmpeg -hide_banner -loglevel error -y -ss 0.5 -i out/production/blender-remotion-smoke.mp4 -frames:v 1 out/production/blender-remotion-smoke-frame.png
+          test -s out/production/blender-remotion-smoke-frame.png
+      - name: Upload Blender-to-Remotion integration proof
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: blender-remotion-integration-smoke
+          path: my-video/out/production/
+          if-no-files-found: warn
+          retention-days: 14
 
   render:
     if: github.event_name == 'workflow_dispatch'
