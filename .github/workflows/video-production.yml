@@ -1,0 +1,198 @@
+name: End-to-end video production
+on:
+  workflow_dispatch:
+    inputs:
+      composition_id:
+        description: Existing Remotion composition ID
+        required: true
+        default: RoadTraffic15Second
+        type: string
+      quality:
+        description: Preview is half resolution; final is full resolution
+        required: true
+        default: preview
+        type: choice
+        options: [preview, final]
+      output_name:
+        description: Output filename without extension
+        required: true
+        default: production-video
+        type: string
+      blender_scene:
+        description: Optional .blend path under my-video/production/blender/
+        required: false
+        default: ""
+        type: string
+      voiceover_path:
+        description: Optional audio path under my-video/production/audio/
+        required: false
+        default: ""
+        type: string
+      shot_plan_path:
+        description: Optional shot plan under my-video/production/plans/
+        required: false
+        default: ""
+        type: string
+      require_audio:
+        description: Fail QA if the final MP4 has no audio stream
+        required: true
+        default: false
+        type: boolean
+  pull_request:
+    paths:
+      - my-video/src/ProductionVideo.tsx
+      - my-video/src/Root.tsx
+      - my-video/scripts/validate-render*
+      - my-video/scripts/render-blender-video.py
+      - my-video/package.json
+      - .github/workflows/video-production.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: my-video
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: my-video/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:render
+      - run: python3 -m py_compile scripts/render-blender-video.py
+
+  render:
+    if: github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: my-video
+    env:
+      COMPOSITION_ID: ${{ inputs.composition_id }}
+      QUALITY: ${{ inputs.quality }}
+      OUTPUT_NAME: ${{ inputs.output_name }}
+      BLENDER_SCENE: ${{ inputs.blender_scene }}
+      VOICEOVER_PATH: ${{ inputs.voiceover_path }}
+      SHOT_PLAN_PATH: ${{ inputs.shot_plan_path }}
+      REQUIRE_AUDIO: ${{ inputs.require_audio }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: my-video/package-lock.json
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: npm ci
+      - name: Validate user inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$COMPOSITION_ID" =~ ^[A-Za-z0-9_-]+$ ]]
+          [[ "$OUTPUT_NAME" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$ ]]
+          if [[ -n "$BLENDER_SCENE" ]]; then
+            case "$BLENDER_SCENE" in production/blender/*.blend) ;; *) echo "Invalid Blender scene path"; exit 1 ;; esac
+            test -s "$BLENDER_SCENE"
+          fi
+          if [[ -n "$VOICEOVER_PATH" ]]; then
+            case "$VOICEOVER_PATH" in production/audio/*.wav|production/audio/*.mp3|production/audio/*.m4a|production/audio/*.aac) ;; *) echo "Invalid voice-over path"; exit 1 ;; esac
+            test -s "$VOICEOVER_PATH"
+            [[ -n "$BLENDER_SCENE" ]] || { echo "Voice-over input requires a Blender scene."; exit 1; }
+          fi
+          if [[ -n "$SHOT_PLAN_PATH" ]]; then
+            case "$SHOT_PLAN_PATH" in production/plans/*.json) ;; *) echo "Invalid shot-plan path"; exit 1 ;; esac
+            test -s "$SHOT_PLAN_PATH"
+            node scripts/validate-shot-plan.mjs "$SHOT_PLAN_PATH"
+          fi
+          mkdir -p out/production
+      - name: Hardware preflight
+        run: |
+          {
+            echo "Runner: $RUNNER_OS / $RUNNER_ARCH"
+            if command -v nvidia-smi >/dev/null 2>&1; then nvidia-smi; else echo "No NVIDIA GPU exposed by this standard hosted runner."; fi
+            lscpu | head -n 24
+            free -h
+            df -h .
+            echo "Remotion uses --gl=swangle software rendering."
+          } | tee out/production/hardware-preflight.txt
+      - name: Download licensed assets
+        if: env.BLENDER_SCENE == ''
+        run: |
+          node scripts/download-polyhaven-assets.mjs
+          node scripts/validate-asset-pack.mjs
+      - name: Install Blender
+        if: env.BLENDER_SCENE != ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender
+          blender --version
+      - name: Render Blender scene
+        if: env.BLENDER_SCENE != ''
+        env:
+          BLENDER_RESOLUTION_PERCENTAGE: ${{ inputs.quality == 'preview' && '50' || '100' }}
+        run: |
+          set -euo pipefail
+          mkdir -p public/production out/production
+          blender --background "$BLENDER_SCENE" --python scripts/render-blender-video.py -- "$PWD/public/production/blender-scene.mp4" 2>&1 | tee out/production/blender-render.log
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,avg_frame_rate,r_frame_rate -of json public/production/blender-scene.mp4 > out/production/blender-probe.json
+          AUDIO_PUBLIC_PATH=""
+          if [[ -n "$VOICEOVER_PATH" ]]; then
+            EXT="${VOICEOVER_PATH##*.}"
+            cp "$VOICEOVER_PATH" "public/production/voiceover.$EXT"
+            AUDIO_PUBLIC_PATH="production/voiceover.$EXT"
+          fi
+          node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("out/production/blender-probe.json"));const v=p.streams.find(s=>s.codec_type==="video");const [n,d="1"]=(v.avg_frame_rate||v.r_frame_rate).split("/");const fps=Number(n)/Number(d);const duration=Number(p.format.duration);if(!(fps>0&&duration>0&&v.width>0&&v.height>0))throw Error("Invalid Blender MP4 metadata");const props={videoSrc:"production/blender-scene.mp4",audioSrc:process.env.AUDIO_PUBLIC_PATH||"",durationInFrames:Math.ceil(duration*fps),fps,width:Number(v.width),height:Number(v.height)};fs.writeFileSync("out/production/production-props.json",JSON.stringify(props,null,2));' 
+      - name: Render Remotion composition
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out/production
+          OUTPUT_PATH="out/production/${OUTPUT_NAME}.mp4"
+          if [[ "$QUALITY" == "preview" ]]; then CRF=28; SCALE=0.5; else CRF=18; SCALE=1; fi
+          if [[ -n "$BLENDER_SCENE" ]]; then
+            npx remotion render src/index.ts ProductionVideo "$OUTPUT_PATH" --props=out/production/production-props.json --codec=h264 --crf="$CRF" --scale="$SCALE" --concurrency=1 --gl=swangle 2>&1 | tee out/production/remotion-render.log
+          else
+            npx remotion render src/index.ts "$COMPOSITION_ID" "$OUTPUT_PATH" --codec=h264 --crf="$CRF" --scale="$SCALE" --concurrency=1 --gl=swangle 2>&1 | tee out/production/remotion-render.log
+          fi
+          test -s "$OUTPUT_PATH"
+          if [[ "$REQUIRE_AUDIO" == "true" ]]; then
+            node scripts/validate-render.mjs "$OUTPUT_PATH" --require-audio --report=out/production/render-metadata.json
+          else
+            node scripts/validate-render.mjs "$OUTPUT_PATH" --report=out/production/render-metadata.json
+          fi
+      - name: Extract preview frames
+        run: |
+          set -euo pipefail
+          OUTPUT_PATH="out/production/${OUTPUT_NAME}.mp4"
+          DURATION=$(node -e "process.stdout.write(String(JSON.parse(require('fs').readFileSync('out/production/render-metadata.json','utf8')).durationSeconds))")
+          mkdir -p out/production/preview-frames
+          for PERCENT in 0 25 50 75 95; do
+            TIME=$(awk -v duration="$DURATION" -v percent="$PERCENT" 'BEGIN { printf "%.3f", duration * percent / 100 }')
+            ffmpeg -hide_banner -loglevel error -y -ss "$TIME" -i "$OUTPUT_PATH" -frames:v 1 "out/production/preview-frames/frame-$PERCENT.jpg"
+            test -s "out/production/preview-frames/frame-$PERCENT.jpg"
+          done
+      - name: Upload render, QA frames, metadata, and logs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: video-production-${{ github.run_number }}
+          path: my-video/out/production/
+          if-no-files-found: warn
+          retention-days: 14
