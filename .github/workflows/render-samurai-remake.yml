@@ -1,0 +1,73 @@
+name: Render Samurai Village Remake
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "my-video/src/showcases/SamuraiVillageRemake.tsx"
+      - "my-video/src/Root.tsx"
+      - ".github/workflows/render-samurai-remake.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: samurai-remake-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: my-video
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: my-video/package-lock.json
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: TypeScript and lint validation
+        run: npm run lint
+
+      - name: Render portrait Samurai scene
+        run: |
+          mkdir -p out/samurai-stills
+          npx remotion render src/index.ts SamuraiVillageRemake out/samurai-village-remake.mp4 --codec h264 --crf 18 --concurrency=1 --gl=swangle
+          for frame in 0 150 360 600 840 1050 1200 1432; do
+            npx remotion still src/index.ts SamuraiVillageRemake "out/samurai-stills/frame-${frame}.png" --frame="${frame}" --gl=swangle
+            test -s "out/samurai-stills/frame-${frame}.png"
+          done
+          test -s out/samurai-village-remake.mp4
+
+      - name: Validate MP4 metadata and duration
+        run: |
+          node scripts/validate-render.mjs out/samurai-village-remake.mp4 --report=out/samurai-render-report.json
+          duration=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/samurai-village-remake.mp4)
+          node -e 'const d=Number(process.argv[1]); if (!Number.isFinite(d) || Math.abs(d-(1433/30))>0.12) { console.error("Expected "+(1433/30).toFixed(3)+"s render, got "+d+"s"); process.exit(1); } console.log("Verified Samurai render duration: "+d.toFixed(3)+"s");' "$duration"
+
+      - name: Upload MP4, stills and validation report
+        uses: actions/upload-artifact@v6
+        with:
+          name: samurai-village-remake-proof
+          path: |
+            my-video/out/samurai-village-remake.mp4
+            my-video/out/samurai-stills/
+            my-video/out/samurai-render-report.json
+          if-no-files-found: error
+          retention-days: 30
