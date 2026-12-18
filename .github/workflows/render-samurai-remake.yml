@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "my-video/src/showcases/SamuraiVillageRemake.tsx"
+      - "my-video/src/graphics/InkSamurai.tsx"
       - "my-video/src/Root.tsx"
       - ".github/workflows/render-samurai-remake.yml"
 
