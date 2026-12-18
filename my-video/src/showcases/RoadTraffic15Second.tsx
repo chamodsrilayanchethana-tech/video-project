@@ -194,7 +194,7 @@ const StreetScene: React.FC<{frame: number}> = ({frame}) => {
 export const RoadTraffic15Second: React.FC = () => {
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
-  const intro = interpolate(frame, [0, 24], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+  const intro = interpolate(frame, [0, 24], [0.18, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   return (
     <AbsoluteFill style={{backgroundColor: "#a9c9dc"}}>
       <ThreeCanvas
