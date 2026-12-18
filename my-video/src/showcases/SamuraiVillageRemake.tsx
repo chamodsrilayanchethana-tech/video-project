@@ -9,7 +9,6 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import {InkSamurai} from "../graphics/InkSamurai";
 
 /**
  * SamuraiVillageRemake
@@ -17,6 +16,46 @@ import {InkSamurai} from "../graphics/InkSamurai";
  * All geometry and motion are deterministic from the Remotion frame.
  * Replace procedural hero actors with approved custom GLB assets as they become available.
  */
+
+
+const InkFigure: React.FC<{x:number;y:number;s:number;robe:string;skirt:string;pose:number;face?:string}> = ({x,y,s,robe,skirt,pose,face="worried"}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} stroke="#171313" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
+    <g transform={`rotate(${Math.sin(pose)*3} 0 0)`}>
+      <path d="M-15 75 L-24 157 L-14 157 L0 91 L14 157 L25 157 L15 75" fill="#f4e8d4"/>
+      <path d="M-27 155 L-8 155 L-6 164 L-32 164 Z M8 155 L30 155 L34 164 L7 164 Z" fill="#e5d4b4"/>
+      <path d="M-8 156 L-34 160 M13 156 L37 160" fill="none" strokeWidth="3"/>
+      <path d="M-43 15 Q0 -4 43 15 L37 91 Q0 109 -37 91 Z" fill={robe}/>
+      <path d="M-20 9 L0 34 L20 9 L11 89 L-11 89 Z" fill="#e9dfc8" strokeWidth="3"/>
+      <path d="M-39 78 Q0 90 39 78 L36 112 Q0 125 -36 112 Z" fill={skirt}/>
+      <path d="M-35 96 L35 96 M-23 102 L-23 109 L23 109 L23 102" fill="none" strokeWidth="2.5"/>
+      <path d="M-39 22 Q-60 27 -58 62 L-47 70 L-32 49 M39 22 Q60 27 58 62 L47 70 L32 49" fill={robe}/>
+      <path d="M-57 60 Q-65 69 -56 76 Q-45 81 -39 69 M57 60 Q65 69 56 76 Q45 81 39 69" fill="#fffaf0"/>
+      <path d="M-38 15 Q-40 -22 0 -24 Q40 -22 38 15 Q28 40 0 42 Q-28 40 -38 15" fill="#fffaf0"/>
+      <path d="M-40 -4 Q0 -35 40 -4 L38 4 Q0 -8 -38 4 Z" fill="#e8d7ad"/>
+      <path d="M-42 -4 Q0 -38 42 -4" fill="none" strokeWidth="6"/>
+      <path d="M-42 -3 Q-51 8 -57 1 M42 -3 Q52 8 58 1" fill="none"/>
+      <circle cx="-15" cy="12" r="9" fill="white"/><circle cx="15" cy="12" r="9" fill="white"/>
+      <circle cx="-15" cy="13" r="4.2" fill="#171313" stroke="none"/><circle cx="15" cy="13" r="4.2" fill="#171313" stroke="none"/>
+      {face==="worried" ? <path d="M-23 0 L-9 -4 M9 -4 L23 0" fill="none" strokeWidth="3"/> : <path d="M-23 -1 L-9 3 M9 3 L23 -1" fill="none" strokeWidth="3"/>}
+      <path d={face==="worried" ? "M-8 31 Q0 24 8 31 L8 37 L-8 37 Z" : "M-8 31 Q0 36 8 31"} fill="#171313" strokeWidth="2"/>
+      <path d="M-13 40 Q0 49 13 40" fill="none" strokeWidth="2"/>
+      <path d="M34 30 L64 94" stroke="#2b211c" strokeWidth="8" fill="none"/>
+      <path d="M30 24 L39 19 L70 88 L61 93 Z" fill="#c8d0d0" strokeWidth="3"/>
+    </g>
+  </g>
+);
+const SamuraiOverlay: React.FC<{frame:number}> = ({frame}) => {
+  const bob=Math.sin(frame*0.11)*4;
+  const crowd=frame<150?0:frame<360?1:frame<600?2:frame<840?3:frame<1050?4:frame<1200?5:6;
+  return <svg viewBox="0 0 720 1280" preserveAspectRatio="xMidYMid slice" style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}>
+    <g opacity={0.98}>
+      <InkFigure x={145} y={790+bob} s={1.12} robe="#708c45" skirt="#796047" pose={frame*.08} face="worried"/>
+      <InkFigure x={365} y={755-bob*.6} s={1.34} robe="#86563a" skirt="#81715b" pose={frame*.06} face="worried"/>
+      <InkFigure x={590} y={790+bob*.8} s={1.15} robe="#65777a" skirt="#71614e" pose={frame*.1} face="angry"/>
+    </g>
+    {crowd>1 && <g opacity={0.9}><InkFigure x={40} y={850} s={0.75} robe="#8b795e" skirt="#635443" pose={frame*.08}/><InkFigure x={690} y={855} s={0.78} robe="#9b664a" skirt="#615443" pose={frame*.09}/></g>}
+  </svg>;
+};
 
 const clamp = {extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const};
 const smooth = (f: number, a: number, b: number) =>
@@ -256,10 +295,6 @@ const Environment: React.FC<{frame: number}> = ({frame}) => {
       <Bamboo x={10.2} z={5.2} seed={3} />
       <Bamboo x={12.4} z={7.0} seed={8} />
       <Forge />
-      <InkSamurai position={[-1.55,0,1.1]} scale={1.08} robe="#6d7f3d" sash="#4a3025" expression="worried" phase={0}/>
-      <InkSamurai position={[0.25,0,0.15]} scale={1.18} robe="#775039" sash="#39251e" expression="worried" beard phase={19}/>
-      <InkSamurai position={[2.05,0,-0.35]} scale={1.04} robe="#596a70" sash="#463329" expression="angry" phase={37}/>
-      <InkSamurai position={[-3.05,0,-0.8]} scale={0.9} robe="#a18a62" sash="#4a3025" expression="neutral" phase={51}/>
     </>
   );
 };
@@ -319,6 +354,7 @@ style={{width: "100%", height: "100%"}}
           </mesh>
         </group>
       </ThreeCanvas>
+      <SamuraiOverlay frame={frame} />
       <AbsoluteFill style={{pointerEvents: "none", background: "linear-gradient(180deg, rgba(12,17,20,.04), transparent 24%, transparent 76%, rgba(10,13,15,.2))"}} />
     </AbsoluteFill>
   );
