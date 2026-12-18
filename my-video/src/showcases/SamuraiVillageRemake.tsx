@@ -49,11 +49,11 @@ const SamuraiOverlay: React.FC<{frame:number}> = ({frame}) => {
   const crowd=frame<150?0:frame<360?1:frame<600?2:frame<840?3:frame<1050?4:frame<1200?5:6;
   return <svg viewBox="0 0 720 1280" preserveAspectRatio="xMidYMid slice" style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}>
     <g opacity={0.98}>
-      <InkFigure x={145} y={790+bob} s={1.12} robe="#708c45" skirt="#796047" pose={frame*.08} face="worried"/>
-      <InkFigure x={365} y={755-bob*.6} s={1.34} robe="#86563a" skirt="#81715b" pose={frame*.06} face="worried"/>
-      <InkFigure x={590} y={790+bob*.8} s={1.15} robe="#65777a" skirt="#71614e" pose={frame*.1} face="angry"/>
+      <InkFigure x={132} y={670+bob} s={1.95} robe="#708c45" skirt="#796047" pose={frame*.08} face="worried"/>
+      <InkFigure x={360} y={650-bob*.6} s={2.18} robe="#86563a" skirt="#81715b" pose={frame*.06} face="worried"/>
+      <InkFigure x={590} y={670+bob*.8} s={1.95} robe="#65777a" skirt="#71614e" pose={frame*.1} face="angry"/>
     </g>
-    {crowd>1 && <g opacity={0.9}><InkFigure x={40} y={850} s={0.75} robe="#8b795e" skirt="#635443" pose={frame*.08}/><InkFigure x={690} y={855} s={0.78} robe="#9b664a" skirt="#615443" pose={frame*.09}/></g>}
+    {crowd>1 && <g opacity={0.9}><InkFigure x={12} y={760} s={1.18} robe="#8b795e" skirt="#635443" pose={frame*.08}/><InkFigure x={708} y={760} s={1.18} robe="#9b664a" skirt="#615443" pose={frame*.09}/></g>}
   </svg>;
 };
 
