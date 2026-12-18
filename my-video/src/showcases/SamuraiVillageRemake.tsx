@@ -1,5 +1,6 @@
 import React from "react";
 import {ThreeCanvas} from "@remotion/three";
+import {useThree} from "@react-three/fiber";
 import {
   AbsoluteFill,
   Easing,
@@ -284,6 +285,14 @@ const CameraRig = ({frame}: {frame: number}) => {
   return {position: pos, lookAt: shot.look};
 };
 
+const CameraController: React.FC<{position: [number, number, number]; lookAt: [number, number, number]}> = ({position, lookAt}) => {
+  const {camera} = useThree();
+  camera.position.set(...position);
+  camera.lookAt(...lookAt);
+  camera.updateProjectionMatrix();
+  return null;
+};
+
 export const SamuraiVillageRemake: React.FC = () => {
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
@@ -297,11 +306,9 @@ export const SamuraiVillageRemake: React.FC = () => {
         height={height}
         camera={{position: camera.position, fov: 42, near: 0.1, far: 120}}
         shadows
-        onCreated={({camera: activeCamera}) => {
-          activeCamera.lookAt(...camera.lookAt);
-        }}
-        style={{width: "100%", height: "100%"}}
+style={{width: "100%", height: "100%"}}
       >
+        <CameraController position={camera.position} lookAt={camera.lookAt} />
         <Environment frame={frame} />
         <group position={[0.8, 0.05, 0.2]}>
           <Sword progress={swordBeat} />
