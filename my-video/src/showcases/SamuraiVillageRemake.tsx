@@ -1,6 +1,7 @@
 import React from "react";
 import {ThreeCanvas} from "@remotion/three";
 import {useThree} from "@react-three/fiber";
+import {DoubleSide} from "three";
 import {
   AbsoluteFill,
   Easing,
@@ -160,7 +161,7 @@ const Bamboo: React.FC<{x: number; z: number; seed: number}> = ({x, z, seed}) =>
           {[-1, 1].map((side) => (
             <mesh key={side} position={[side * 0.3, height * (0.48 + (i % 3) * 0.08), 0]} rotation={[0, 0, side * 0.7]}>
               <planeGeometry args={[0.72, 0.2]} />
-              <meshStandardMaterial color="#557849" side={2} roughness={0.9} />
+              <meshStandardMaterial color="#557849" side={DoubleSide} roughness={0.9} />
             </mesh>
           ))}
         </group>
