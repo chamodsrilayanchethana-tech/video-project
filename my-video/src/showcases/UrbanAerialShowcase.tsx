@@ -207,7 +207,7 @@ export const UrbanAerialShowcase: React.FC = () => {
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
   const drift = interpolate(frame, [0, 450], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
-  const opacity = interpolate(frame, [0, 18], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+  const opacity = 1; // Keep the complete 3D scene visible on frame zero; avoid a washed-out opening.
   return (
     <AbsoluteFill style={{backgroundColor: "#b7cbd7"}}>
       <ThreeCanvas
