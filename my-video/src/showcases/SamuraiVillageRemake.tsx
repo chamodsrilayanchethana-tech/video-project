@@ -9,7 +9,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import {PremiumCharacter} from "../graphics/PremiumCharacter";
+import {InkSamurai} from "../graphics/InkSamurai";
 
 /**
  * SamuraiVillageRemake
@@ -256,12 +256,10 @@ const Environment: React.FC<{frame: number}> = ({frame}) => {
       <Bamboo x={10.2} z={5.2} seed={3} />
       <Bamboo x={12.4} z={7.0} seed={8} />
       <Forge />
-      <group position={[0, 0, 0]}>
-        <PremiumCharacter frame={frame} motion="idle" emotion="concerned" skinColor="#c68f6c" hairColor="#241c19" outfitColor="#3d4854" accentColor="#a54b35" scale={1.12} />
-      </group>
-      <group position={[2.5, 0, -1.5]} rotation-y={-0.22}>
-        <PremiumCharacter frame={frame + 17} motion="idle" emotion="neutral" skinColor="#d0a17b" hairColor="#1e1b19" outfitColor="#b7a58c" accentColor="#4b3630" scale={0.98} />
-      </group>
+      <InkSamurai position={[-1.55,0,1.1]} scale={1.08} robe="#6d7f3d" sash="#4a3025" expression="worried" phase={0}/>
+      <InkSamurai position={[0.25,0,0.15]} scale={1.18} robe="#775039" sash="#39251e" expression="worried" beard phase={19}/>
+      <InkSamurai position={[2.05,0,-0.35]} scale={1.04} robe="#596a70" sash="#463329" expression="angry" phase={37}/>
+      <InkSamurai position={[-3.05,0,-0.8]} scale={0.9} robe="#a18a62" sash="#4a3025" expression="neutral" phase={51}/>
     </>
   );
 };
