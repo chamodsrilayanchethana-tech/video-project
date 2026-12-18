@@ -41,3 +41,14 @@ Act as the production engineer and creative lead for this repository. Complete t
 - Never expose or commit secrets.
 - Keep the video content non-graphic and avoid detailed depictions of real-world violence.
 - If an external service, paid API, credential, or user-only approval is required, explain the blocker and continue with the parts that do not require it.
+
+## Run the production workflow from a phone
+Use GitHub Actions in the repository:
+1. Open **Actions** → **End-to-end video production** → **Run workflow**.
+2. For an existing Remotion composition, set its exact ID (for example `RoadTraffic15Second`) and choose `preview` first.
+3. For a Blender composite, add the scene at `my-video/production/blender/<name>.blend`; optionally add narration at `my-video/production/audio/<name>.wav` (MP3/M4A/AAC are also accepted). Enter those paths relative to `my-video/`, such as `production/blender/scene.blend`.
+4. Optionally add a shot plan under `production/plans/<name>.json`. It is checked by the repository shot-plan validator.
+5. Start the workflow. Wait for all jobs to finish, then open the run's `video-production-<run>` artifact. It contains the MP4, QA frames, metadata, hardware preflight, and logs.
+6. Review the preview frames and playback. The automated checks validate file integrity and media metadata; they do not replace a human visual review.
+
+The current hosted workflow uses a standard CPU runner and Remotion's software rendering path. It does not perform CUDA rendering. Use the Colab GPU workflow only for the separately verified CUDA smoke test unless a real GPU runner is provisioned and confirmed.
