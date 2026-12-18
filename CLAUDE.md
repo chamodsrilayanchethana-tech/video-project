@@ -61,3 +61,9 @@ At the end, report:
 - Rendered output path and verified media properties, if a render was requested.
 - Asset sources and licenses, if assets were added.
 - Remaining limitations or blockers.
+
+## On-demand production workflow
+- Use `.github/workflows/video-production.yml` for a manually dispatched production run. It validates inputs, optionally validates a shot plan, downloads and verifies the CC0 PBR pack for existing Remotion compositions, renders, validates MP4 metadata, extracts five QA frames, and uploads logs plus output as an Actions artifact.
+- For a Blender-to-Remotion composite, place the `.blend` file under `my-video/production/blender/` and optional narration under `my-video/production/audio/`. The workflow renders the Blender scene to MP4 and feeds that video plus narration into the `ProductionVideo` Remotion composition.
+- The standard GitHub-hosted runner is CPU/software-rendered. Cycles scenes are explicitly set to CPU by the Blender helper. Do not claim CUDA/GPU acceleration for this workflow. The separate Colab CUDA smoke test proves only the tested Colab session.
+- Use `npm run test:render` for MP4 metadata-validator unit tests and `npm run render:validate -- <file.mp4>` to validate an actual output.

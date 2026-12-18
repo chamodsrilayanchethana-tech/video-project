@@ -24,3 +24,9 @@ This folder contains the Remotion video application. Follow the repository-level
 - Confirm output file existence and inspect metadata with available media tools such as ffprobe.
 - Check representative frames and audio/video synchronization. A successful process exit alone is not proof of visual quality.
 - If browser, codec, GPU, memory, or asset download limitations block rendering, report the exact limitation and do not label the render successful.
+
+## ProductionVideo composite
+- `src/ProductionVideo.tsx` composites a locally rendered Blender MP4 with an optional narration audio file. Its metadata (duration, frame rate, width, and height) is supplied from the inspected Blender MP4 by the on-demand workflow.
+- The helper `scripts/render-blender-video.py` preserves the scene's configured render engine and scene range; it explicitly selects CPU for Cycles on standard hosted runners and writes an H.264 MP4.
+- Use `production/blender/<scene>.blend`, `production/audio/<voiceover>.wav|mp3|m4a|aac`, and `production/plans/<plan>.json` as the workflow input locations. Do not commit generated MP4 outputs.
+- The on-demand workflow is `.github/workflows/video-production.yml`. Run `npm run test:render` for validator tests and inspect the uploaded preview frames before accepting visual quality.
