@@ -1,0 +1,57 @@
+name: Blender render smoke test
+
+on:
+  pull_request:
+    paths:
+      - "tools/blender_gpu/**"
+      - ".github/workflows/blender-gpu-smoke-test.yml"
+  push:
+    branches:
+      - main
+      - colab-blender-gpu
+    paths:
+      - "tools/blender_gpu/**"
+      - ".github/workflows/blender-gpu-smoke-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  blender-cpu-smoke-test:
+    name: Blender scene and PNG output (CPU CI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender
+          blender --version
+
+      - name: Validate Python syntax
+        run: python3 -m py_compile tools/blender_gpu/test_gpu.py
+
+      - name: Render test scene on CPU
+        env:
+          BLENDER_DEVICE: CPU
+          BLENDER_OUTPUT: ${{ runner.temp }}/blender_gpu_ci_test.png
+        run: |
+          blender --background --python tools/blender_gpu/test_gpu.py
+          test -s "$BLENDER_OUTPUT"
+          file "$BLENDER_OUTPUT"
+
+      - name: Upload rendered PNG proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-cpu-smoke-test-png
+          path: ${{ runner.temp }}/blender_gpu_ci_test.png
+          if-no-files-found: error
+          retention-days: 14
