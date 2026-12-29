@@ -1,0 +1,18 @@
+{
+  "name": "stickman-3d-explainer",
+  "version": "1.0.0",
+  "description": "Trained from 10 reference videos: generates vertical 9:16 Remotion + Three.js hybrid videos combining crisp 2D ink-outlined stickman-bean characters with high-detail stylized 3D PBR + cel-outlined worlds from only a script and MP3 voiceover.",
+  "author": {
+    "name": "chamodsrilayanchethana-tech"
+  },
+  "license": "MIT",
+  "keywords": [
+    "remotion",
+    "threejs",
+    "stickman",
+    "2d-in-3d",
+    "explainer",
+    "vertical-video",
+    "reference-dna"
+  ]
+}
